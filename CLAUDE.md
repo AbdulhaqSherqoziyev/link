@@ -44,6 +44,17 @@ src/db/schema.ts         Drizzle sxemasi
   O'chirishni **server tomonda ham** amalga oshiring — interfeysda yashirish
   yetarli emas, yo'nalish ham rad etishi kerak.
 
+## Ikonkalar
+
+Barcha ikonkalar `components/blocks/icons.tsx` da. Yangi ikonka qo'shish:
+
+1. `stroke('Nom', <jsx/>)` yoki `wrap('Nom', 'svg-path')` bilan yarating
+2. `allIcons` ga qo'shing
+3. `ICON_LABELS` ga o'zbekcha nom yozing
+4. **`lib/blocks/types.ts` dagi `socialsBlock.network` enum'iga ham qo'shing** —
+   aks holda ijtimoiy blokda tanlansa saqlashda zod xato beradi
+5. Brend rangi bo'lsa `socialColors` ga qo'shing
+
 ## Yangi blok qo'shish
 
 1. `lib/blocks/types.ts` — zod sxemasiga variant qo'shing

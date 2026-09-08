@@ -60,6 +60,111 @@ export const WebsiteIcon = wrap(
   'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.92 6h-2.95a15.6 15.6 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.92 8ZM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96ZM4.26 14a7.9 7.9 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4H4.26Zm.82 2h2.95c.33 1.27.8 2.47 1.38 3.56A8 8 0 0 1 5.08 16Zm2.95-8H5.08a8 8 0 0 1 4.33-3.56A15.6 15.6 0 0 0 8.03 8ZM12 19.96A13.3 13.3 0 0 1 10.09 16h3.82A13.3 13.3 0 0 1 12 19.96ZM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.7 14.7 0 0 1 0 4Zm.25 5.56c.58-1.09 1.05-2.29 1.38-3.56h2.95a8 8 0 0 1-4.33 3.56ZM16.36 14a16.5 16.5 0 0 0 0-4h3.38a7.9 7.9 0 0 1 0 4h-3.38Z',
 );
 
+
+/** Kontur ikonkalar uchun — ijtimoiy tarmoq belgilaridan farqli, chiziqli uslub */
+const stroke = (name: string, children: React.ReactNode) => {
+  const Icon = (p: P) => (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...p}
+    >
+      {children}
+    </svg>
+  );
+  Icon.displayName = name;
+  return Icon;
+};
+
+export const CartIcon = stroke('CartIcon', (
+  <>
+    <path d="M2.5 3.5H5l2.2 10.7a1.8 1.8 0 0 0 1.8 1.4h7.6a1.8 1.8 0 0 0 1.8-1.4L20.5 7H6" />
+    <circle cx="9.5" cy="19.5" r="1.4" />
+    <circle cx="17" cy="19.5" r="1.4" />
+  </>
+));
+export const CalendarIcon = stroke('CalendarIcon', (
+  <>
+    <rect x="3" y="5" width="18" height="16" rx="2" />
+    <path d="M3 10h18M8 3v4M16 3v4" />
+  </>
+));
+export const StarIcon = stroke('StarIcon', (
+  <path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z" />
+));
+export const HeartIcon = stroke('HeartIcon', (
+  <path d="M12 20S4.5 15.6 4.5 10.6A4 4 0 0 1 12 8.2a4 4 0 0 1 7.5 2.4C19.5 15.6 12 20 12 20Z" />
+));
+export const GiftIcon = stroke('GiftIcon', (
+  <>
+    <rect x="3" y="11" width="18" height="10" rx="1.5" />
+    <path d="M2.5 11V8.5h19V11M12 8.5V21" />
+    <path d="M12 8.5S9.6 8.4 8.6 6.9A2 2 0 0 1 12 5a2 2 0 0 1 3.4 1.9c-1 1.5-3.4 1.6-3.4 1.6Z" />
+  </>
+));
+export const ChatIcon = stroke('ChatIcon', (
+  <path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12Z" />
+));
+export const PlayIcon = stroke('PlayIcon', (
+  <>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M10.2 8.4 16 12l-5.8 3.6V8.4Z" />
+  </>
+));
+export const CameraIcon = stroke('CameraIcon', (
+  <>
+    <path d="M4 8h3l1.5-2.2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z" />
+    <circle cx="12" cy="13.2" r="3.2" />
+  </>
+));
+export const MusicIcon = stroke('MusicIcon', (
+  <>
+    <path d="M9 18V5.5l10-2V16" />
+    <circle cx="6.8" cy="18" r="2.2" />
+    <circle cx="16.8" cy="16" r="2.2" />
+  </>
+));
+export const ClockIcon = stroke('ClockIcon', (
+  <>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 7v5.2l3.4 2" />
+  </>
+));
+export const FireIcon = stroke('FireIcon', (
+  <path d="M12 3s5 4.2 5 8.4a5 5 0 0 1-10 0c0-1.6.8-2.9 1.6-3.6.3 1 1 2 2 2 1.5 0 1.4-4.1 1.4-6.8Z" />
+));
+export const PercentIcon = stroke('PercentIcon', (
+  <>
+    <path d="M6 18 18 6" />
+    <circle cx="7.5" cy="7.5" r="2.2" />
+    <circle cx="16.5" cy="16.5" r="2.2" />
+  </>
+));
+export const TruckIcon = stroke('TruckIcon', (
+  <>
+    <path d="M3 6.5h11v10H3zM14 10h3.6l3.4 3.3v3.2h-7" />
+    <circle cx="7" cy="18.5" r="1.7" />
+    <circle cx="17.5" cy="18.5" r="1.7" />
+  </>
+));
+export const UserIcon = stroke('UserIcon', (
+  <>
+    <circle cx="12" cy="8" r="3.8" />
+    <path d="M4.5 20a7.5 7.5 0 0 1 15 0" />
+  </>
+));
+export const PinIcon = stroke('PinIcon', (
+  <>
+    <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z" />
+    <circle cx="12" cy="10" r="2.6" />
+  </>
+));
+
 export const socialIcons = {
   instagram: InstagramIcon,
   telegram: TelegramIcon,
@@ -87,3 +192,43 @@ export const socialColors: Record<keyof typeof socialIcons, string> = {
   email: '#EA4335',
   website: '#6B7280',
 };
+
+/**
+ * Blokda tanlash mumkin bo'lgan barcha ikonkalar.
+ * Ijtimoiy tarmoqlarning brend rangi bor, oddiylariniki yo'q (mavzu rangini oladi).
+ */
+export const allIcons = {
+  ...socialIcons,
+  cart: CartIcon,
+  calendar: CalendarIcon,
+  star: StarIcon,
+  heart: HeartIcon,
+  gift: GiftIcon,
+  chat: ChatIcon,
+  play: PlayIcon,
+  camera: CameraIcon,
+  music: MusicIcon,
+  clock: ClockIcon,
+  fire: FireIcon,
+  percent: PercentIcon,
+  truck: TruckIcon,
+  user: UserIcon,
+  pin: PinIcon,
+} as const;
+
+export type IconName = keyof typeof allIcons;
+
+export const ICON_LABELS: Record<IconName, string> = {
+  instagram: 'Instagram', telegram: 'Telegram', whatsapp: 'WhatsApp',
+  youtube: 'YouTube', tiktok: 'TikTok', facebook: 'Facebook',
+  x: 'X', linkedin: 'LinkedIn', phone: 'Telefon', email: 'Email',
+  website: 'Sayt', cart: 'Savat', calendar: 'Kalendar', star: 'Yulduz',
+  heart: 'Yurak', gift: 'Sovg‘a', chat: 'Xabar', play: 'Video',
+  camera: 'Kamera', music: 'Musiqa', clock: 'Soat', fire: 'Ommabop',
+  percent: 'Chegirma', truck: 'Yetkazish', user: 'Profil', pin: 'Manzil',
+};
+
+/** Brend rangi bor ikonkalar. Qolganlari mavzu rangini oladi. */
+export function brandColor(name: string): string | null {
+  return name in socialColors ? socialColors[name as keyof typeof socialColors] : null;
+}

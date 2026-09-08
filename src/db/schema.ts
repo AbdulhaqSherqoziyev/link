@@ -63,11 +63,19 @@ export const loginTokens = pgTable(
     id: uuid('id').primaryKey().defaultRandom(),
     token: varchar('token', { length: 64 }).notNull(),
     secretHash: varchar('secret_hash', { length: 64 }).notNull(),
+    /**
+     * Botdagi inline tugma uchun uchinchi sir.
+     * Brauzer yopilgan bo'lsa ham foydalanuvchi shu havola bilan kiradi.
+     */
+    linkTokenHash: varchar('link_token_hash', { length: 64 }),
     /** Bot tasdiqlagach to'ldiriladi */
     telegramId: bigint('telegram_id', { mode: 'number' }),
     telegramUsername: text('telegram_username'),
     telegramName: text('telegram_name'),
     confirmedAt: timestamp('confirmed_at', { withTimezone: true }),
+    /** Har yo'l alohida bir martalik: brauzer va havola bir-biriga xalaqit bermaydi */
+    browserClaimedAt: timestamp('browser_claimed_at', { withTimezone: true }),
+    linkClaimedAt: timestamp('link_claimed_at', { withTimezone: true }),
     expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },

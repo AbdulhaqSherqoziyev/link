@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
-import { eq, and, gt, lt } from 'drizzle-orm';
+import { eq, and, gt, lt, isNull } from 'drizzle-orm';
 import { db } from '@/db';
 import { loginTokens } from '@/db/schema';
 import { hashToken, signInWithTelegram } from '@/lib/auth';
@@ -32,6 +32,8 @@ export async function POST(req: Request) {
       and(
         eq(loginTokens.secretHash, hashToken(body.secret)),
         gt(loginTokens.expiresAt, new Date()),
+        // Brauzer yo'li ham bir martalik
+        isNull(loginTokens.browserClaimedAt),
       ),
     )
     .limit(1);
@@ -45,8 +47,12 @@ export async function POST(req: Request) {
     name: row.telegramName,
   });
 
-  // Bir martalik — ishlatilgach o'chiriladi
-  await db.delete(loginTokens).where(eq(loginTokens.id, row.id));
+  // O'chirmaymiz: botdagi havola hali ham amal qilishi mumkin.
+  // Faqat shu yo'lni yopamiz — qator muddati tugagach o'zi tozalanadi.
+  await db
+    .update(loginTokens)
+    .set({ browserClaimedAt: new Date() })
+    .where(eq(loginTokens.id, row.id));
 
   return NextResponse.json({ status: 'ok', userId: user.id });
 }

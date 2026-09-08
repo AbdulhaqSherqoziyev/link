@@ -1,14 +1,11 @@
 'use client';
 
 import type { Block } from '@/lib/blocks/types';
+import { IconPicker } from './IconPicker';
+import { ColorPicker } from './ColorPicker';
 
 const input =
   'w-full rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-[13px] text-white outline-none transition placeholder:text-white/25 focus:border-[#6c8cff]';
-
-const NETWORKS = [
-  'instagram', 'telegram', 'whatsapp', 'youtube', 'tiktok',
-  'facebook', 'x', 'linkedin', 'phone', 'email', 'website',
-] as const;
 
 /** Blok turiga qarab kerakli maydonlarni ko'rsatadi */
 export function BlockFields({
@@ -30,47 +27,114 @@ export function BlockFields({
             onChange={(e) => set({ url: e.target.value })} />
           <input className={input} placeholder="Kichik izoh (ixtiyoriy)" value={block.subtitle ?? ''}
             onChange={(e) => set({ subtitle: e.target.value || undefined })} />
-          <div className="flex gap-2">
-            <input className={`${input} w-24`} placeholder="Yorliq" value={block.badge ?? ''}
-              onChange={(e) => set({ badge: e.target.value || undefined })} />
-            <select className={input} value={block.icon ?? ''}
-              onChange={(e) => set({ icon: e.target.value || undefined })}>
-              <option value="">Ikonkasiz</option>
-              {NETWORKS.map((n) => <option key={n} value={n}>{n}</option>)}
-            </select>
+          <input className={input} placeholder="Yorliq (masalan «YANGI»)" value={block.badge ?? ''}
+            onChange={(e) => set({ badge: e.target.value || undefined })} />
+
+          <div>
+            <p className="mb-1.5 text-[12px] text-white/45">Ikonka</p>
+            <IconPicker value={block.icon} onChange={(icon) => set({ icon })} />
           </div>
+
+          {block.icon && (
+            <div>
+              <p className="mb-1.5 text-[12px] text-white/45">Ikonka rangi</p>
+              <ColorPicker
+                value={block.iconColor}
+                onChange={(iconColor) => set({ iconColor })}
+                autoLabel="Tugma rangi"
+              />
+            </div>
+          )}
         </div>
       );
 
-    case 'socials':
+    case 'socials': {
+      const STYLES = [
+        { id: 'soft' as const, label: 'Sokin' },
+        { id: 'brand' as const, label: 'Brend rangi' },
+        { id: 'filled' as const, label: 'To‘ldirilgan' },
+      ];
       return (
-        <div className="flex flex-col gap-2">
-          {block.items.map((item, i) => (
-            <div key={i} className="flex gap-2">
-              <select className={`${input} w-32`} value={item.network}
-                onChange={(e) => {
-                  const items = [...block.items];
-                  items[i] = { ...item, network: e.target.value as typeof item.network };
-                  set({ items });
-                }}>
-                {NETWORKS.map((n) => <option key={n} value={n}>{n}</option>)}
-              </select>
-              <input className={input} placeholder="Havola" value={item.url}
-                onChange={(e) => {
-                  const items = [...block.items];
-                  items[i] = { ...item, url: e.target.value };
-                  set({ items });
-                }} />
-              <button type="button" aria-label="O'chirish"
-                onClick={() => set({ items: block.items.filter((_, j) => j !== i) })}
-                className="shrink-0 px-2 text-white/40 transition hover:text-red-400">×</button>
+        <div className="flex flex-col gap-3">
+          <div>
+            <p className="mb-1.5 text-[12px] text-white/45">Ko‘rinishi</p>
+            <div className="grid grid-cols-3 gap-1.5">
+              {STYLES.map((st) => (
+                <button
+                  key={st.id}
+                  type="button"
+                  onClick={() => set({ style: st.id })}
+                  className={`rounded-lg border py-2 text-[12px] transition ${
+                    (block.style ?? 'soft') === st.id
+                      ? 'border-[#6c8cff] bg-[#6c8cff]/15 text-white'
+                      : 'border-white/10 text-white/50 hover:text-white'
+                  }`}
+                >
+                  {st.label}
+                </button>
+              ))}
             </div>
-          ))}
+          </div>
+
+          <div className="flex gap-2">
+            <select className={input} value={block.size ?? 'md'}
+              onChange={(e) => set({ size: e.target.value as 'sm' | 'md' | 'lg' })}>
+              <option value="sm">Kichik</option>
+              <option value="md">O‘rta</option>
+              <option value="lg">Katta</option>
+            </select>
+            <select className={input} value={block.shape ?? 'circle'}
+              onChange={(e) => set({ shape: e.target.value as 'circle' | 'rounded' })}>
+              <option value="circle">Doira</option>
+              <option value="rounded">Kvadrat</option>
+            </select>
+          </div>
+
+          <div className="flex flex-col gap-2">
+            {block.items.map((item, i) => {
+              const patchItem = (p: Partial<(typeof block.items)[number]>) => {
+                const items = [...block.items];
+                items[i] = { ...item, ...p };
+                set({ items });
+              };
+              return (
+                <div key={i} className="rounded-lg border border-white/10 p-2">
+                  <div className="flex gap-2">
+                    <div className="w-36 shrink-0">
+                      <IconPicker
+                        value={item.network}
+                        onChange={(icon) => {
+                          if (icon) patchItem({ network: icon as typeof item.network });
+                        }}
+                      />
+                    </div>
+                    <input className={input} placeholder="Havola" value={item.url}
+                      onChange={(e) => patchItem({ url: e.target.value })} />
+                    <button type="button" aria-label="O'chirish"
+                      onClick={() => set({ items: block.items.filter((_, j) => j !== i) })}
+                      className="shrink-0 px-1 text-white/40 transition hover:text-red-400">×</button>
+                  </div>
+
+                  {(block.style ?? 'soft') !== 'soft' && (
+                    <div className="mt-2">
+                      <ColorPicker
+                        value={item.color}
+                        onChange={(color) => patchItem({ color })}
+                        autoLabel="Brend rangi"
+                      />
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
           <button type="button"
             onClick={() => set({ items: [...block.items, { network: 'telegram', url: '' }] })}
             className="self-start text-[12px] text-[#6c8cff]">+ tarmoq qo‘shish</button>
         </div>
       );
+    }
 
     case 'text':
       return (

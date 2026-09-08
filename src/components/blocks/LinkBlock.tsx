@@ -1,6 +1,6 @@
 import type { z } from 'zod';
 import type { linkBlock } from '@/lib/blocks/types';
-import { socialIcons } from './icons';
+import { allIcons } from './icons';
 import { safeUrl } from '@/lib/utils';
 
 type Props = { block: z.infer<typeof linkBlock>; fill: string };
@@ -11,8 +11,8 @@ type Props = { block: z.infer<typeof linkBlock>; fill: string };
  */
 export function LinkBlock({ block, fill }: Props) {
   const style = block.style ?? fill;
-  const Icon = block.icon && block.icon in socialIcons
-    ? socialIcons[block.icon as keyof typeof socialIcons]
+  const Icon = block.icon && block.icon in allIcons
+    ? allIcons[block.icon as keyof typeof allIcons]
     : null;
 
   const variants: Record<string, string> = {
@@ -35,7 +35,12 @@ export function LinkBlock({ block, fill }: Props) {
         rounded-[var(--radius)] font-medium transition-all duration-200
         active:scale-[0.98] hover:brightness-110 ${variants[style] ?? variants.solid}`}
     >
-      {Icon && <Icon className="h-5 w-5 shrink-0 opacity-90" />}
+      {Icon && (
+        <Icon
+          className="h-5 w-5 shrink-0 opacity-90"
+          style={block.iconColor ? { color: block.iconColor } : undefined}
+        />
+      )}
       <span className="flex min-w-0 flex-1 flex-col items-center text-center">
         <span className="truncate text-[15px] leading-tight">{block.text}</span>
         {block.subtitle && (

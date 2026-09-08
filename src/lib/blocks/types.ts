@@ -12,8 +12,10 @@ export const linkBlock = z.object({
   type: z.literal('link'),
   text: z.string().max(80),
   url: z.string().max(2000),
-  /** lucide ikonka nomi yoki brend: telegram | instagram | whatsapp ... */
+  /** Ikonka nomi — icons.tsx dagi allIcons kalitlari */
   icon: z.string().max(32).optional(),
+  /** Ikonka rangi. Bo'sh bo'lsa tugma rangini oladi. */
+  iconColor: z.string().max(32).optional(),
   subtitle: z.string().max(120).optional(),
   /** tugma ustidagi kichik yorliq: "YANGI", "-20%" */
   badge: z.string().max(16).optional(),
@@ -26,24 +28,28 @@ export const socialsBlock = z.object({
   items: z
     .array(
       z.object({
+        // Ijtimoiy tarmoqlar + umumiy ikonkalar. Ro'yxat icons.tsx dagi
+        // allIcons bilan bir xil bo'lishi kerak.
         network: z.enum([
-          'instagram',
-          'telegram',
-          'whatsapp',
-          'youtube',
-          'tiktok',
-          'facebook',
-          'x',
-          'linkedin',
-          'phone',
-          'email',
-          'website',
+          'instagram', 'telegram', 'whatsapp', 'youtube', 'tiktok',
+          'facebook', 'x', 'linkedin', 'phone', 'email', 'website',
+          'cart', 'calendar', 'star', 'heart', 'gift', 'chat', 'play',
+          'camera', 'music', 'clock', 'fire', 'percent', 'truck', 'user', 'pin',
         ]),
         url: z.string().max(2000),
+        /** Shu ikonka uchun alohida rang. Bo'sh bo'lsa uslubdan olinadi. */
+        color: z.string().max(32).optional(),
       }),
     )
     .max(12),
   size: z.enum(['sm', 'md', 'lg']).optional(),
+  /**
+   * soft   — mavzu rangida (sokin)
+   * brand  — ikonka brend rangida
+   * filled — brend rangi fon, ikonka oq
+   */
+  style: z.enum(['soft', 'brand', 'filled']).optional(),
+  shape: z.enum(['circle', 'rounded']).optional(),
 });
 
 export const textBlock = z.object({

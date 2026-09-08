@@ -10,7 +10,8 @@ AI sahifa yasovchi va to‘liq savdo voronkasi analitikasi.
 
 | Qism | Holati |
 |---|---|
-| Ommaviy sahifa (11 xil blok, 6 tema) | ✅ |
+| Ommaviy sahifa (12 xil blok, 6 tema) | ✅ |
+| 26 ta ikonka: brend ranglari, rang va uslub tanlash | ✅ |
 | AI sahifa yasovchi (Claude Opus 5) | ⏸ **profilaktikada** — kod joyida, `AI_GENERATOR_ENABLED=true` bilan yoqiladi |
 | Bo‘sh sahifa yasash | ✅ AI o‘chiq bo‘lganda asosiy yo‘l |
 | Drag-drop redaktor + jonli ko‘rinish | ✅ |
@@ -83,6 +84,11 @@ TELEGRAM_BOT_USERNAME=sizning_bot
 
 Oqim: foydalanuvchi tugmani bosadi → bot `t.me` havolasi ochiladi → `Start`
 bosiladi → brauzerda avtomatik kiradi.
+
+Bundan tashqari bot **«🚀 Saytga o‘tish»** inline tugmasini yuboradi — brauzer
+yopilgan yoki telefonda boshqa ilovaga o‘tib ketilgan bo‘lsa ham bir bosishda
+kiriladi. Bu tugma faqat sayt HTTPS domenda turganda chiqadi: Telegram inline
+tugmada `localhost` havolasini qabul qilmaydi.
 
 **Lokalda:** Telegram webhook'ni faqat ommaviy HTTPS manzilga yubora oladi,
 shuning uchun `localhost` da webhook ishlamaydi. Buning o‘rniga alohida

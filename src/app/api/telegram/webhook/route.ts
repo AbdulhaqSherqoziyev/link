@@ -2,7 +2,9 @@ import { NextResponse } from 'next/server';
 import { eq, and, gt, desc } from 'drizzle-orm';
 import { db } from '@/db';
 import { users, pages, loginTokens } from '@/db/schema';
+import { randomBytes } from 'node:crypto';
 import { sendMessage, escapeHtml } from '@/lib/telegram';
+import { hashToken } from '@/lib/auth';
 
 export const runtime = 'nodejs';
 
@@ -88,6 +90,11 @@ export async function POST(req: Request) {
     }
 
     const name = [msg.from?.first_name, msg.from?.last_name].filter(Boolean).join(' ');
+
+    // Saytga qaytish uchun alohida bir martalik sir.
+    // /start payload'i chatda ko'rinib qoladi, shuning uchun undan foydalanmaymiz.
+    const linkToken = randomBytes(24).toString('hex');
+
     await db
       .update(loginTokens)
       .set({
@@ -95,12 +102,28 @@ export async function POST(req: Request) {
         telegramUsername: msg.from?.username ?? null,
         telegramName: name || null,
         confirmedAt: new Date(),
+        linkTokenHash: hashToken(linkToken),
       })
       .where(eq(loginTokens.id, row.id));
 
+    const base = process.env.NEXT_PUBLIC_APP_URL ?? '';
+    const backUrl = `${base.replace(/\/$/, '')}/auth/tg?t=${linkToken}`;
+    // Telegram inline tugmada localhost havolasini qabul qilmaydi —
+    // lokal ishlaganda tugmasiz xabar yuboriladi, brauzer baribir o'zi kiradi
+    const canLink = /^https:\/\//.test(base);
+
     await sendMessage(
       chatId,
-      `✅ Tasdiqlandi!\n\nBrauzerga qayting — u yerda avtomatik kirasiz.`,
+      canLink
+        ? `✅ <b>Tasdiqlandi, ${escapeHtml(name || 'xush kelibsiz')}!</b>\n\nDavom etish uchun pastdagi tugmani bosing.`
+        : `✅ <b>Tasdiqlandi!</b>\n\nBrauzerga qayting — u yerda avtomatik kirasiz.`,
+      canLink
+        ? {
+            replyMarkup: {
+              inline_keyboard: [[{ text: '🚀  Saytga o‘tish', url: backUrl }]],
+            },
+          }
+        : undefined,
     );
     return NextResponse.json({ ok: true });
   }
