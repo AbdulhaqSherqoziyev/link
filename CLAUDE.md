@@ -33,6 +33,12 @@ src/db/schema.ts         Drizzle sxemasi
   `components/analytics/tokens.ts` da, hammasi tekshiruvdan o'tgan.
 - **Claude API bilan ishlashdan oldin `claude-api` skilini o'qing.**
   Model: `claude-opus-5`.
+- **Kirishning uchta yo'li bor** (Telegram, Google, telefon) va hammasi
+  `lib/auth.ts` dagi `createSession(userId)` da tugaydi. Yangi usul qo'shsangiz
+  ham shu funksiyaga keling — cookie sozlamalari bir joyda qolsin.
+- **`users` jadvalida uchala identifikator ham ixtiyoriy** (`phone`,
+  `telegram_id`, `google_id`). Postgres unique indeksda NULL'lar teng emas,
+  shuning uchun identifikatorsiz qatorlar bir-biriga xalaqit bermaydi.
 - **O'chirilgan imkoniyatlar `lib/features.ts` da.** Hozir AI yasovchi
   (`AI_GENERATOR_ENABLED`) va onlayn to'lov (`PAYMENTS_ENABLED`) o'chiq.
   O'chirishni **server tomonda ham** amalga oshiring — interfeysda yashirish

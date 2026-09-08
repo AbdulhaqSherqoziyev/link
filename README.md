@@ -21,7 +21,9 @@ AI sahifa yasovchi va to‘liq savdo voronkasi analitikasi.
 | Telegram bot xabarnomasi | ✅ kod tayyor, bot tokeni kerak |
 | Telegram Mini App | ✅ |
 | Analitika: ko‘rish → bosish → ariza → to‘lov | ✅ |
-| Kirish: telefon + SMS kod | ✅ SMS'siz ham ishlaydi (kod konsolga chiqadi) |
+| Kirish: **Telegram bot orqali** | ✅ tavsiya etiladi — bepul, SMS kerak emas |
+| Kirish: **Google OAuth2** | ✅ kalitlar berilsa ishlaydi |
+| Kirish: telefon + SMS kod | ✅ zaxira usul (SMS'siz kod konsolga chiqadi) |
 | Uz / Ru / En (ommaviy sahifa) | ✅ |
 
 ## Ishga tushirish
@@ -44,6 +46,8 @@ Bularsiz ham ishlaydi, lekin tegishli qism o‘chiq bo‘ladi:
 
 | O‘zgaruvchi | Nima uchun | Bo‘lmasa |
 |---|---|---|
+| `TELEGRAM_BOT_TOKEN` + `TELEGRAM_BOT_USERNAME` | Telegram orqali kirish va buyurtma xabarlari | Telegram tugmasi ko‘rinmaydi |
+| `GOOGLE_CLIENT_ID` + `GOOGLE_CLIENT_SECRET` | Google orqali kirish | Google tugmasi ko‘rinmaydi |
 | `AI_GENERATOR_ENABLED` | AI sahifa yasovchini yoqadi | Panel «profilaktikada» deb ko‘rsatadi, bo‘sh sahifa yasaladi |
 | `ANTHROPIC_API_KEY` | AI ishlashi uchun (yuqoridagi yoqilgan bo‘lsa) | AI tugmasi xato qaytaradi |
 | `PAYMENTS_ENABLED` | Payme/Click ni yoqadi | Buyurtma faqat naqd olinadi |
@@ -63,7 +67,49 @@ paydo bo‘lsa `PAYMENTS_ENABLED=true` qilinadi va checkout'da to‘lov usullari
 qayta paydo bo‘ladi. O‘chiq holatda buyurtma yo‘nalishi ham, webhook'lar ham
 server tomonda rad etadi — faqat interfeysda yashirilgani yetarli emas.
 
-## Telegram botni ulash
+## Kirish usullari
+
+Uchtasi ham bir vaqtda ishlaydi; foydalanuvchi o‘ziga qulayini tanlaydi.
+Sozlanmagan usul kirish sahifasida umuman ko‘rinmaydi.
+
+### 1. Telegram (tavsiya etiladi)
+
+`@BotFather` da bot yarating, so‘ng `.env.local` ga:
+
+```
+TELEGRAM_BOT_TOKEN=123456789:AAH...
+TELEGRAM_BOT_USERNAME=sizning_bot
+```
+
+Oqim: foydalanuvchi tugmani bosadi → bot `t.me` havolasi ochiladi → `Start`
+bosiladi → brauzerda avtomatik kiradi. Domen ham, HTTPS ham shart emas,
+shuning uchun lokalda ham ishlaydi.
+
+**Xavfsizlik:** ikkita sir ishlatiladi. `token` `t.me` havolasida ko‘rinadi
+(Telegram chatiga ham tushadi), `secret` esa faqat brauzerda qoladi. Sessiya
+faqat `secret` bilan olinadi — havolani ko‘rgan begona odam kira olmaydi.
+Token bir martalik va 5 daqiqa amal qiladi.
+
+### 2. Google
+
+[console.cloud.google.com](https://console.cloud.google.com) → APIs & Services →
+Credentials → **Create OAuth client ID** → Web application.
+
+**Authorized redirect URI** ga aynan shuni qo‘shing:
+
+```
+http://localhost:3000/api/auth/google/callback     # ishlab chiqish uchun
+https://sizning-domen.uz/api/auth/google/callback  # ishlab turgan sayt uchun
+```
+
+So‘ng `.env.local` ga `GOOGLE_CLIENT_ID` va `GOOGLE_CLIENT_SECRET`.
+
+### 3. Telefon + SMS
+
+Zaxira usul. `ESKIZ_EMAIL`/`ESKIZ_PASSWORD` bo‘lmasa kod terminalga chiqadi —
+ishlab chiqish uchun yetarli, lekin real foydalanuvchilar uchun emas.
+
+## Telegram botni ulash (xabarnomalar uchun)
 
 ```bash
 npx tsx --env-file=.env.local scripts/set-webhook.ts https://sizning-domeningiz.uz

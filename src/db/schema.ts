@@ -18,21 +18,60 @@ import type { Blocks, Theme, SeoMeta } from '@/lib/blocks/types';
  * Payme ham tiyinda ishlaydi, shuning uchun konvertatsiya shart emas.
  */
 
+/**
+ * Foydalanuvchi uchta yo'l bilan kirishi mumkin: Telegram, Google yoki telefon.
+ * Shuning uchun uchala identifikator ham ixtiyoriy — lekin kamida bittasi bo'ladi.
+ * Postgres unique indeksda NULL'lar bir-biriga teng emas, shuning uchun
+ * identifikatori yo'q foydalanuvchilar bir-biriga xalaqit bermaydi.
+ */
 export const users = pgTable(
   'users',
   {
     id: uuid('id').primaryKey().defaultRandom(),
-    phone: varchar('phone', { length: 20 }).notNull(),
+    phone: varchar('phone', { length: 20 }),
     name: text('name'),
     email: text('email'),
+    avatarUrl: text('avatar_url'),
     telegramId: bigint('telegram_id', { mode: 'number' }),
     telegramUsername: text('telegram_username'),
+    googleId: text('google_id'),
     locale: varchar('locale', { length: 5 }).notNull().default('uz'),
     plan: varchar('plan', { length: 20 }).notNull().default('free'),
     planExpiresAt: timestamp('plan_expires_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [uniqueIndex('users_phone_idx').on(t.phone), index('users_telegram_idx').on(t.telegramId)],
+  (t) => [
+    uniqueIndex('users_phone_idx').on(t.phone),
+    uniqueIndex('users_telegram_idx').on(t.telegramId),
+    uniqueIndex('users_google_idx').on(t.googleId),
+    index('users_email_idx').on(t.email),
+  ],
+);
+
+/**
+ * Telegram orqali kirish uchun bir martalik token.
+ *
+ * Ikkita sir ishlatiladi:
+ *  - token  — t.me havolasida ko'rinadi, Telegram chatiga ham tushadi
+ *  - secret — faqat brauzerda qoladi
+ * Tasdiqlash token bilan, sessiyani olish esa secret bilan bo'ladi. Shu tufayli
+ * havolani ko'rgan begona odam sessiyani o'zlashtira olmaydi.
+ */
+export const loginTokens = pgTable(
+  'login_tokens',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    token: varchar('token', { length: 64 }).notNull(),
+    secretHash: varchar('secret_hash', { length: 64 }).notNull(),
+    /** Bot tasdiqlagach to'ldiriladi */
+    telegramId: bigint('telegram_id', { mode: 'number' }),
+    telegramUsername: text('telegram_username'),
+    telegramName: text('telegram_name'),
+    confirmedAt: timestamp('confirmed_at', { withTimezone: true }),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex('login_tokens_token_idx').on(t.token)],
 );
 
 export const pages = pgTable(
@@ -231,6 +270,7 @@ export const otpCodes = pgTable(
 );
 
 export type User = typeof users.$inferSelect;
+export type LoginToken = typeof loginTokens.$inferSelect;
 export type Page = typeof pages.$inferSelect;
 export type Product = typeof products.$inferSelect;
 export type Lead = typeof leads.$inferSelect;

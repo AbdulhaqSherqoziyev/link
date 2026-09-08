@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
-import { normalizePhone, verifyOtp, signIn } from '@/lib/auth';
+import { normalizePhone, verifyOtp, signInWithPhone } from '@/lib/auth';
 
 export const runtime = 'nodejs';
 
@@ -20,6 +20,6 @@ export async function POST(req: Request) {
   if (!(await verifyOtp(phone, body.code)))
     return NextResponse.json({ error: 'Kod noto‘g‘ri yoki eskirgan' }, { status: 401 });
 
-  const user = await signIn(phone);
+  const user = await signInWithPhone(phone);
   return NextResponse.json({ ok: true, userId: user.id });
 }

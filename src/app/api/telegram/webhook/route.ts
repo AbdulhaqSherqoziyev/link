@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
-import { eq, desc } from 'drizzle-orm';
+import { eq, and, gt, desc } from 'drizzle-orm';
 import { db } from '@/db';
-import { users, pages } from '@/db/schema';
+import { users, pages, loginTokens } from '@/db/schema';
 import { sendMessage, escapeHtml } from '@/lib/telegram';
 
 export const runtime = 'nodejs';
@@ -9,7 +9,7 @@ export const runtime = 'nodejs';
 type TgUpdate = {
   message?: {
     chat: { id: number };
-    from?: { id: number; username?: string; first_name?: string };
+    from?: { id: number; username?: string; first_name?: string; last_name?: string };
     text?: string;
     contact?: { phone_number: string; user_id?: number };
   };
@@ -69,6 +69,38 @@ export async function POST(req: Request) {
       chatId,
       `✅ Hisobingiz ulandi!\n\nEndi arizalar va buyurtmalar shu yerga keladi.\n` +
         `Sahifalaringiz: ${owned.length} ta`,
+    );
+    return NextResponse.json({ ok: true });
+  }
+
+  // /start <token> — saytdagi kirish so'rovini tasdiqlaydi
+  const startToken = text.match(/^\/start\s+([a-f0-9]{32})$/)?.[1];
+  if (startToken) {
+    const [row] = await db
+      .select()
+      .from(loginTokens)
+      .where(and(eq(loginTokens.token, startToken), gt(loginTokens.expiresAt, new Date())))
+      .limit(1);
+
+    if (!row) {
+      await sendMessage(chatId, 'Havola eskirgan. Saytda qaytadan «Telegram orqali kirish» ni bosing.');
+      return NextResponse.json({ ok: true });
+    }
+
+    const name = [msg.from?.first_name, msg.from?.last_name].filter(Boolean).join(' ');
+    await db
+      .update(loginTokens)
+      .set({
+        telegramId: chatId,
+        telegramUsername: msg.from?.username ?? null,
+        telegramName: name || null,
+        confirmedAt: new Date(),
+      })
+      .where(eq(loginTokens.id, row.id));
+
+    await sendMessage(
+      chatId,
+      `✅ Tasdiqlandi!\n\nBrauzerga qayting — u yerda avtomatik kirasiz.`,
     );
     return NextResponse.json({ ok: true });
   }
