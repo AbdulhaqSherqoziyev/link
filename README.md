@@ -82,8 +82,21 @@ TELEGRAM_BOT_USERNAME=sizning_bot
 ```
 
 Oqim: foydalanuvchi tugmani bosadi → bot `t.me` havolasi ochiladi → `Start`
-bosiladi → brauzerda avtomatik kiradi. Domen ham, HTTPS ham shart emas,
-shuning uchun lokalda ham ishlaydi.
+bosiladi → brauzerda avtomatik kiradi.
+
+**Lokalda:** Telegram webhook'ni faqat ommaviy HTTPS manzilga yubora oladi,
+shuning uchun `localhost` da webhook ishlamaydi. Buning o‘rniga alohida
+terminalda «tinglovchi»ni ishga tushiring — tunnel kerak emas:
+
+```bash
+npx tsx --env-file=.env.local scripts/bot-poll.ts
+```
+
+**Ishlab turgan saytda** bu skript kerak emas, webhook ishlatiladi:
+
+```bash
+npx tsx --env-file=.env.local scripts/set-webhook.ts https://domen.uz
+```
 
 **Xavfsizlik:** ikkita sir ishlatiladi. `token` `t.me` havolasida ko‘rinadi
 (Telegram chatiga ham tushadi), `secret` esa faqat brauzerda qoladi. Sessiya
