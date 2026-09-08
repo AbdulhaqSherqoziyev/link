@@ -5,6 +5,7 @@ import { pages, products } from '@/db/schema';
 import { getUser } from '@/lib/auth';
 import { generatePage, toPageData } from '@/lib/ai';
 import { uniqueSlug } from '@/lib/slug';
+import { aiGeneratorEnabled } from '@/lib/features';
 
 export const runtime = 'nodejs';
 // AI javobi 30 soniyagacha cho'zilishi mumkin
@@ -13,6 +14,12 @@ export const maxDuration = 60;
 const schema = z.object({ description: z.string().min(10).max(1000) });
 
 export async function POST(req: Request) {
+  if (!aiGeneratorEnabled())
+    return NextResponse.json(
+      { error: 'AI yasovchi vaqtincha profilaktikada. Bo‘sh sahifadan boshlang.' },
+      { status: 503 },
+    );
+
   const user = await getUser();
   if (!user) return NextResponse.json({ error: 'Avval tizimga kiring' }, { status: 401 });
 

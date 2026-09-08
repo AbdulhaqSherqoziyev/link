@@ -17,6 +17,7 @@ export const BLOCK_LABELS: Record<Block['type'], string> = {
   faq: 'Savol-javob',
   timer: 'Taymer',
   map: 'Manzil',
+  donate: 'Qo‘llab-quvvatlash',
   spacer: 'Bo‘sh joy',
 };
 
@@ -43,6 +44,7 @@ export function BlockCard({
     : block.type === 'form' ? (block.title ?? 'Forma')
     : block.type === 'map' ? block.address
     : block.type === 'products' ? (block.title ?? 'Katalog')
+    : block.type === 'donate' ? (block.title ?? 'Qo‘llab-quvvatlash')
     : '';
 
   return (

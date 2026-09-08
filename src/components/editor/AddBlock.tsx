@@ -6,7 +6,7 @@ import type { Block, BlockType } from '@/lib/blocks/types';
 import { BLOCK_LABELS } from './BlockCard';
 
 const ORDER: BlockType[] = [
-  'link', 'socials', 'text', 'products', 'form', 'faq', 'image', 'video', 'timer', 'map', 'spacer',
+  'link', 'socials', 'text', 'products', 'form', 'faq', 'donate', 'image', 'video', 'timer', 'map', 'spacer',
 ];
 
 /** Yangi blokni bo'sh, lekin ishlaydigan holatda yaratadi */
@@ -46,6 +46,14 @@ export function makeBlock(type: BlockType): Block {
       };
     case 'map':
       return { id, type, title: 'Bizning manzil', address: '' };
+    case 'donate':
+      return {
+        id, type,
+        title: 'Ishimni qo‘llab-quvvatlang',
+        description: 'Agar foydali bo‘lgan bo‘lsa, bir piyola qahva ulashing.',
+        url: 'https://buymeacoffee.com/',
+        buttonText: 'Qahva ulashish',
+      };
     case 'spacer':
       return { id, type, size: 'md' };
   }

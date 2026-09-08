@@ -9,6 +9,7 @@ import { CartBar } from '@/components/store/CartBar';
 import { Analytics } from '@/components/Analytics';
 import { TelegramApp } from '@/components/TelegramApp';
 import { getDict, htmlLang } from '@/lib/i18n';
+import { paymentsEnabled } from '@/lib/features';
 
 export const revalidate = 300;
 
@@ -108,7 +109,7 @@ export default async function PublicPage({ params }: Props) {
   return (
     <CartProvider pageId={page.id}>
       {content}
-      <CartBar pageId={page.id} dict={dict} />
+      <CartBar pageId={page.id} dict={dict} paymentsOn={paymentsEnabled()} />
     </CartProvider>
   );
 }

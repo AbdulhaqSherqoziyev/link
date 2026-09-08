@@ -5,6 +5,7 @@ import { db } from '@/db';
 import { pages, leads, orders, events } from '@/db/schema';
 import { getUser } from '@/lib/auth';
 import { AiCreate } from './AiCreate';
+import { aiGeneratorEnabled } from '@/lib/features';
 import { count, sum, and } from 'drizzle-orm';
 import { formatSom } from '@/lib/money';
 
@@ -53,7 +54,7 @@ export default async function Dashboard() {
       </header>
 
       <main className="mx-auto max-w-3xl px-4 py-8">
-        <AiCreate />
+        <AiCreate aiEnabled={aiGeneratorEnabled()} />
 
         <h2 className="mb-3 mt-10 text-[15px] font-semibold text-white/70">
           Sahifalaringiz ({list.length})
@@ -61,7 +62,7 @@ export default async function Dashboard() {
 
         {list.length === 0 ? (
           <p className="rounded-2xl border border-dashed border-white/15 px-4 py-10 text-center text-sm text-white/40">
-            Hali sahifa yo‘q. Yuqorida biznesingizni yozing — AI yasab beradi.
+            Hali sahifa yo‘q. Yuqoridagi tugmadan boshlang.
           </p>
         ) : (
           <div className="flex flex-col gap-3">

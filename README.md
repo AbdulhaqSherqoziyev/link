@@ -11,12 +11,13 @@ AI sahifa yasovchi va to‘liq savdo voronkasi analitikasi.
 | Qism | Holati |
 |---|---|
 | Ommaviy sahifa (11 xil blok, 6 tema) | ✅ |
-| AI sahifa yasovchi (Claude Opus 5) | ✅ kod tayyor, `ANTHROPIC_API_KEY` kerak |
+| AI sahifa yasovchi (Claude Opus 5) | ⏸ **profilaktikada** — kod joyida, `AI_GENERATOR_ENABLED=true` bilan yoqiladi |
+| Bo‘sh sahifa yasash | ✅ AI o‘chiq bo‘lganda asosiy yo‘l |
 | Drag-drop redaktor + jonli ko‘rinish | ✅ |
 | Mahsulot katalogi va savatcha | ✅ |
-| Payme merchant API (JSON-RPC) | ✅ kod tayyor, merchant kalitlari kerak |
-| Click merchant API (Prepare/Complete) | ✅ kod tayyor, merchant kalitlari kerak |
-| Naqd to‘lov (yetkazib berishda) | ✅ to‘liq ishlaydi |
+| Naqd to‘lov (yetkazib berishda) | ✅ hozirgi yagona usul |
+| Qo‘llab-quvvatlash bloki (BuyMeACoffee) | ✅ |
+| Payme / Click | ⏸ **o‘chirilgan** — kod joyida, `PAYMENTS_ENABLED=true` bilan yoqiladi |
 | Telegram bot xabarnomasi | ✅ kod tayyor, bot tokeni kerak |
 | Telegram Mini App | ✅ |
 | Analitika: ko‘rish → bosish → ariza → to‘lov | ✅ |
@@ -43,11 +44,24 @@ Bularsiz ham ishlaydi, lekin tegishli qism o‘chiq bo‘ladi:
 
 | O‘zgaruvchi | Nima uchun | Bo‘lmasa |
 |---|---|---|
-| `ANTHROPIC_API_KEY` | AI sahifa yasovchi | Tugma xato qaytaradi |
+| `AI_GENERATOR_ENABLED` | AI sahifa yasovchini yoqadi | Panel «profilaktikada» deb ko‘rsatadi, bo‘sh sahifa yasaladi |
+| `ANTHROPIC_API_KEY` | AI ishlashi uchun (yuqoridagi yoqilgan bo‘lsa) | AI tugmasi xato qaytaradi |
+| `PAYMENTS_ENABLED` | Payme/Click ni yoqadi | Buyurtma faqat naqd olinadi |
 | `TELEGRAM_BOT_TOKEN` | Buyurtma xabarnomalari | Xabar yuborilmaydi, buyurtma saqlanadi |
 | `ESKIZ_EMAIL` / `ESKIZ_PASSWORD` | SMS kodlari | Kod konsolga chiqadi |
 | `PAYME_MERCHANT_ID` / `PAYME_KEY` | Payme to‘lovi | To‘lov havolasi `null` |
 | `CLICK_SERVICE_ID` / `CLICK_SECRET_KEY` | Click to‘lovi | To‘lov havolasi `null` |
+
+## Hozirgi model: bepul + donat
+
+Xizmat butunlay bepul. Sahifada onlayn to‘lov yo‘q — buyurtma naqd olinadi
+(yetkazib berishda). Sotuvchi xohlasa sahifasiga **«Qo‘llab-quvvatlash»** blokini
+qo‘shib, o‘z BuyMeACoffee (yoki Patreon va h.k.) havolasini qo‘yadi.
+
+Payme/Click kodi o‘chirilgan holda repozitoriyda qoladi: merchant shartnoma
+paydo bo‘lsa `PAYMENTS_ENABLED=true` qilinadi va checkout'da to‘lov usullari
+qayta paydo bo‘ladi. O‘chiq holatda buyurtma yo‘nalishi ham, webhook'lar ham
+server tomonda rad etadi — faqat interfeysda yashirilgani yetarli emas.
 
 ## Telegram botni ulash
 

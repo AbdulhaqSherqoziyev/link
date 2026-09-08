@@ -5,11 +5,16 @@ import { orders, payments, pages } from '@/db/schema';
 import { ClickError, ClickAction, checkClickSign, clickAmountMatches } from '@/lib/payments/click';
 import { sendMessage } from '@/lib/telegram';
 import { formatSom } from '@/lib/money';
+import { paymentsEnabled } from '@/lib/features';
 
 export const runtime = 'nodejs';
 
 /** Click form-urlencoded yuboradi, JSON emas */
 export async function POST(req: Request) {
+  // Onlayn to'lov o'chirilgan — provayder ham kira olmaydi
+  if (!paymentsEnabled())
+    return NextResponse.json({ error: ClickError.ACTION_NOT_FOUND, error_note: 'Disabled' });
+
   const form = await req.formData();
   const p = Object.fromEntries([...form.entries()].map(([k, v]) => [k, String(v)])) as Record<string, string>;
 

@@ -20,7 +20,16 @@ function payMethods(dict: Dict): { id: PayMethod; label: string; hint: string }[
  * Savatcha paneli + checkout. Taplink'da bu yo'q — u yerda mijoz
  * DM ga yozishi kerak. Bu yerda buyurtma 3 ta maydonda tugaydi.
  */
-export function CartBar({ pageId, dict }: { pageId: string; dict: Dict }) {
+export function CartBar({
+  pageId,
+  dict,
+  paymentsOn,
+}: {
+  pageId: string;
+  dict: Dict;
+  /** Onlayn to'lov yoqilganmi. O'chiq bo'lsa buyurtma naqd olinadi. */
+  paymentsOn: boolean;
+}) {
   const methods = payMethods(dict);
   const money = (v: number) => formatSom(v, { currency: dict.currency });
   const { lines, total, count, setQty, clear } = useCart();
@@ -28,7 +37,7 @@ export function CartBar({ pageId, dict }: { pageId: string; dict: Dict }) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [address, setAddress] = useState('');
-  const [method, setMethod] = useState<PayMethod>('payme');
+  const [method, setMethod] = useState<PayMethod>('cash');
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
   const [error, setError] = useState('');
   const [orderNo, setOrderNo] = useState<number | null>(null);
@@ -158,23 +167,30 @@ export function CartBar({ pageId, dict }: { pageId: string; dict: Dict }) {
               <input required type="tel" inputMode="tel" placeholder="+998 90 123 45 67" value={phone} onChange={(e) => setPhone(e.target.value)} className={inputCls} />
               <input placeholder={dict.address} value={address} onChange={(e) => setAddress(e.target.value)} className={inputCls} />
 
-              <div className="mt-1 grid grid-cols-3 gap-2">
-                {methods.map((m) => (
-                  <button
-                    key={m.id}
-                    type="button"
-                    onClick={() => setMethod(m.id)}
-                    className={`flex flex-col items-center rounded-[var(--radius)] border px-2 py-3 transition ${
-                      method === m.id
-                        ? 'border-[var(--accent)] bg-[var(--accent)]/15 text-[var(--text)]'
-                        : 'border-white/10 bg-[var(--card)] text-[var(--muted)]'
-                    }`}
-                  >
-                    <span className="text-[14px] font-semibold">{m.label}</span>
-                    <span className="mt-0.5 text-[11px] opacity-70">{m.hint}</span>
-                  </button>
-                ))}
-              </div>
+              {paymentsOn ? (
+                <div className="mt-1 grid grid-cols-3 gap-2">
+                  {methods.map((m) => (
+                    <button
+                      key={m.id}
+                      type="button"
+                      onClick={() => setMethod(m.id)}
+                      className={`flex flex-col items-center rounded-[var(--radius)] border px-2 py-3 transition ${
+                        method === m.id
+                          ? 'border-[var(--accent)] bg-[var(--accent)]/15 text-[var(--text)]'
+                          : 'border-white/10 bg-[var(--card)] text-[var(--muted)]'
+                      }`}
+                    >
+                      <span className="text-[14px] font-semibold">{m.label}</span>
+                      <span className="mt-0.5 text-[11px] opacity-70">{m.hint}</span>
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                // Onlayn to'lov o'chirilgan — tanlov ko'rsatilmaydi, chalkashlik bo'lmasin
+                <p className="mt-1 rounded-[var(--radius)] bg-[var(--card)] px-4 py-3 text-center text-[13px] text-[var(--muted)]">
+                  {dict.payOnDelivery}
+                </p>
+              )}
 
               {error && <p className="text-center text-[13px] text-red-400">{error}</p>}
 

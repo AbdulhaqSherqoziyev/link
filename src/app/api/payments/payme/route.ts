@@ -10,6 +10,7 @@ import {
 } from '@/lib/payments/payme';
 import { sendMessage } from '@/lib/telegram';
 import { formatSom } from '@/lib/money';
+import { paymentsEnabled } from '@/lib/features';
 
 export const runtime = 'nodejs';
 
@@ -19,6 +20,12 @@ const TIMEOUT_MS = 12 * 60 * 60 * 1000;
 type Rpc = { id?: unknown; method?: string; params?: Record<string, unknown> };
 
 export async function POST(req: Request) {
+  // Onlayn to'lov o'chirilgan — provayder ham kira olmaydi
+  if (!paymentsEnabled())
+    return NextResponse.json(
+      paymeErrorResponse(null, PaymeError.METHOD_NOT_FOUND, 'To‘lov o‘chirilgan'),
+    );
+
   if (!checkPaymeAuth(req.headers.get('authorization'))) {
     return NextResponse.json(
       paymeErrorResponse(null, PaymeError.ACCESS_DENIED, 'Ruxsat yo‘q'),

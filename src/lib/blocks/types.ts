@@ -126,6 +126,16 @@ export const mapBlock = z.object({
   lng: z.number().optional(),
 });
 
+export const donateBlock = z.object({
+  ...base,
+  type: z.literal('donate'),
+  title: z.string().max(120).optional(),
+  description: z.string().max(300).optional(),
+  /** BuyMeACoffee yoki boshqa qo'llab-quvvatlash havolasi */
+  url: z.string().max(2000),
+  buttonText: z.string().max(40).optional(),
+});
+
 export const spacerBlock = z.object({
   ...base,
   type: z.literal('spacer'),
@@ -143,6 +153,7 @@ export const blockSchema = z.discriminatedUnion('type', [
   faqBlock,
   timerBlock,
   mapBlock,
+  donateBlock,
   spacerBlock,
 ]);
 

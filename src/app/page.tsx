@@ -4,43 +4,43 @@ import { getUser } from '@/lib/auth';
 export const metadata = {
   title: 'Taplink UZ — bitta havola, butun biznesingiz',
   description:
-    'Instagram bio uchun sahifa: AI yasab beradi, Payme/Click orqali to‘lov qabul qiladi, buyurtmani Telegram’ga yuboradi.',
+    'Instagram bio uchun bepul sahifa: tugmalar, mahsulot katalogi va buyurtma. Buyurtma to‘g‘ridan-to‘g‘ri Telegram’ga tushadi.',
 };
 
 const STEPS = [
   {
     n: '1',
-    title: 'Biznesingizni yozing',
-    text: 'Bir-ikki gap yetarli: nima sotasiz, qayerdasiz, qanday bog‘lanish mumkin.',
+    title: 'Sahifa yasang',
+    text: 'Bloklarni qo‘shasiz: tugmalar, aloqa, mahsulot katalogi, savol-javob. Bir necha daqiqa oladi.',
   },
   {
     n: '2',
-    title: 'AI sahifani yasaydi',
-    text: 'Tugmalar, matnlar, narxlar va dizayn — hammasi tayyor holda chiqadi. Keyin xohlaganingizni o‘zgartirasiz.',
+    title: 'Havolani bioga qo‘ying',
+    text: 'Instagram, Telegram yoki TikTok bio’ga. Mijoz bosadi va hamma narsani bitta joyda ko‘radi.',
   },
   {
     n: '3',
-    title: 'Havolani bioga qo‘ying',
-    text: 'Mijoz bosadi, mahsulot tanlaydi, to‘laydi. Buyurtma sizga Telegram’ga tushadi.',
+    title: 'Buyurtmani qabul qiling',
+    text: 'Mijoz mahsulot tanlaydi va buyurtma beradi. Kim, nima, qancha — hammasi Telegram’ingizga tushadi.',
   },
 ];
 
 const FEATURES = [
   {
-    title: 'Payme, Click va naqd',
-    text: 'Mijoz sahifadan turib to‘laydi. Naqd tanlasa — yetkazib berishda olasiz.',
+    title: 'Butunlay bepul',
+    text: 'Pullik tarif yo‘q, komissiya yo‘q, karta so‘ralmaydi. Yoqsa — sahifangizga qo‘llab-quvvatlash tugmasini qo‘yasiz.',
   },
   {
     title: 'Buyurtma Telegram’ga tushadi',
-    text: 'Kim, nima, qancha, telefon raqami — hammasi darhol telefoningizda.',
+    text: 'Kim, nima, qancha, telefon raqami — hammasi darhol telefoningizda. DM’da yozishmalar kerak emas.',
   },
   {
-    title: 'AI sahifa yasovchi',
-    text: 'Bo‘sh sahifadan boshlamaysiz. Bir daqiqada tayyor sahifa, keyin tahrirlaysiz.',
+    title: 'Mahsulot katalogi va savatcha',
+    text: 'Narxlar, rasmlar, savatcha va buyurtma formasi. To‘lov yetkazib berishda naqd olinadi.',
   },
   {
     title: 'Haqiqiy analitika',
-    text: 'Ko‘rish → bosish → ariza → to‘lov. Qaysi tugma ishlayotgani va pul qayerdan kelayotgani ko‘rinadi.',
+    text: 'Ko‘rish → bosish → ariza → buyurtma. Qaysi tugma ishlayotgani va mijoz qayerdan kelayotgani ko‘rinadi.',
   },
   {
     title: 'Telegram Mini App',
@@ -78,9 +78,9 @@ export default async function Landing() {
             </span>
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-[16px] leading-relaxed text-white/55">
-            Instagram bio uchun sahifa. Biznesingizni bir gap bilan yozasiz —
-            AI tugmalari, narxlari va dizayni bilan yasab beradi. Mijoz shu yerdan
-            to‘laydi, buyurtma sizga Telegram’ga tushadi.
+            Instagram bio uchun bepul sahifa. Tugmalar, mahsulot katalogi va
+            buyurtma formasi — hammasi bitta havolada. Mijoz buyurtma bersa,
+            xabar to‘g‘ridan-to‘g‘ri Telegram’ingizga tushadi.
           </p>
 
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -99,7 +99,7 @@ export default async function Landing() {
           </div>
 
           <p className="mt-4 text-[13px] text-white/35">
-            Karta talab qilinmaydi · 1 daqiqada tayyor
+            Butunlay bepul · Karta talab qilinmaydi
           </p>
         </section>
 
@@ -123,8 +123,8 @@ export default async function Landing() {
         <section className="border-t border-white/10 py-16">
           <h2 className="text-center text-2xl font-bold">Nimasi bilan farq qiladi</h2>
           <p className="mx-auto mt-2 max-w-lg text-center text-[15px] text-white/45">
-            Xalqaro xizmatlar O‘zbekistonda to‘lov qabul qila olmaydi va Telegram bilan
-            ishlamaydi. Biz shu ikkisidan boshladik.
+            Xalqaro xizmatlar Telegram bilan ishlamaydi va pul so‘raydi.
+            Biz bepulmiz va Telegram’dan boshladik.
           </p>
 
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -13,6 +13,7 @@ import { ProductsBlock } from './ProductsBlock';
 import { FaqBlock } from './FaqBlock';
 import { TimerBlock } from './TimerBlock';
 import { MapBlock } from './MapBlock';
+import { DonateBlock } from './DonateBlock';
 import { SpacerBlock } from './SpacerBlock';
 
 type Ctx = { pageId: string; products: Product[]; theme: Theme; dict: Dict };
@@ -42,6 +43,8 @@ export function RenderBlock({ block, ctx }: { block: Block; ctx: Ctx }) {
       return <TimerBlock block={block} dict={ctx.dict} />;
     case 'map':
       return <MapBlock block={block} />;
+    case 'donate':
+      return <DonateBlock block={block} />;
     case 'spacer':
       return <SpacerBlock block={block} />;
     default: {

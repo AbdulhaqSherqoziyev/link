@@ -33,6 +33,10 @@ src/db/schema.ts         Drizzle sxemasi
   `components/analytics/tokens.ts` da, hammasi tekshiruvdan o'tgan.
 - **Claude API bilan ishlashdan oldin `claude-api` skilini o'qing.**
   Model: `claude-opus-5`.
+- **O'chirilgan imkoniyatlar `lib/features.ts` da.** Hozir AI yasovchi
+  (`AI_GENERATOR_ENABLED`) va onlayn to'lov (`PAYMENTS_ENABLED`) o'chiq.
+  O'chirishni **server tomonda ham** amalga oshiring — interfeysda yashirish
+  yetarli emas, yo'nalish ham rad etishi kerak.
 
 ## Yangi blok qo'shish
 

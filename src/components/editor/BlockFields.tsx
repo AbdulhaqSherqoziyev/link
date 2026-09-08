@@ -217,6 +217,24 @@ export function BlockFields({
         </div>
       );
 
+    case 'donate':
+      return (
+        <div className="flex flex-col gap-2">
+          <input className={input} placeholder="Sarlavha" value={block.title ?? ''}
+            onChange={(e) => set({ title: e.target.value || undefined })} />
+          <textarea rows={2} className={`${input} resize-none`} placeholder="Qisqa izoh"
+            value={block.description ?? ''}
+            onChange={(e) => set({ description: e.target.value || undefined })} />
+          <input className={input} placeholder="https://buymeacoffee.com/nomingiz"
+            value={block.url} onChange={(e) => set({ url: e.target.value })} />
+          <input className={input} placeholder="Tugma matni" value={block.buttonText ?? ''}
+            onChange={(e) => set({ buttonText: e.target.value || undefined })} />
+          <p className="text-[11px] text-white/35">
+            BuyMeACoffee, Patreon yoki istalgan qo‘llab-quvvatlash havolasi
+          </p>
+        </div>
+      );
+
     case 'spacer':
       return (
         <select className={input} value={block.size}

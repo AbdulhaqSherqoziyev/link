@@ -6,6 +6,7 @@ import { orders, pages, products, events, type OrderItem } from '@/db/schema';
 import { sendMessage, escapeHtml } from '@/lib/telegram';
 import { buildPaymentUrl } from '@/lib/payments';
 import { formatSom } from '@/lib/money';
+import { paymentsEnabled } from '@/lib/features';
 
 export const runtime = 'nodejs';
 
@@ -28,6 +29,13 @@ export async function POST(req: Request) {
   } catch {
     return NextResponse.json({ error: 'Ma‘lumot noto‘g‘ri' }, { status: 400 });
   }
+
+  // Interfeysga ishonmaymiz: onlayn to'lov o'chiq bo'lsa so'rov ham rad etiladi
+  if (!paymentsEnabled() && body.paymentMethod !== 'cash')
+    return NextResponse.json(
+      { error: 'Onlayn to‘lov vaqtincha o‘chirilgan. Naqd to‘lovni tanlang.' },
+      { status: 400 },
+    );
 
   const [page] = await db.select().from(pages).where(eq(pages.id, body.pageId)).limit(1);
   if (!page) return NextResponse.json({ error: 'Sahifa topilmadi' }, { status: 404 });
