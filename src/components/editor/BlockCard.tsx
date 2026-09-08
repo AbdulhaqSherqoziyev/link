@@ -1,0 +1,113 @@
+'use client';
+
+import { useState } from 'react';
+import { useSortable } from '@dnd-kit/sortable';
+import { CSS } from '@dnd-kit/utilities';
+import type { Block } from '@/lib/blocks/types';
+import { BlockFields } from './BlockFields';
+
+export const BLOCK_LABELS: Record<Block['type'], string> = {
+  link: 'Tugma',
+  socials: 'Ijtimoiy tarmoqlar',
+  text: 'Matn',
+  image: 'Rasm',
+  video: 'Video',
+  form: 'Ariza formasi',
+  products: 'Mahsulotlar',
+  faq: 'Savol-javob',
+  timer: 'Taymer',
+  map: 'Manzil',
+  spacer: 'Bo‘sh joy',
+};
+
+/** Blok kartasi — sudrab tartibini o'zgartirish va sozlamalarni ochish */
+export function BlockCard({
+  block,
+  onChange,
+  onRemove,
+}: {
+  block: Block;
+  onChange: (b: Block) => void;
+  onRemove: () => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
+    id: block.id,
+  });
+
+  const summary =
+    block.type === 'link' ? block.text
+    : block.type === 'text' ? block.content.slice(0, 40)
+    : block.type === 'socials' ? `${block.items.length} ta tarmoq`
+    : block.type === 'faq' ? `${block.items.length} ta savol`
+    : block.type === 'form' ? (block.title ?? 'Forma')
+    : block.type === 'map' ? block.address
+    : block.type === 'products' ? (block.title ?? 'Katalog')
+    : '';
+
+  return (
+    <div
+      ref={setNodeRef}
+      style={{ transform: CSS.Transform.toString(transform), transition }}
+      className={`rounded-xl border bg-white/[0.03] transition ${
+        isDragging ? 'z-10 border-[#6c8cff] shadow-xl' : 'border-white/10'
+      } ${block.hidden ? 'opacity-50' : ''}`}
+    >
+      <div className="flex items-center gap-2 p-3">
+        <button
+          type="button"
+          aria-label="Sudrab ko'chirish"
+          {...attributes}
+          {...listeners}
+          className="cursor-grab touch-none px-1 text-white/25 transition hover:text-white/60 active:cursor-grabbing"
+        >
+          <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current">
+            <circle cx="9" cy="6" r="1.6" /><circle cx="15" cy="6" r="1.6" />
+            <circle cx="9" cy="12" r="1.6" /><circle cx="15" cy="12" r="1.6" />
+            <circle cx="9" cy="18" r="1.6" /><circle cx="15" cy="18" r="1.6" />
+          </svg>
+        </button>
+
+        <button type="button" onClick={() => setOpen(!open)} className="min-w-0 flex-1 text-left">
+          <p className="text-[13px] font-medium text-white/90">{BLOCK_LABELS[block.type]}</p>
+          {summary && <p className="truncate text-[12px] text-white/40">{summary}</p>}
+        </button>
+
+        <button
+          type="button"
+          aria-label={block.hidden ? 'Ko‘rsatish' : 'Yashirish'}
+          onClick={() => onChange({ ...block, hidden: !block.hidden })}
+          className="px-1.5 text-white/30 transition hover:text-white/70"
+        >
+          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
+            {block.hidden ? (
+              <path d="M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8M9.4 5.2A9.5 9.5 0 0112 5c5 0 9 4.5 9 7a11 11 0 01-2.4 3.4M6.2 6.2A11.4 11.4 0 003 12c0 2.5 4 7 9 7 1.2 0 2.3-.2 3.3-.6" />
+            ) : (
+              <>
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                <circle cx="12" cy="12" r="3" />
+              </>
+            )}
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          aria-label="O'chirish"
+          onClick={onRemove}
+          className="px-1.5 text-white/30 transition hover:text-red-400"
+        >
+          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M4 7h16M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2M6 7l1 13a1 1 0 001 1h8a1 1 0 001-1l1-13" />
+          </svg>
+        </button>
+      </div>
+
+      {open && (
+        <div className="border-t border-white/10 p-3">
+          <BlockFields block={block} onChange={onChange} />
+        </div>
+      )}
+    </div>
+  );
+}

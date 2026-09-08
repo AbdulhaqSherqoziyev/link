@@ -1,0 +1,239 @@
+import {
+  pgTable,
+  uuid,
+  text,
+  varchar,
+  timestamp,
+  jsonb,
+  integer,
+  bigint,
+  boolean,
+  index,
+  uniqueIndex,
+} from 'drizzle-orm/pg-core';
+import type { Blocks, Theme, SeoMeta } from '@/lib/blocks/types';
+
+/**
+ * Pul birligi: hamma summa TIYIN da saqlanadi (1 so'm = 100 tiyin).
+ * Payme ham tiyinda ishlaydi, shuning uchun konvertatsiya shart emas.
+ */
+
+export const users = pgTable(
+  'users',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    phone: varchar('phone', { length: 20 }).notNull(),
+    name: text('name'),
+    email: text('email'),
+    telegramId: bigint('telegram_id', { mode: 'number' }),
+    telegramUsername: text('telegram_username'),
+    locale: varchar('locale', { length: 5 }).notNull().default('uz'),
+    plan: varchar('plan', { length: 20 }).notNull().default('free'),
+    planExpiresAt: timestamp('plan_expires_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex('users_phone_idx').on(t.phone), index('users_telegram_idx').on(t.telegramId)],
+);
+
+export const pages = pgTable(
+  'pages',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    slug: varchar('slug', { length: 40 }).notNull(),
+    customDomain: text('custom_domain'),
+    title: text('title').notNull().default(''),
+    bio: text('bio').notNull().default(''),
+    avatarUrl: text('avatar_url'),
+    theme: jsonb('theme').$type<Theme>().notNull(),
+    blocks: jsonb('blocks').$type<Blocks>().notNull().default([]),
+    seo: jsonb('seo').$type<SeoMeta>(),
+    /** Mijozlar sahifani qaysi tilda ko'radi */
+    locale: varchar('locale', { length: 5 }).notNull().default('uz'),
+    published: boolean('published').notNull().default(false),
+    /** Sotuvchiga xabar boradigan Telegram chat id */
+    notifyChatId: bigint('notify_chat_id', { mode: 'number' }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex('pages_slug_idx').on(t.slug),
+    uniqueIndex('pages_domain_idx').on(t.customDomain),
+    index('pages_user_idx').on(t.userId),
+  ],
+);
+
+export const products = pgTable(
+  'products',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    pageId: uuid('page_id')
+      .notNull()
+      .references(() => pages.id, { onDelete: 'cascade' }),
+    title: text('title').notNull(),
+    description: text('description'),
+    /** tiyinda */
+    price: bigint('price', { mode: 'number' }).notNull(),
+    oldPrice: bigint('old_price', { mode: 'number' }),
+    imageUrl: text('image_url'),
+    /** null = cheksiz */
+    stock: integer('stock'),
+    position: integer('position').notNull().default(0),
+    active: boolean('active').notNull().default(true),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('products_page_idx').on(t.pageId, t.position)],
+);
+
+export const leads = pgTable(
+  'leads',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    pageId: uuid('page_id')
+      .notNull()
+      .references(() => pages.id, { onDelete: 'cascade' }),
+    blockId: varchar('block_id', { length: 40 }),
+    name: text('name'),
+    phone: varchar('phone', { length: 20 }),
+    message: text('message'),
+    fields: jsonb('fields').$type<Record<string, string>>(),
+    status: varchar('status', { length: 20 }).notNull().default('new'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('leads_page_idx').on(t.pageId, t.createdAt)],
+);
+
+export type OrderItem = {
+  productId: string;
+  title: string;
+  price: number;
+  qty: number;
+};
+
+export const orders = pgTable(
+  'orders',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    pageId: uuid('page_id')
+      .notNull()
+      .references(() => pages.id, { onDelete: 'cascade' }),
+    /** qisqa, mijozga ko'rsatiladigan raqam: #1042 */
+    number: integer('number').notNull(),
+    customerName: text('customer_name').notNull(),
+    customerPhone: varchar('customer_phone', { length: 20 }).notNull(),
+    address: text('address'),
+    comment: text('comment'),
+    items: jsonb('items').$type<OrderItem[]>().notNull(),
+    /** tiyinda */
+    total: bigint('total', { mode: 'number' }).notNull(),
+    /** payme | click | cash */
+    paymentMethod: varchar('payment_method', { length: 20 }).notNull(),
+    /** new | paid | shipped | done | cancelled */
+    status: varchar('status', { length: 20 }).notNull().default('new'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index('orders_page_idx').on(t.pageId, t.createdAt),
+    uniqueIndex('orders_page_number_idx').on(t.pageId, t.number),
+  ],
+);
+
+/**
+ * Payme merchant API talabiga mos tranzaksiya jadvali.
+ * state: 1 created | 2 performed | -1 cancelled(before perform) | -2 cancelled(after perform)
+ */
+export const payments = pgTable(
+  'payments',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    orderId: uuid('order_id')
+      .notNull()
+      .references(() => orders.id, { onDelete: 'cascade' }),
+    provider: varchar('provider', { length: 20 }).notNull(),
+    providerTxnId: text('provider_txn_id').notNull(),
+    amount: bigint('amount', { mode: 'number' }).notNull(),
+    state: integer('state').notNull().default(1),
+    reason: integer('reason'),
+    /** provayder yuborgan vaqt (ms) */
+    providerTime: bigint('provider_time', { mode: 'number' }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    performedAt: timestamp('performed_at', { withTimezone: true }),
+    cancelledAt: timestamp('cancelled_at', { withTimezone: true }),
+  },
+  (t) => [
+    uniqueIndex('payments_provider_txn_idx').on(t.provider, t.providerTxnId),
+    index('payments_order_idx').on(t.orderId),
+  ],
+);
+
+/**
+ * Voronka eventlari: view -> click -> lead -> purchase.
+ * Bitta jadval, tur bo'yicha ajratiladi — agregatsiya oson.
+ */
+export const events = pgTable(
+  'events',
+  {
+    id: bigint('id', { mode: 'number' }).primaryKey().generatedAlwaysAsIdentity(),
+    pageId: uuid('page_id')
+      .notNull()
+      .references(() => pages.id, { onDelete: 'cascade' }),
+    /** view | click | lead | purchase */
+    type: varchar('type', { length: 16 }).notNull(),
+    blockId: varchar('block_id', { length: 40 }),
+    sessionId: varchar('session_id', { length: 40 }).notNull(),
+    /** tiyinda, faqat purchase uchun */
+    value: bigint('value', { mode: 'number' }),
+    referrer: text('referrer'),
+    /** instagram | telegram | direct | google ... */
+    source: varchar('source', { length: 32 }),
+    utm: jsonb('utm').$type<Record<string, string>>(),
+    device: varchar('device', { length: 16 }),
+    country: varchar('country', { length: 2 }),
+    city: text('city'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index('events_page_time_idx').on(t.pageId, t.createdAt),
+    index('events_page_type_idx').on(t.pageId, t.type, t.createdAt),
+    index('events_session_idx').on(t.sessionId),
+  ],
+);
+
+export const sessions = pgTable(
+  'sessions',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    token: varchar('token', { length: 64 }).notNull(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex('sessions_token_idx').on(t.token)],
+);
+
+/** SMS orqali kirish kodlari */
+export const otpCodes = pgTable(
+  'otp_codes',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    phone: varchar('phone', { length: 20 }).notNull(),
+    // sha256 hash saqlanadi — kodning o'zi bazada yotmaydi
+    code: varchar('code', { length: 64 }).notNull(),
+    attempts: integer('attempts').notNull().default(0),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('otp_phone_idx').on(t.phone, t.createdAt)],
+);
+
+export type User = typeof users.$inferSelect;
+export type Page = typeof pages.$inferSelect;
+export type Product = typeof products.$inferSelect;
+export type Lead = typeof leads.$inferSelect;
+export type Order = typeof orders.$inferSelect;
+export type Payment = typeof payments.$inferSelect;
+export type EventRow = typeof events.$inferSelect;

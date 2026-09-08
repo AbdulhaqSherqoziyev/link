@@ -1,0 +1,230 @@
+'use client';
+
+import type { Block } from '@/lib/blocks/types';
+
+const input =
+  'w-full rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-[13px] text-white outline-none transition placeholder:text-white/25 focus:border-[#6c8cff]';
+
+const NETWORKS = [
+  'instagram', 'telegram', 'whatsapp', 'youtube', 'tiktok',
+  'facebook', 'x', 'linkedin', 'phone', 'email', 'website',
+] as const;
+
+/** Blok turiga qarab kerakli maydonlarni ko'rsatadi */
+export function BlockFields({
+  block,
+  onChange,
+}: {
+  block: Block;
+  onChange: (b: Block) => void;
+}) {
+  const set = (patch: Partial<Block>) => onChange({ ...block, ...patch } as Block);
+
+  switch (block.type) {
+    case 'link':
+      return (
+        <div className="flex flex-col gap-2">
+          <input className={input} placeholder="Tugma matni" value={block.text}
+            onChange={(e) => set({ text: e.target.value })} />
+          <input className={input} placeholder="https://t.me/username" value={block.url}
+            onChange={(e) => set({ url: e.target.value })} />
+          <input className={input} placeholder="Kichik izoh (ixtiyoriy)" value={block.subtitle ?? ''}
+            onChange={(e) => set({ subtitle: e.target.value || undefined })} />
+          <div className="flex gap-2">
+            <input className={`${input} w-24`} placeholder="Yorliq" value={block.badge ?? ''}
+              onChange={(e) => set({ badge: e.target.value || undefined })} />
+            <select className={input} value={block.icon ?? ''}
+              onChange={(e) => set({ icon: e.target.value || undefined })}>
+              <option value="">Ikonkasiz</option>
+              {NETWORKS.map((n) => <option key={n} value={n}>{n}</option>)}
+            </select>
+          </div>
+        </div>
+      );
+
+    case 'socials':
+      return (
+        <div className="flex flex-col gap-2">
+          {block.items.map((item, i) => (
+            <div key={i} className="flex gap-2">
+              <select className={`${input} w-32`} value={item.network}
+                onChange={(e) => {
+                  const items = [...block.items];
+                  items[i] = { ...item, network: e.target.value as typeof item.network };
+                  set({ items });
+                }}>
+                {NETWORKS.map((n) => <option key={n} value={n}>{n}</option>)}
+              </select>
+              <input className={input} placeholder="Havola" value={item.url}
+                onChange={(e) => {
+                  const items = [...block.items];
+                  items[i] = { ...item, url: e.target.value };
+                  set({ items });
+                }} />
+              <button type="button" aria-label="O'chirish"
+                onClick={() => set({ items: block.items.filter((_, j) => j !== i) })}
+                className="shrink-0 px-2 text-white/40 transition hover:text-red-400">×</button>
+            </div>
+          ))}
+          <button type="button"
+            onClick={() => set({ items: [...block.items, { network: 'telegram', url: '' }] })}
+            className="self-start text-[12px] text-[#6c8cff]">+ tarmoq qo‘shish</button>
+        </div>
+      );
+
+    case 'text':
+      return (
+        <div className="flex flex-col gap-2">
+          <select className={input} value={block.variant}
+            onChange={(e) => set({ variant: e.target.value as typeof block.variant })}>
+            <option value="h1">Katta sarlavha</option>
+            <option value="h2">Sarlavha</option>
+            <option value="p">Oddiy matn</option>
+            <option value="quote">Iqtibos</option>
+          </select>
+          <textarea rows={3} className={`${input} resize-none`} placeholder="Matn"
+            value={block.content} onChange={(e) => set({ content: e.target.value })} />
+        </div>
+      );
+
+    case 'image':
+      return (
+        <div className="flex flex-col gap-2">
+          <input className={input} placeholder="Rasm URL" value={block.url}
+            onChange={(e) => set({ url: e.target.value })} />
+          <input className={input} placeholder="Izoh (ixtiyoriy)" value={block.caption ?? ''}
+            onChange={(e) => set({ caption: e.target.value || undefined })} />
+        </div>
+      );
+
+    case 'video':
+      return (
+        <div className="flex flex-col gap-2">
+          <input className={input} placeholder="YouTube havolasi" value={block.url}
+            onChange={(e) => set({ url: e.target.value })} />
+          <input className={input} placeholder="Sarlavha" value={block.title ?? ''}
+            onChange={(e) => set({ title: e.target.value || undefined })} />
+        </div>
+      );
+
+    case 'products':
+      return (
+        <div className="flex flex-col gap-2">
+          <input className={input} placeholder="Katalog sarlavhasi" value={block.title ?? ''}
+            onChange={(e) => set({ title: e.target.value || undefined })} />
+          <select className={input} value={block.layout}
+            onChange={(e) => set({ layout: e.target.value as typeof block.layout })}>
+            <option value="grid">To‘r (2 ustun)</option>
+            <option value="list">Ro‘yxat</option>
+            <option value="carousel">Karusel</option>
+          </select>
+          <p className="text-[11px] text-white/35">
+            Mahsulotlar «Mahsulotlar» bo‘limida boshqariladi
+          </p>
+        </div>
+      );
+
+    case 'faq':
+      return (
+        <div className="flex flex-col gap-2">
+          <input className={input} placeholder="Sarlavha" value={block.title ?? ''}
+            onChange={(e) => set({ title: e.target.value || undefined })} />
+          {block.items.map((item, i) => (
+            <div key={i} className="rounded-lg border border-white/10 p-2">
+              <div className="flex gap-2">
+                <input className={input} placeholder="Savol" value={item.q}
+                  onChange={(e) => {
+                    const items = [...block.items];
+                    items[i] = { ...item, q: e.target.value };
+                    set({ items });
+                  }} />
+                <button type="button" aria-label="O'chirish"
+                  onClick={() => set({ items: block.items.filter((_, j) => j !== i) })}
+                  className="px-2 text-white/40 transition hover:text-red-400">×</button>
+              </div>
+              <textarea rows={2} className={`${input} mt-1.5 resize-none`} placeholder="Javob"
+                value={item.a} onChange={(e) => {
+                  const items = [...block.items];
+                  items[i] = { ...item, a: e.target.value };
+                  set({ items });
+                }} />
+            </div>
+          ))}
+          <button type="button" onClick={() => set({ items: [...block.items, { q: '', a: '' }] })}
+            className="self-start text-[12px] text-[#6c8cff]">+ savol qo‘shish</button>
+        </div>
+      );
+
+    case 'form':
+      return (
+        <div className="flex flex-col gap-2">
+          <input className={input} placeholder="Forma sarlavhasi" value={block.title ?? ''}
+            onChange={(e) => set({ title: e.target.value || undefined })} />
+          <input className={input} placeholder="Tavsif" value={block.description ?? ''}
+            onChange={(e) => set({ description: e.target.value || undefined })} />
+          {block.fields.map((f, i) => (
+            <div key={i} className="flex gap-2">
+              <input className={input} placeholder="Maydon nomi" value={f.label}
+                onChange={(e) => {
+                  const fields = [...block.fields];
+                  fields[i] = { ...f, label: e.target.value };
+                  set({ fields });
+                }} />
+              <select className={`${input} w-28`} value={f.type}
+                onChange={(e) => {
+                  const fields = [...block.fields];
+                  fields[i] = { ...f, type: e.target.value as typeof f.type };
+                  set({ fields });
+                }}>
+                <option value="text">Matn</option>
+                <option value="phone">Telefon</option>
+                <option value="email">Email</option>
+                <option value="textarea">Uzun matn</option>
+              </select>
+              <button type="button" aria-label="O'chirish"
+                onClick={() => set({ fields: block.fields.filter((_, j) => j !== i) })}
+                className="px-2 text-white/40 transition hover:text-red-400">×</button>
+            </div>
+          ))}
+          <button type="button"
+            onClick={() => set({
+              fields: [...block.fields, { key: `f${block.fields.length + 1}`, label: '', type: 'text', required: false }],
+            })}
+            className="self-start text-[12px] text-[#6c8cff]">+ maydon qo‘shish</button>
+          <input className={input} placeholder="Tugma matni" value={block.submitText}
+            onChange={(e) => set({ submitText: e.target.value })} />
+        </div>
+      );
+
+    case 'timer':
+      return (
+        <div className="flex flex-col gap-2">
+          <input className={input} placeholder="Sarlavha" value={block.title ?? ''}
+            onChange={(e) => set({ title: e.target.value || undefined })} />
+          <input type="datetime-local" className={input}
+            value={block.endsAt ? block.endsAt.slice(0, 16) : ''}
+            onChange={(e) => set({ endsAt: new Date(e.target.value).toISOString() })} />
+        </div>
+      );
+
+    case 'map':
+      return (
+        <div className="flex flex-col gap-2">
+          <input className={input} placeholder="Sarlavha" value={block.title ?? ''}
+            onChange={(e) => set({ title: e.target.value || undefined })} />
+          <input className={input} placeholder="Manzil" value={block.address}
+            onChange={(e) => set({ address: e.target.value })} />
+        </div>
+      );
+
+    case 'spacer':
+      return (
+        <select className={input} value={block.size}
+          onChange={(e) => set({ size: e.target.value as typeof block.size })}>
+          <option value="sm">Kichik</option>
+          <option value="md">O‘rta</option>
+          <option value="lg">Katta</option>
+        </select>
+      );
+  }
+}

@@ -1,0 +1,53 @@
+# Taplink UZ — loyiha ko‘rsatmalari
+
+O‘zbekiston uchun link-in-bio konstruktor. Next.js 16 (App Router) + Postgres + Drizzle.
+Interfeys tili — **o‘zbekcha**, kod izohlari ham o‘zbekcha.
+
+## Tuzilma
+
+```
+src/app/[slug]/          ommaviy sahifa (SSR, keshlanadi)
+src/app/dashboard/       boshqaruv paneli va redaktor
+src/app/api/             REST yo‘llari (auth, ai, orders, leads, payments, telegram)
+src/components/blocks/   sahifa bloklari — server komponentlar (tezlik uchun)
+src/components/editor/   drag-drop redaktor
+src/components/analytics/ grafiklar
+src/lib/                 blocks/types.ts, money.ts, payments/, telegram.ts, ai.ts, i18n.ts
+src/db/schema.ts         Drizzle sxemasi
+```
+
+## Qat'iy qoidalar
+
+- **Pul faqat tiyinda** (`bigint`). Formatlash va konvertatsiya — `lib/money.ts`.
+  `toLocaleString` ishlatilmaydi: server ICU'siga bog'liq bo'lib qoladi.
+- **Buyurtma narxi bazadan olinadi.** Klientdan kelgan summa e'tiborga olinmaydi.
+- **Analitikada voronka bosqichlari unikal sessiya bo'yicha** sanaladi
+  (`count(distinct session_id)`), hodisa bo'yicha emas.
+- **Bloklar server komponent bo'lib qolsin.** Klient kerak bo'lsa (forma, taymer,
+  savatcha) — faqat o'sha blok `'use client'` bo'ladi. Analitika bitta klient
+  skript orqali event delegation bilan ishlaydi.
+- **Sahifa o'zgargach `invalidatePage(slug)`** chaqirilsin, aks holda mijoz eski
+  sahifani ko'radi.
+- **Grafik yozishdan oldin `dataviz` skilini o'qing** va palitrani
+  `scripts/validate_palette.js` bilan tekshiring. Hozirgi ranglar
+  `components/analytics/tokens.ts` da, hammasi tekshiruvdan o'tgan.
+- **Claude API bilan ishlashdan oldin `claude-api` skilini o'qing.**
+  Model: `claude-opus-5`.
+
+## Yangi blok qo'shish
+
+1. `lib/blocks/types.ts` — zod sxemasiga variant qo'shing
+2. `components/blocks/<Nom>Block.tsx` — renderer
+3. `components/blocks/index.tsx` — registrga ulang (TypeScript `never` bilan eslatadi)
+4. `components/editor/BlockFields.tsx` — sozlama maydonlari
+5. `components/editor/AddBlock.tsx` — `makeBlock` ga standart qiymat
+
+## Tekshirish
+
+```bash
+npx tsc --noEmit     # tiplar
+npm run build        # to'liq build
+npm run lint
+```
+
+Baza o'zgarsa: `npx drizzle-kit push`.
