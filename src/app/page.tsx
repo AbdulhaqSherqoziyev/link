@@ -1,11 +1,17 @@
 import Link from 'next/link';
 import { getUser } from '@/lib/auth';
+import {
+  InstagramIcon, TelegramIcon, WhatsappIcon, PhoneIcon,
+  CartIcon, ChatIcon, StarIcon, PercentIcon, FireIcon,
+} from '@/components/blocks/icons';
 
 export const metadata = {
   title: 'Taplink UZ — bitta havola, butun biznesingiz',
   description:
     'Instagram bio uchun bepul sahifa: tugmalar, mahsulot katalogi va buyurtma. Buyurtma to‘g‘ridan-to‘g‘ri Telegram’ga tushadi.',
 };
+
+const SUPPORT_URL = 'https://buymeacoffee.com/abdulhaqSherqoziyev';
 
 const STEPS = [
   {
@@ -27,89 +33,200 @@ const STEPS = [
 
 const FEATURES = [
   {
+    Icon: PercentIcon,
     title: 'Butunlay bepul',
-    text: 'Pullik tarif yo‘q, komissiya yo‘q, karta so‘ralmaydi. Yoqsa — sahifangizga qo‘llab-quvvatlash tugmasini qo‘yasiz.',
+    text: 'Pullik tarif yo‘q, komissiya yo‘q, karta so‘ralmaydi.',
   },
   {
+    Icon: TelegramIcon,
     title: 'Buyurtma Telegram’ga tushadi',
-    text: 'Kim, nima, qancha, telefon raqami — hammasi darhol telefoningizda. DM’da yozishmalar kerak emas.',
+    text: 'Kim, nima, qancha, telefon raqami — darhol telefoningizda. DM’da yozishmalar kerak emas.',
   },
   {
-    title: 'Mahsulot katalogi va savatcha',
-    text: 'Narxlar, rasmlar, savatcha va buyurtma formasi. To‘lov yetkazib berishda naqd olinadi.',
+    Icon: CartIcon,
+    title: 'Mahsulot katalogi',
+    text: 'Narxlar, rasmlar, savatcha va buyurtma formasi. To‘lov yetkazib berishda naqd.',
   },
   {
+    Icon: StarIcon,
     title: 'Haqiqiy analitika',
-    text: 'Ko‘rish → bosish → ariza → buyurtma. Qaysi tugma ishlayotgani va mijoz qayerdan kelayotgani ko‘rinadi.',
+    text: 'Ko‘rish → bosish → ariza → buyurtma. Qaysi tugma ishlayotgani ko‘rinadi.',
   },
   {
+    Icon: ChatIcon,
     title: 'Telegram Mini App',
     text: 'Sahifa Telegram ichida ham xuddi shunday ochiladi va ishlaydi.',
   },
   {
+    Icon: FireIcon,
     title: 'Tez ochiladi',
     text: 'Mobil internetda ham bir soniyada. Sekin sahifa — ketgan mijoz.',
   },
 ];
 
-export default async function Landing() {
-  const user = await getUser();
+/** Mahsulotning o'zini ko'rsatadigan maket — matn emas, ko'rinish ishontiradi */
+function PhoneMockup() {
+  const socials = [
+    { Icon: InstagramIcon, bg: '#E1306C' },
+    { Icon: TelegramIcon, bg: '#229ED9' },
+    { Icon: WhatsappIcon, bg: '#25D366' },
+    { Icon: PhoneIcon, bg: '#34C759' },
+  ];
 
   return (
-    <div className="min-h-dvh bg-[#0b1020] text-white">
-      <header className="mx-auto flex max-w-5xl items-center justify-between px-4 py-5">
-        <span className="font-bold">Taplink UZ</span>
+    <div className="tl-float relative mx-auto w-[280px] shrink-0 sm:w-[300px]">
+      {/* Orqadagi yorug'lik */}
+      <div className="absolute -inset-8 z-0 rounded-[3rem] bg-[radial-gradient(ellipse_at_center,rgba(194,69,107,0.35),transparent_70%)] blur-2xl" />
+
+      <div className="relative z-10 rounded-[2.4rem] border-[9px] border-[#15161c] bg-[#15161c] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)]">
+        <div className="relative overflow-hidden rounded-[1.8rem]" style={{ background: 'linear-gradient(165deg,#2b1055 0%,#7b2d7e 52%,#c2456b 100%)' }}>
+          {/* Notch */}
+          <div className="absolute left-1/2 top-0 z-10 h-5 w-20 -translate-x-1/2 rounded-b-2xl bg-[#15161c]" />
+
+          <div className="flex flex-col items-center px-4 pb-6 pt-9">
+            <div className="h-16 w-16 rounded-full bg-white/25 ring-2 ring-white/25" />
+            <p className="mt-2.5 text-[15px] font-bold text-white">Dilnoza Beauty</p>
+            <p className="mt-0.5 text-[11px] text-white/60">Toshkent · Chilonzor</p>
+
+            <div className="mt-3.5 flex gap-2">
+              {socials.map(({ Icon, bg }, i) => (
+                <span key={i} style={{ background: bg }} className="flex h-8 w-8 items-center justify-center rounded-full shadow-lg shadow-black/20">
+                  <Icon className="h-4 w-4 text-white" />
+                </span>
+              ))}
+            </div>
+
+            <div className="mt-4 w-full rounded-2xl bg-white/12 px-3 py-2.5 text-center backdrop-blur-sm">
+              <p className="text-[12px] font-semibold text-white">Onlayn navbat olish</p>
+              <p className="text-[10px] text-white/55">Bir bosishda</p>
+            </div>
+
+            <div className="mt-2 grid w-full grid-cols-2 gap-2">
+              {[
+                { t: 'Manikyur', p: '130 000' },
+                { t: 'Pedikyur', p: '100 000' },
+              ].map((it) => (
+                <div key={it.t} className="rounded-xl bg-white/12 p-2 backdrop-blur-sm">
+                  <div className="mb-1.5 h-10 w-full rounded-lg bg-white/15" />
+                  <p className="text-[10px] leading-tight text-white">{it.t}</p>
+                  <p className="text-[11px] font-bold text-white">{it.p} so‘m</p>
+                </div>
+              ))}
+            </div>
+
+            {/* Savatcha paneli */}
+            <div className="mt-2.5 flex w-full items-center justify-between rounded-xl bg-[#ffd166] px-3 py-2 text-[#3a1c1c] shadow-lg">
+              <span className="flex h-4 w-4 items-center justify-center rounded-full bg-black/20 text-[9px] font-bold">2</span>
+              <span className="text-[11px] font-bold">Buyurtma berish</span>
+              <span className="text-[11px] font-bold">230 000</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Telegram xabarnomasi — asosiy ustunlikni ko'rsatadi */}
+      <div className="tl-float-slow absolute -right-5 -bottom-12 z-20 w-[200px] rounded-xl border border-white/10 bg-[#171820e6] p-3 shadow-2xl backdrop-blur-md sm:-right-14">
+        <div className="flex items-center gap-1.5">
+          <TelegramIcon className="h-3.5 w-3.5 text-[#229ED9]" />
+          <span className="text-[10px] font-semibold text-white">Yangi buyurtma №42</span>
+        </div>
+        <p className="mt-1 text-[10px] leading-snug text-white/55">
+          Nodira · +998 90 123 45 67
+          <br />
+          Manikyur ×2 — 230 000 so‘m
+        </p>
+      </div>
+    </div>
+  );
+}
+
+export default async function Landing() {
+  const user = await getUser();
+  const cta = user ? '/dashboard' : '/login';
+
+  return (
+    <div className="relative min-h-dvh overflow-x-hidden bg-[#0b1020] text-white">
+      {/* Fon effektlari */}
+      {/* Fon effektlari: z-0 — sahifa foni ustida, kontent ostida.
+          -z-10 bo'lsa ular fon rangining ortida qolib ko'rinmaydi. */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[900px] overflow-hidden">
+        <div className="absolute left-1/2 top-[-14%] h-[560px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(108,140,255,0.30),transparent_65%)] blur-3xl" />
+        <div className="absolute right-[-12%] top-[26%] h-[440px] w-[560px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(194,69,107,0.22),transparent_65%)] blur-3xl" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.05)_1px,transparent_0)] [background-size:24px_24px] [mask-image:linear-gradient(to_bottom,black,transparent_78%)]" />
+      </div>
+
+      <header className="relative z-10 mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
+        <span className="flex items-center gap-2 font-bold">
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[#6c8cff] to-[#c2456b] text-[13px]">T</span>
+          Taplink UZ
+        </span>
         <Link
-          href={user ? '/dashboard' : '/login'}
-          className="rounded-lg bg-[#6c8cff] px-4 py-2 text-[13px] font-semibold transition active:scale-95"
+          href={cta}
+          className="rounded-xl bg-white/10 px-4 py-2 text-[13px] font-semibold backdrop-blur-sm transition hover:bg-white/15"
         >
           {user ? 'Boshqaruv paneli' : 'Kirish'}
         </Link>
       </header>
 
-      <main className="mx-auto max-w-5xl px-4">
+      <main className="relative z-10 mx-auto max-w-6xl px-5">
         {/* Hero */}
-        <section className="py-16 text-center sm:py-24">
-          <h1 className="mx-auto max-w-3xl text-4xl font-bold leading-[1.1] sm:text-6xl">
-            Bitta havola —
-            <br />
-            <span className="bg-gradient-to-r from-[#6c8cff] to-[#c2456b] bg-clip-text text-transparent">
-              butun biznesingiz
+        <section className="grid items-center gap-12 py-12 lg:grid-cols-[1.05fr_auto] lg:gap-8 lg:py-20">
+          <div className="tl-rise text-center lg:text-left">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/5 px-3 py-1 text-[12px] text-white/60 backdrop-blur-sm">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#10b981]" />
+              Butunlay bepul · O‘zbekiston uchun
             </span>
-          </h1>
-          <p className="mx-auto mt-5 max-w-xl text-[16px] leading-relaxed text-white/55">
-            Instagram bio uchun bepul sahifa. Tugmalar, mahsulot katalogi va
-            buyurtma formasi — hammasi bitta havolada. Mijoz buyurtma bersa,
-            xabar to‘g‘ridan-to‘g‘ri Telegram’ingizga tushadi.
-          </p>
 
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Link
-              href={user ? '/dashboard' : '/login'}
-              className="flex min-h-13 w-full items-center justify-center rounded-xl bg-[#6c8cff] px-7 font-semibold transition active:scale-[0.98] sm:w-auto"
-            >
-              Bepul boshlash
-            </Link>
-            <Link
-              href="/dilnoza"
-              className="flex min-h-13 w-full items-center justify-center rounded-xl border border-white/15 px-7 font-medium text-white/80 transition hover:bg-white/5 sm:w-auto"
-            >
-              Namunani ko‘rish
-            </Link>
+            <h1 className="mt-5 text-[2.6rem] font-bold leading-[1.05] tracking-tight sm:text-6xl">
+              Bitta havola —
+              <br />
+              <span className="bg-gradient-to-r from-[#6c8cff] via-[#a78bfa] to-[#c2456b] bg-clip-text text-transparent">
+                butun biznesingiz
+              </span>
+            </h1>
+
+            <p className="mx-auto mt-5 max-w-lg text-[16px] leading-relaxed text-white/55 lg:mx-0">
+              Instagram bio uchun sahifa. Tugmalar, mahsulot katalogi va buyurtma formasi —
+              hammasi bitta havolada. Mijoz buyurtma bersa, xabar to‘g‘ridan-to‘g‘ri
+              Telegram’ingizga tushadi.
+            </p>
+
+            <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row lg:justify-start">
+              <Link
+                href={cta}
+                className="group flex min-h-13 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#6c8cff] to-[#8b5cf6] px-7 font-semibold shadow-lg shadow-[#6c8cff]/25 transition hover:shadow-xl hover:shadow-[#6c8cff]/35 active:scale-[0.98] sm:w-auto"
+              >
+                Bepul boshlash
+                <svg viewBox="0 0 24 24" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </Link>
+              <Link
+                href="/dilnoza"
+                className="flex min-h-13 w-full items-center justify-center rounded-2xl border border-white/15 px-7 font-medium text-white/85 backdrop-blur-sm transition hover:bg-white/5 sm:w-auto"
+              >
+                Namunani ko‘rish
+              </Link>
+            </div>
+
+            <p className="mt-4 text-[13px] text-white/35">Karta talab qilinmaydi · 2 daqiqada tayyor</p>
           </div>
 
-          <p className="mt-4 text-[13px] text-white/35">
-            Butunlay bepul · Karta talab qilinmaydi
-          </p>
+          <div className="tl-rise-slow">
+            <PhoneMockup />
+          </div>
         </section>
 
         {/* Qanday ishlaydi */}
-        <section className="border-t border-white/10 py-16">
-          <h2 className="text-center text-2xl font-bold">Qanday ishlaydi</h2>
-          <div className="mt-10 grid gap-6 sm:grid-cols-3">
-            {STEPS.map((s) => (
-              <div key={s.n}>
-                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#6c8cff] font-bold">
+        <section className="border-t border-white/[0.07] py-16 sm:py-20">
+          <h2 className="text-center text-[1.75rem] font-bold sm:text-3xl">Qanday ishlaydi</h2>
+          <div className="mt-12 grid gap-8 sm:grid-cols-3 sm:gap-6">
+            {STEPS.map((s, i) => (
+              <div key={s.n} className="relative">
+                {i < STEPS.length - 1 && (
+                  <span className="absolute left-11 top-5 hidden h-px w-[calc(100%-2rem)] bg-gradient-to-r from-white/15 to-transparent sm:block" />
+                )}
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#6c8cff] to-[#8b5cf6] font-bold shadow-lg shadow-[#6c8cff]/20">
                   {s.n}
                 </div>
                 <h3 className="mt-4 font-semibold">{s.title}</h3>
@@ -120,40 +237,88 @@ export default async function Landing() {
         </section>
 
         {/* Imkoniyatlar */}
-        <section className="border-t border-white/10 py-16">
-          <h2 className="text-center text-2xl font-bold">Nimasi bilan farq qiladi</h2>
-          <p className="mx-auto mt-2 max-w-lg text-center text-[15px] text-white/45">
+        <section className="border-t border-white/[0.07] py-16 sm:py-20">
+          <h2 className="text-center text-[1.75rem] font-bold sm:text-3xl">Nimasi bilan farq qiladi</h2>
+          <p className="mx-auto mt-3 max-w-lg text-center text-[15px] leading-relaxed text-white/45">
             Xalqaro xizmatlar Telegram bilan ishlamaydi va pul so‘raydi.
             Biz bepulmiz va Telegram’dan boshladik.
           </p>
 
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURES.map((f) => (
-              <div key={f.title} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-                <h3 className="font-semibold">{f.title}</h3>
-                <p className="mt-1.5 text-[14px] leading-relaxed text-white/50">{f.text}</p>
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {FEATURES.map(({ Icon, title, text }) => (
+              <div
+                key={title}
+                className="group rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5 transition duration-300 hover:-translate-y-0.5 hover:border-white/15 hover:bg-white/[0.05]"
+              >
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.07] text-white/80 transition group-hover:bg-[#6c8cff]/20 group-hover:text-[#a5b8ff]">
+                  <Icon className="h-5 w-5" />
+                </span>
+                <h3 className="mt-4 font-semibold">{title}</h3>
+                <p className="mt-1.5 text-[14px] leading-relaxed text-white/50">{text}</p>
               </div>
             ))}
           </div>
         </section>
 
+        {/* Qo'llab-quvvatlash */}
+        <section className="border-t border-white/[0.07] py-16 sm:py-20">
+          <div className="relative overflow-hidden rounded-3xl border border-[#ffd166]/20 bg-gradient-to-br from-[#ffd166]/[0.09] to-transparent p-8 sm:p-10">
+            <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(255,209,102,0.16),transparent_70%)] blur-2xl" />
+
+            <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:items-center sm:text-left">
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#ffd166] text-[#3a1c1c]">
+                <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+                  <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8Z" />
+                  <path d="M6 2v3M10 2v3M14 2v3" />
+                </svg>
+              </span>
+
+              <div className="flex-1">
+                <h2 className="text-xl font-bold">Loyiha bepul va shunday qoladi</h2>
+                <p className="mt-1.5 max-w-xl text-[14px] leading-relaxed text-white/55">
+                  Taplink UZ bitta odam tomonidan yasalyapti. Foydali bo‘lgan bo‘lsa,
+                  bir piyola qahva ulashing — bu ishni davom ettirishga yordam beradi.
+                </p>
+              </div>
+
+              <a
+                href={SUPPORT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-12 shrink-0 items-center justify-center rounded-2xl bg-[#ffd166] px-6 font-semibold text-[#3a1c1c] shadow-lg shadow-[#ffd166]/20 transition hover:brightness-105 active:scale-[0.98]"
+              >
+                Qahva ulashish ☕
+              </a>
+            </div>
+          </div>
+        </section>
+
         {/* Yakuniy chaqiruv */}
-        <section className="border-t border-white/10 py-16 text-center">
-          <h2 className="text-2xl font-bold">Sahifangizni hozir yasang</h2>
-          <p className="mx-auto mt-2 max-w-md text-[15px] text-white/50">
-            Telefon raqamingiz bilan kiring — bir daqiqadan keyin havolangiz tayyor bo‘ladi.
+        <section className="border-t border-white/[0.07] py-16 text-center sm:py-24">
+          <h2 className="text-[1.75rem] font-bold sm:text-4xl">Sahifangizni hozir yasang</h2>
+          <p className="mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-white/50">
+            Telegram yoki Google bilan kiring — bir necha daqiqadan keyin havolangiz tayyor.
           </p>
           <Link
-            href={user ? '/dashboard' : '/login'}
-            className="mx-auto mt-6 flex min-h-13 w-full max-w-xs items-center justify-center rounded-xl bg-[#6c8cff] font-semibold transition active:scale-[0.98]"
+            href={cta}
+            className="mx-auto mt-7 flex min-h-13 w-full max-w-xs items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#6c8cff] to-[#8b5cf6] font-semibold shadow-lg shadow-[#6c8cff]/25 transition hover:shadow-xl hover:shadow-[#6c8cff]/35 active:scale-[0.98]"
           >
             Boshlash
           </Link>
         </section>
       </main>
 
-      <footer className="border-t border-white/10 py-8 text-center text-[13px] text-white/30">
-        Taplink UZ · O‘zbekistondagi kichik bizneslar uchun
+      <footer className="relative z-10 border-t border-white/[0.07]">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 py-8 text-[13px] text-white/35 sm:flex-row">
+          <span>Taplink UZ · O‘zbekistondagi kichik bizneslar uchun</span>
+          <div className="flex items-center gap-4">
+            <Link href="/dilnoza" className="transition hover:text-white/70">Namuna</Link>
+            <a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer" className="transition hover:text-white/70">
+              Qo‘llab-quvvatlash
+            </a>
+          </div>
+        </div>
       </footer>
     </div>
   );

@@ -56,3 +56,22 @@ body {
 .tl-hide-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* --- Bosh sahifa animatsiyalari --- */
+@keyframes tl-rise-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes tl-float-y {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+.tl-rise { animation: tl-rise-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.tl-rise-slow { animation: tl-rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.12s backwards; }
+.tl-float { animation: tl-float-y 6s ease-in-out infinite; }
+.tl-float-slow { animation: tl-float-y 7.5s ease-in-out 0.8s infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tl-rise, .tl-rise-slow, .tl-float, .tl-float-slow { animation: none; }
+}
