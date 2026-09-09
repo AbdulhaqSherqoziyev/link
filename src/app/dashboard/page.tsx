@@ -1,16 +1,20 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { desc, eq } from 'drizzle-orm';
+import { desc, eq, count, sum, and } from 'drizzle-orm';
 import { db } from '@/db';
 import { pages, leads, orders, events } from '@/db/schema';
 import { getUser } from '@/lib/auth';
-import { AiCreate } from './AiCreate';
 import { aiGeneratorEnabled } from '@/lib/features';
-import { count, sum, and } from 'drizzle-orm';
 import { formatSom } from '@/lib/money';
+import { NewPage } from './NewPage';
+import { CopyLink } from './CopyLink';
 
 export const metadata = { title: 'Boshqaruv — Taplink UZ' };
 export const dynamic = 'force-dynamic';
+
+function nf(n: number): string {
+  return n.toLocaleString('en-US').replace(/,/g, ' ');
+}
 
 export default async function Dashboard() {
   const user = await getUser();
@@ -22,94 +26,205 @@ export default async function Dashboard() {
     .where(eq(pages.userId, user.id))
     .orderBy(desc(pages.updatedAt));
 
-  // Umumiy ko'rsatkichlar — bitta so'rovda
   const stats = await Promise.all(
     list.map(async (p) => {
       const [[v], [l], [o]] = await Promise.all([
-        db
-          .select({ n: count() })
-          .from(events)
-          .where(and(eq(events.pageId, p.id), eq(events.type, 'view'))),
+        db.select({ n: count() }).from(events).where(and(eq(events.pageId, p.id), eq(events.type, 'view'))),
         db.select({ n: count() }).from(leads).where(eq(leads.pageId, p.id)),
-        db
-          .select({ n: count(), total: sum(orders.total) })
-          .from(orders)
-          .where(eq(orders.pageId, p.id)),
+        db.select({ n: count(), total: sum(orders.total) }).from(orders).where(eq(orders.pageId, p.id)),
       ]);
       return { views: v.n, leads: l.n, orders: o.n, revenue: Number(o.total ?? 0) };
     }),
   );
 
+  const total = stats.reduce(
+    (a, s) => ({
+      views: a.views + s.views,
+      leads: a.leads + s.leads,
+      orders: a.orders + s.orders,
+      revenue: a.revenue + s.revenue,
+    }),
+    { views: 0, leads: 0, orders: 0, revenue: 0 },
+  );
+
+  const who = user.name ?? user.telegramUsername ?? user.phone ?? '';
+  const base = process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000';
+  const host = base.replace(/^https?:\/\//, '').replace(/\/$/, '');
+
+  const summary = [
+    { label: 'Ko‘rishlar', value: nf(total.views) },
+    { label: 'Arizalar', value: nf(total.leads) },
+    { label: 'Buyurtmalar', value: nf(total.orders) },
+    { label: 'Tushum', value: formatSom(total.revenue) },
+  ];
+
   return (
-    <div className="min-h-dvh bg-[#0b1020] text-white">
-      <header className="border-b border-white/10">
-        <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-4">
-          <span className="font-bold">Taplink UZ</span>
-          <form action="/api/auth/logout" method="post">
-            <button className="text-[13px] text-white/50 transition hover:text-white">
-              Chiqish
-            </button>
-          </form>
+    <div className="relative min-h-dvh overflow-x-hidden bg-[#0b1020] text-white">
+      {/* Bosh sahifadagi kabi yumshoq fon */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[560px] overflow-hidden">
+        <div className="absolute left-1/2 top-[-24%] h-[420px] w-[840px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(108,140,255,0.20),transparent_65%)] blur-3xl" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.04)_1px,transparent_0)] [background-size:24px_24px] [mask-image:linear-gradient(to_bottom,black,transparent_80%)]" />
+      </div>
+
+      <header className="relative z-10 border-b border-white/[0.07]">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-4">
+          <Link href="/" className="flex items-center gap-2 font-bold">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[#6c8cff] to-[#c2456b] text-[13px]">T</span>
+            Taplink UZ
+          </Link>
+
+          <div className="flex items-center gap-3">
+            {who && (
+              <span className="hidden items-center gap-2 rounded-full border border-white/10 bg-white/5 py-1 pl-1 pr-3 sm:flex">
+                {user.avatarUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element -- tashqi avatar
+                  <img src={user.avatarUrl} alt="" className="h-6 w-6 rounded-full object-cover" />
+                ) : (
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/10 text-[11px] font-bold">
+                    {who[0]?.toUpperCase()}
+                  </span>
+                )}
+                <span className="text-[13px] text-white/70">{who}</span>
+              </span>
+            )}
+            <form action="/api/auth/logout" method="post">
+              <button className="rounded-lg px-2.5 py-1.5 text-[13px] text-white/40 transition hover:bg-white/5 hover:text-white">
+                Chiqish
+              </button>
+            </form>
+          </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-3xl px-4 py-8">
-        <AiCreate aiEnabled={aiGeneratorEnabled()} />
-
-        <h2 className="mb-3 mt-10 text-[15px] font-semibold text-white/70">
-          Sahifalaringiz ({list.length})
-        </h2>
-
-        {list.length === 0 ? (
-          <p className="rounded-2xl border border-dashed border-white/15 px-4 py-10 text-center text-sm text-white/40">
-            Hali sahifa yo‘q. Yuqoridagi tugmadan boshlang.
-          </p>
-        ) : (
-          <div className="flex flex-col gap-3">
-            {list.map((p, i) => (
-              <div
-                key={p.id}
-                className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4"
-              >
-                {p.avatarUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element -- foydalanuvchi avatari
-                  <img src={p.avatarUrl} alt="" className="h-12 w-12 rounded-full object-cover" />
-                ) : (
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-lg font-bold">
-                    {(p.title || p.slug)[0]?.toUpperCase()}
-                  </div>
-                )}
-
-                <div className="min-w-0 flex-1">
-                  <p className="truncate font-medium">{p.title || p.slug}</p>
-                  <p className="truncate text-[13px] text-white/40">
-                    /{p.slug}
-                    {!p.published && ' · qoralama'}
-                  </p>
-                  <p className="mt-1 text-[12px] text-white/35">
-                    {stats[i].views} ko‘rish · {stats[i].leads} ariza · {stats[i].orders} buyurtma
-                    {stats[i].revenue > 0 && ` · ${formatSom(stats[i].revenue)}`}
-                  </p>
-                </div>
-
-                <div className="flex shrink-0 gap-2">
-                  <Link
-                    href={`/${p.slug}`}
-                    target="_blank"
-                    className="rounded-lg border border-white/15 px-3 py-2 text-[13px] transition hover:bg-white/5"
-                  >
-                    Ko‘rish
-                  </Link>
-                  <Link
-                    href={`/dashboard/p/${p.id}`}
-                    className="rounded-lg bg-[#6c8cff] px-3 py-2 text-[13px] font-medium transition active:scale-95"
-                  >
-                    Tahrirlash
-                  </Link>
-                </div>
+      <main className="relative z-10 mx-auto max-w-5xl px-5 py-8">
+        {list.length > 0 && (
+          <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {summary.map((s) => (
+              <div key={s.label} className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4">
+                <p className="text-[12px] text-white/40">{s.label}</p>
+                <p className="mt-1 text-[22px] font-bold tabular-nums">{s.value}</p>
               </div>
             ))}
+          </section>
+        )}
+
+        <div className="mb-4 mt-8 flex items-center justify-between gap-4">
+          <h1 className="text-[17px] font-semibold">
+            Sahifalaringiz
+            {list.length > 0 && <span className="ml-1.5 text-white/30">{list.length}</span>}
+          </h1>
+          <NewPage aiEnabled={aiGeneratorEnabled()} />
+        </div>
+
+        {list.length === 0 ? (
+          <div className="rounded-3xl border border-dashed border-white/12 px-6 py-16 text-center">
+            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white/[0.06]">
+              <svg viewBox="0 0 24 24" className="h-7 w-7 stroke-white/40" fill="none" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" />
+                <path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" />
+              </svg>
+            </span>
+            <p className="mt-4 font-semibold">Hali sahifangiz yo‘q</p>
+            <p className="mx-auto mt-1.5 max-w-xs text-[14px] leading-relaxed text-white/45">
+              «Yangi sahifa» tugmasini bosing — bir necha daqiqada bio uchun havolangiz tayyor bo‘ladi.
+            </p>
           </div>
+        ) : (
+          <div className="flex flex-col gap-3">
+            {list.map((p, i) => {
+              const st = stats[i];
+              const url = `${base.replace(/\/$/, '')}/${p.slug}`;
+              const cells = [
+                { v: nf(st.views), l: 'ko‘rish' },
+                { v: nf(st.leads), l: 'ariza' },
+                { v: nf(st.orders), l: 'buyurtma' },
+                { v: formatSom(st.revenue, { withCurrency: false }), l: 'so‘m' },
+              ];
+
+              return (
+                <div
+                  key={p.id}
+                  className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 transition duration-300 hover:border-white/15 hover:bg-white/[0.045] sm:p-5"
+                >
+                  {/* Keng ekranda bitta qator, torda ustma-ust */}
+                  <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-6">
+                    {/* Kim */}
+                    <div className="flex min-w-0 flex-1 items-start gap-3">
+                      {p.avatarUrl ? (
+                        // eslint-disable-next-line @next/next/no-img-element -- foydalanuvchi avatari
+                        <img src={p.avatarUrl} alt="" className="h-12 w-12 shrink-0 rounded-xl object-cover" />
+                      ) : (
+                        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#6c8cff]/30 to-[#c2456b]/30 text-lg font-bold">
+                          {(p.title || p.slug)[0]?.toUpperCase()}
+                        </span>
+                      )}
+
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-2">
+                          <p className="truncate font-semibold">{p.title || p.slug}</p>
+                          <span
+                            className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium ${
+                              p.published ? 'bg-[#10b981]/15 text-[#34d399]' : 'bg-white/10 text-white/45'
+                            }`}
+                          >
+                            {p.published ? 'ochiq' : 'qoralama'}
+                          </span>
+                        </div>
+                        <div className="-ml-2 mt-0.5 flex items-center gap-1">
+                          <span className="truncate pl-2 text-[13px] text-white/35">{host}/{p.slug}</span>
+                          <CopyLink url={url} />
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Raqamlar */}
+                    <div className="grid grid-cols-4 gap-x-4 gap-y-2 rounded-xl bg-black/20 px-3 py-2.5 lg:shrink-0 lg:bg-transparent lg:px-0 lg:py-0">
+                      {cells.map((c) => (
+                        <div key={c.l} className="min-w-[74px] text-center">
+                          <p className="text-[15px] font-bold tabular-nums">{c.v}</p>
+                          <p className="text-[11px] text-white/35">{c.l}</p>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Amallar */}
+                    <div className="grid grid-cols-3 gap-2 lg:shrink-0 lg:flex">
+                      <Link
+                        href={`/${p.slug}`}
+                        target="_blank"
+                        className="flex min-h-9 items-center justify-center rounded-lg border border-white/12 px-3 text-[13px] text-white/75 transition hover:bg-white/5"
+                      >
+                        Ko‘rish
+                      </Link>
+                      <Link
+                        href={`/dashboard/p/${p.id}/analytics`}
+                        className="flex min-h-9 items-center justify-center rounded-lg border border-white/12 px-3 text-[13px] text-white/75 transition hover:bg-white/5"
+                      >
+                        Statistika
+                      </Link>
+                      <Link
+                        href={`/dashboard/p/${p.id}`}
+                        className="flex min-h-9 items-center justify-center rounded-lg bg-white/[0.09] px-3 text-[13px] font-medium transition hover:bg-white/[0.14]"
+                      >
+                        Tahrirlash
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Profilaktika eslatmasi — kichik, chunki bu asosiy narsa emas */}
+        {!aiGeneratorEnabled() && (
+          <p className="mt-8 flex items-center justify-center gap-2 text-[12px] text-white/25">
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 8v5M12 16.5v.5" strokeLinecap="round" />
+            </svg>
+            AI sahifa yasovchi vaqtincha profilaktikada
+          </p>
         )}
       </main>
     </div>
