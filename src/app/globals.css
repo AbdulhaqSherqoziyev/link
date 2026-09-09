@@ -75,3 +75,22 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .tl-rise, .tl-rise-slow, .tl-float, .tl-float-slow { animation: none; }
 }
+
+/* --- Admin qismi uchun kunduzgi palitra ---
+   Ommaviy bio-sahifalarga taalluqli emas: ular foydalanuvchi tanlagan
+   mavzuda qoladi (lib/theme.ts). Bu yerdagilar faqat panel, redaktor,
+   statistika va bosh sahifa uchun. */
+.tl-app {
+  --app-bg: #f6f7fb;      /* sahifa foni */
+  --surface: #ffffff;     /* kartalar */
+  --surface-2: #f1f3f8;   /* ichki maydonlar, hover */
+  --line: #e6e9f0;        /* chegara */
+  --line-2: #d5dbe6;      /* kuchliroq chegara */
+  --ink: #111726;         /* asosiy matn */
+  --ink-2: #4d5668;       /* ikkilamchi matn */
+  --ink-3: #858da0;       /* xira matn, yorliqlar */
+  --brand: #4f6ef7;
+  --brand-2: #7c5cf5;
+  --ok-bg: #e7f6ee;
+  --ok-ink: #0a7d4a;
+}

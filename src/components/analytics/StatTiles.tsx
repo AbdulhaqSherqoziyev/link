@@ -30,10 +30,10 @@ export function StatTiles({ funnel }: { funnel: Funnel }) {
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
       {tiles.map((t) => (
-        <div key={t.label} className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
-          <p className="text-[12px] text-white/45">{t.label}</p>
-          <p className="mt-1.5 text-2xl font-bold tabular-nums text-white">{t.value}</p>
-          {t.hint && <p className="mt-0.5 text-[11px] text-white/35">{t.hint}</p>}
+        <div key={t.label} className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4">
+          <p className="text-[12px] text-[var(--ink-3)]">{t.label}</p>
+          <p className="mt-1.5 text-2xl font-bold tabular-nums text-[var(--ink)]">{t.value}</p>
+          {t.hint && <p className="mt-0.5 text-[11px] text-[var(--ink-3)]">{t.hint}</p>}
         </div>
       ))}
     </div>

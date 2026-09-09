@@ -27,27 +27,27 @@ export function SourceBars({
 
   if (!sources.length)
     return (
-      <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-        <h3 className="text-[14px] font-semibold text-white">Trafik qayerdan keladi</h3>
-        <p className="mt-4 text-[13px] text-white/35">Hali ma‘lumot yo‘q</p>
+      <section className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5">
+        <h3 className="text-[14px] font-semibold text-[var(--ink)]">Trafik qayerdan keladi</h3>
+        <p className="mt-4 text-[13px] text-[var(--ink-3)]">Hali ma‘lumot yo‘q</p>
       </section>
     );
 
   return (
-    <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-      <h3 className="text-[14px] font-semibold text-white">Trafik qayerdan keladi</h3>
-      <p className="mt-0.5 text-[12px] text-white/40">Reklamani qayerga qo‘yishni shu ko‘rsatadi</p>
+    <section className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5">
+      <h3 className="text-[14px] font-semibold text-[var(--ink)]">Trafik qayerdan keladi</h3>
+      <p className="mt-0.5 text-[12px] text-[var(--ink-3)]">Reklamani qayerga qo‘yishni shu ko‘rsatadi</p>
 
       <div className="mt-4 flex flex-col gap-2.5">
         {sources.map((s) => (
           <div key={s.source} className="group relative">
             <div className="mb-1 flex items-baseline justify-between gap-3">
-              <span className="text-[13px] text-white/70">{LABELS[s.source] ?? s.source}</span>
-              <span className="text-[12px] tabular-nums text-white/50">
+              <span className="text-[13px] text-[var(--ink-2)]">{LABELS[s.source] ?? s.source}</span>
+              <span className="text-[12px] tabular-nums text-[var(--ink-2)]">
                 {s.visitors.toLocaleString('en-US').replace(/,/g, ' ')} · {pct(s.visitors, total)}
               </span>
             </div>
-            <div className="h-2 w-full overflow-hidden rounded-[2px]" style={{ background: 'rgba(255,255,255,0.05)' }}>
+            <div className="h-2 w-full overflow-hidden rounded-[2px]" style={{ background: 'rgba(17,23,38,0.06)' }}>
               <div
                 className="h-full"
                 style={{

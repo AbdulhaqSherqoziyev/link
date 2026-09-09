@@ -44,6 +44,22 @@ src/db/schema.ts         Drizzle sxemasi
   O'chirishni **server tomonda ham** amalga oshiring — interfeysda yashirish
   yetarli emas, yo'nalish ham rad etishi kerak.
 
+## Ranglar
+
+Admin qismi (kirish, panel, redaktor, statistika, bosh sahifa) **kunduzgi**.
+Ranglar `globals.css` dagi `.tl-app` blokida CSS o'zgaruvchi sifatida:
+`--app-bg`, `--surface`, `--surface-2`, `--line`, `--line-2`,
+`--ink`, `--ink-2`, `--ink-3`, `--brand`, `--brand-2`, `--ok-bg`, `--ok-ink`.
+
+Yangi UI yozganda `text-white/50` kabi qattiq ranglar emas, shu tokenlardan
+foydalaning — keyinchalik tungi rejim qo'shish bir joyda hal bo'ladi.
+
+**Ommaviy bio-sahifalar bunga kirmaydi**: ular foydalanuvchi tanlagan
+mavzuda (`lib/theme.ts`), o'z `--bg`, `--text`, `--accent` o'zgaruvchilari bilan.
+
+Rangli fonli tugmalarda matn oq bo'lishi kerak (`text-white`), aks holda
+oq rejimda o'qib bo'lmaydi.
+
 ## Ikonkalar
 
 Barcha ikonkalar `components/blocks/icons.tsx` da. Yangi ikonka qo'shish:

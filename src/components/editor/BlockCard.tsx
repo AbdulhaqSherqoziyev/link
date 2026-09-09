@@ -51,8 +51,8 @@ export function BlockCard({
     <div
       ref={setNodeRef}
       style={{ transform: CSS.Transform.toString(transform), transition }}
-      className={`rounded-xl border bg-white/[0.03] transition ${
-        isDragging ? 'z-10 border-[#6c8cff] shadow-xl' : 'border-white/10'
+      className={`rounded-xl border bg-[var(--surface)] transition ${
+        isDragging ? 'z-10 border-[var(--brand)] shadow-xl' : 'border-[var(--line)]'
       } ${block.hidden ? 'opacity-50' : ''}`}
     >
       <div className="flex items-center gap-2 p-3">
@@ -61,7 +61,7 @@ export function BlockCard({
           aria-label="Sudrab ko'chirish"
           {...attributes}
           {...listeners}
-          className="cursor-grab touch-none px-1 text-white/25 transition hover:text-white/60 active:cursor-grabbing"
+          className="cursor-grab touch-none px-1 text-[var(--ink-3)] transition hover:text-[var(--ink-2)] active:cursor-grabbing"
         >
           <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current">
             <circle cx="9" cy="6" r="1.6" /><circle cx="15" cy="6" r="1.6" />
@@ -71,15 +71,15 @@ export function BlockCard({
         </button>
 
         <button type="button" onClick={() => setOpen(!open)} className="min-w-0 flex-1 text-left">
-          <p className="text-[13px] font-medium text-white/90">{BLOCK_LABELS[block.type]}</p>
-          {summary && <p className="truncate text-[12px] text-white/40">{summary}</p>}
+          <p className="text-[13px] font-medium text-[var(--ink)]">{BLOCK_LABELS[block.type]}</p>
+          {summary && <p className="truncate text-[12px] text-[var(--ink-3)]">{summary}</p>}
         </button>
 
         <button
           type="button"
           aria-label={block.hidden ? 'Ko‘rsatish' : 'Yashirish'}
           onClick={() => onChange({ ...block, hidden: !block.hidden })}
-          className="px-1.5 text-white/30 transition hover:text-white/70"
+          className="px-1.5 text-[var(--ink-3)] transition hover:text-[var(--ink-2)]"
         >
           <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
             {block.hidden ? (
@@ -97,7 +97,7 @@ export function BlockCard({
           type="button"
           aria-label="O'chirish"
           onClick={onRemove}
-          className="px-1.5 text-white/30 transition hover:text-red-400"
+          className="px-1.5 text-[var(--ink-3)] transition hover:text-red-400"
         >
           <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M4 7h16M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2M6 7l1 13a1 1 0 001 1h8a1 1 0 001-1l1-13" />
@@ -106,7 +106,7 @@ export function BlockCard({
       </div>
 
       {open && (
-        <div className="border-t border-white/10 p-3">
+        <div className="border-t border-[var(--line)] p-3">
           <BlockFields block={block} onChange={onChange} />
         </div>
       )}

@@ -145,24 +145,24 @@ export default async function Landing() {
   const cta = user ? '/dashboard' : '/login';
 
   return (
-    <div className="relative min-h-dvh overflow-x-hidden bg-[#0b1020] text-white">
+    <div className="relative min-h-dvh overflow-x-hidden bg-[var(--app-bg)] text-[var(--ink)]">
       {/* Fon effektlari */}
       {/* Fon effektlari: z-0 — sahifa foni ustida, kontent ostida.
           -z-10 bo'lsa ular fon rangining ortida qolib ko'rinmaydi. */}
       <div className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[900px] overflow-hidden">
-        <div className="absolute left-1/2 top-[-14%] h-[560px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(108,140,255,0.30),transparent_65%)] blur-3xl" />
-        <div className="absolute right-[-12%] top-[26%] h-[440px] w-[560px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(194,69,107,0.22),transparent_65%)] blur-3xl" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.05)_1px,transparent_0)] [background-size:24px_24px] [mask-image:linear-gradient(to_bottom,black,transparent_78%)]" />
+        <div className="absolute left-1/2 top-[-14%] h-[560px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(79,110,247,0.13),transparent_66%)] blur-3xl" />
+        <div className="absolute right-[-12%] top-[26%] h-[440px] w-[560px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(194,69,107,0.10),transparent_66%)] blur-3xl" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(17,23,38,0.055)_1px,transparent_0)] [background-size:24px_24px] [mask-image:linear-gradient(to_bottom,black,transparent_78%)]" />
       </div>
 
       <header className="relative z-10 mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
         <span className="flex items-center gap-2 font-bold">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[#6c8cff] to-[#c2456b] text-[13px]">T</span>
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[var(--brand)] to-[#c2456b] text-[13px]">T</span>
           Taplink UZ
         </span>
         <Link
           href={cta}
-          className="rounded-xl bg-white/10 px-4 py-2 text-[13px] font-semibold backdrop-blur-sm transition hover:bg-white/15"
+          className="rounded-xl bg-[var(--surface-2)] px-4 py-2 text-[13px] font-semibold backdrop-blur-sm transition hover:bg-[var(--surface-2)]"
         >
           {user ? 'Boshqaruv paneli' : 'Kirish'}
         </Link>
@@ -172,20 +172,20 @@ export default async function Landing() {
         {/* Hero */}
         <section className="grid items-center gap-12 py-12 lg:grid-cols-[1.05fr_auto] lg:gap-8 lg:py-20">
           <div className="tl-rise text-center lg:text-left">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/5 px-3 py-1 text-[12px] text-white/60 backdrop-blur-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#10b981]" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface-2)] px-3 py-1 text-[12px] text-[var(--ink-2)] backdrop-blur-sm">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--ok-ink)]" />
               Butunlay bepul · O‘zbekiston uchun
             </span>
 
             <h1 className="mt-5 text-[2.6rem] font-bold leading-[1.05] tracking-tight sm:text-6xl">
               Bitta havola —
               <br />
-              <span className="bg-gradient-to-r from-[#6c8cff] via-[#a78bfa] to-[#c2456b] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#3b5bdb] via-[#7048e8] to-[#c2255c] bg-clip-text text-transparent">
                 butun biznesingiz
               </span>
             </h1>
 
-            <p className="mx-auto mt-5 max-w-lg text-[16px] leading-relaxed text-white/55 lg:mx-0">
+            <p className="mx-auto mt-5 max-w-lg text-[16px] leading-relaxed text-[var(--ink-2)] lg:mx-0">
               Instagram bio uchun sahifa. Tugmalar, mahsulot katalogi va buyurtma formasi —
               hammasi bitta havolada. Mijoz buyurtma bersa, xabar to‘g‘ridan-to‘g‘ri
               Telegram’ingizga tushadi.
@@ -194,7 +194,7 @@ export default async function Landing() {
             <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row lg:justify-start">
               <Link
                 href={cta}
-                className="group flex min-h-13 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#6c8cff] to-[#8b5cf6] px-7 font-semibold shadow-lg shadow-[#6c8cff]/25 transition hover:shadow-xl hover:shadow-[#6c8cff]/35 active:scale-[0.98] sm:w-auto"
+                className="group flex min-h-13 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[var(--brand)] to-[var(--brand-2)] px-7 font-semibold shadow-lg shadow-[var(--brand)]/25 transition hover:shadow-xl hover:shadow-[var(--brand)]/35 active:scale-[0.98] sm:w-auto"
               >
                 Bepul boshlash
                 <svg viewBox="0 0 24 24" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
@@ -203,13 +203,13 @@ export default async function Landing() {
               </Link>
               <Link
                 href="/dilnoza"
-                className="flex min-h-13 w-full items-center justify-center rounded-2xl border border-white/15 px-7 font-medium text-white/85 backdrop-blur-sm transition hover:bg-white/5 sm:w-auto"
+                className="flex min-h-13 w-full items-center justify-center rounded-2xl border border-[var(--line)] px-7 font-medium text-[var(--ink-2)] backdrop-blur-sm transition hover:bg-[var(--surface-2)] sm:w-auto"
               >
                 Namunani ko‘rish
               </Link>
             </div>
 
-            <p className="mt-4 text-[13px] text-white/35">Karta talab qilinmaydi · 2 daqiqada tayyor</p>
+            <p className="mt-4 text-[13px] text-[var(--ink-3)]">Karta talab qilinmaydi · 2 daqiqada tayyor</p>
           </div>
 
           <div className="tl-rise-slow">
@@ -218,7 +218,7 @@ export default async function Landing() {
         </section>
 
         {/* Qanday ishlaydi */}
-        <section className="border-t border-white/[0.07] py-16 sm:py-20">
+        <section className="border-t border-[var(--line)] py-16 sm:py-20">
           <h2 className="text-center text-[1.75rem] font-bold sm:text-3xl">Qanday ishlaydi</h2>
           <div className="mt-12 grid gap-8 sm:grid-cols-3 sm:gap-6">
             {STEPS.map((s, i) => (
@@ -226,20 +226,20 @@ export default async function Landing() {
                 {i < STEPS.length - 1 && (
                   <span className="absolute left-11 top-5 hidden h-px w-[calc(100%-2rem)] bg-gradient-to-r from-white/15 to-transparent sm:block" />
                 )}
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#6c8cff] to-[#8b5cf6] font-bold shadow-lg shadow-[#6c8cff]/20">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[var(--brand)] to-[var(--brand-2)] font-bold shadow-lg shadow-[var(--brand)]/20">
                   {s.n}
                 </div>
                 <h3 className="mt-4 font-semibold">{s.title}</h3>
-                <p className="mt-1.5 text-[14px] leading-relaxed text-white/50">{s.text}</p>
+                <p className="mt-1.5 text-[14px] leading-relaxed text-[var(--ink-2)]">{s.text}</p>
               </div>
             ))}
           </div>
         </section>
 
         {/* Imkoniyatlar */}
-        <section className="border-t border-white/[0.07] py-16 sm:py-20">
+        <section className="border-t border-[var(--line)] py-16 sm:py-20">
           <h2 className="text-center text-[1.75rem] font-bold sm:text-3xl">Nimasi bilan farq qiladi</h2>
-          <p className="mx-auto mt-3 max-w-lg text-center text-[15px] leading-relaxed text-white/45">
+          <p className="mx-auto mt-3 max-w-lg text-center text-[15px] leading-relaxed text-[var(--ink-3)]">
             Xalqaro xizmatlar Telegram bilan ishlamaydi va pul so‘raydi.
             Biz bepulmiz va Telegram’dan boshladik.
           </p>
@@ -248,25 +248,25 @@ export default async function Landing() {
             {FEATURES.map(({ Icon, title, text }) => (
               <div
                 key={title}
-                className="group rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5 transition duration-300 hover:-translate-y-0.5 hover:border-white/15 hover:bg-white/[0.05]"
+                className="group rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 transition duration-300 hover:-translate-y-0.5 hover:border-[var(--line)] hover:bg-[var(--surface-2)]"
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.07] text-white/80 transition group-hover:bg-[#6c8cff]/20 group-hover:text-[#a5b8ff]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--surface-2)] text-[var(--ink-2)] transition group-hover:bg-[var(--brand)]/12 group-hover:text-[var(--brand)]">
                   <Icon className="h-5 w-5" />
                 </span>
                 <h3 className="mt-4 font-semibold">{title}</h3>
-                <p className="mt-1.5 text-[14px] leading-relaxed text-white/50">{text}</p>
+                <p className="mt-1.5 text-[14px] leading-relaxed text-[var(--ink-2)]">{text}</p>
               </div>
             ))}
           </div>
         </section>
 
         {/* Qo'llab-quvvatlash */}
-        <section className="border-t border-white/[0.07] py-16 sm:py-20">
-          <div className="relative overflow-hidden rounded-3xl border border-[#ffd166]/20 bg-gradient-to-br from-[#ffd166]/[0.09] to-transparent p-8 sm:p-10">
-            <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(255,209,102,0.16),transparent_70%)] blur-2xl" />
+        <section className="border-t border-[var(--line)] py-16 sm:py-20">
+          <div className="relative overflow-hidden rounded-3xl border border-[#f0c14b]/40 bg-gradient-to-br from-[#fff7e0] to-[var(--surface)] p-8 sm:p-10">
+            <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(240,193,75,0.22),transparent_70%)] blur-2xl" />
 
             <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:items-center sm:text-left">
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#ffd166] text-[#3a1c1c]">
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#f0b429] text-[#3a2a06]">
                 <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
                   <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8Z" />
@@ -276,7 +276,7 @@ export default async function Landing() {
 
               <div className="flex-1">
                 <h2 className="text-xl font-bold">Loyiha bepul va shunday qoladi</h2>
-                <p className="mt-1.5 max-w-xl text-[14px] leading-relaxed text-white/55">
+                <p className="mt-1.5 max-w-xl text-[14px] leading-relaxed text-[var(--ink-2)]">
                   Taplink UZ bitta odam tomonidan yasalyapti. Foydali bo‘lgan bo‘lsa,
                   bir piyola qahva ulashing — bu ishni davom ettirishga yordam beradi.
                 </p>
@@ -286,7 +286,7 @@ export default async function Landing() {
                 href={SUPPORT_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-12 shrink-0 items-center justify-center rounded-2xl bg-[#ffd166] px-6 font-semibold text-[#3a1c1c] shadow-lg shadow-[#ffd166]/20 transition hover:brightness-105 active:scale-[0.98]"
+                className="flex min-h-12 shrink-0 items-center justify-center rounded-2xl bg-[#f0b429] px-6 font-semibold text-[#3a2a06] shadow-lg shadow-[#f0b429]/30 transition hover:brightness-105 active:scale-[0.98]"
               >
                 Qahva ulashish ☕
               </a>
@@ -295,26 +295,26 @@ export default async function Landing() {
         </section>
 
         {/* Yakuniy chaqiruv */}
-        <section className="border-t border-white/[0.07] py-16 text-center sm:py-24">
+        <section className="border-t border-[var(--line)] py-16 text-center sm:py-24">
           <h2 className="text-[1.75rem] font-bold sm:text-4xl">Sahifangizni hozir yasang</h2>
-          <p className="mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-white/50">
+          <p className="mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-[var(--ink-2)]">
             Telegram yoki Google bilan kiring — bir necha daqiqadan keyin havolangiz tayyor.
           </p>
           <Link
             href={cta}
-            className="mx-auto mt-7 flex min-h-13 w-full max-w-xs items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#6c8cff] to-[#8b5cf6] font-semibold shadow-lg shadow-[#6c8cff]/25 transition hover:shadow-xl hover:shadow-[#6c8cff]/35 active:scale-[0.98]"
+            className="mx-auto mt-7 flex min-h-13 w-full max-w-xs items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[var(--brand)] to-[var(--brand-2)] font-semibold shadow-lg shadow-[var(--brand)]/25 transition hover:shadow-xl hover:shadow-[var(--brand)]/35 active:scale-[0.98]"
           >
             Boshlash
           </Link>
         </section>
       </main>
 
-      <footer className="relative z-10 border-t border-white/[0.07]">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 py-8 text-[13px] text-white/35 sm:flex-row">
+      <footer className="relative z-10 border-t border-[var(--line)]">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 py-8 text-[13px] text-[var(--ink-3)] sm:flex-row">
           <span>Taplink UZ · O‘zbekistondagi kichik bizneslar uchun</span>
           <div className="flex items-center gap-4">
-            <Link href="/dilnoza" className="transition hover:text-white/70">Namuna</Link>
-            <a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer" className="transition hover:text-white/70">
+            <Link href="/dilnoza" className="transition hover:text-[var(--ink-2)]">Namuna</Link>
+            <a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer" className="transition hover:text-[var(--ink-2)]">
               Qo‘llab-quvvatlash
             </a>
           </div>

@@ -97,7 +97,7 @@ export function Editor({ page, initialProducts }: { page: Page; initialProducts:
   }
 
   const input =
-    'w-full rounded-lg border border-white/10 bg-black/30 px-3 py-2.5 text-[14px] text-white outline-none transition placeholder:text-white/25 focus:border-[#6c8cff]';
+    'w-full rounded-lg border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2.5 text-[14px] text-[var(--ink)] outline-none transition placeholder:text-[var(--ink-3)] focus:border-[var(--brand)]';
 
   // Ko'rinish uchun qoralama mahsulotlarni Product shakliga keltiramiz
   const previewProducts: Product[] = items.map((p, i) => ({
@@ -115,10 +115,10 @@ export function Editor({ page, initialProducts }: { page: Page; initialProducts:
   }));
 
   return (
-    <div className="min-h-dvh bg-[#0b1020] text-white">
-      <header className="sticky top-0 z-30 border-b border-white/10 bg-[#0b1020]/95 backdrop-blur">
+    <div className="min-h-dvh bg-[var(--app-bg)] text-[var(--ink)]">
+      <header className="sticky top-0 z-30 border-b border-[var(--line)] bg-[var(--app-bg)]/85 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
-          <Link href="/dashboard" className="text-white/50 transition hover:text-white" aria-label="Orqaga">
+          <Link href="/dashboard" className="text-[var(--ink-2)] transition hover:text-[var(--ink)]" aria-label="Orqaga">
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="m15 18-6-6 6-6" />
             </svg>
@@ -131,14 +131,14 @@ export function Editor({ page, initialProducts }: { page: Page; initialProducts:
 
           <Link
             href={`/dashboard/p/${page.id}/analytics`}
-            className="rounded-lg border border-white/15 px-3 py-2 text-[13px] transition hover:bg-white/5"
+            className="rounded-lg border border-[var(--line)] px-3 py-2 text-[13px] transition hover:bg-[var(--surface-2)]"
           >
             Statistika
           </Link>
           <Link
             href={`/${savedSlug}`}
             target="_blank"
-            className="rounded-lg border border-white/15 px-3 py-2 text-[13px] transition hover:bg-white/5"
+            className="rounded-lg border border-[var(--line)] px-3 py-2 text-[13px] transition hover:bg-[var(--surface-2)]"
           >
             Ko‘rish
           </Link>
@@ -146,7 +146,7 @@ export function Editor({ page, initialProducts }: { page: Page; initialProducts:
             type="button"
             onClick={save}
             disabled={saving || !dirty}
-            className="rounded-lg bg-[#6c8cff] px-4 py-2 text-[13px] font-semibold transition active:scale-95 disabled:opacity-40"
+            className="rounded-lg bg-[var(--brand)] px-4 py-2 text-[13px] font-semibold text-white shadow-sm transition active:scale-95 disabled:bg-[var(--surface-2)] disabled:text-[var(--ink-3)] disabled:shadow-none"
           >
             {saving ? 'Saqlanmoqda…' : dirty ? 'Saqlash' : 'Saqlandi'}
           </button>
@@ -155,14 +155,14 @@ export function Editor({ page, initialProducts }: { page: Page; initialProducts:
 
       <main className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-6 lg:flex-row">
         <div className="min-w-0 flex-1">
-          <div className="mb-4 flex gap-1 rounded-xl border border-white/10 bg-white/[0.03] p-1">
+          <div className="mb-4 flex gap-1 rounded-xl border border-[var(--line)] bg-[var(--surface)] p-1">
             {TABS.map((t) => (
               <button
                 key={t.id}
                 type="button"
                 onClick={() => setTab(t.id)}
                 className={`flex-1 rounded-lg py-2 text-[13px] font-medium transition ${
-                  tab === t.id ? 'bg-[#6c8cff] text-white' : 'text-white/50 hover:text-white'
+                  tab === t.id ? 'bg-[var(--brand)] text-white shadow-sm' : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
                 }`}
               >
                 {t.label}
@@ -215,44 +215,44 @@ export function Editor({ page, initialProducts }: { page: Page; initialProducts:
           {tab === 'design' && <ThemePicker value={theme} onChange={mark(setTheme)} />}
 
           {tab === 'settings' && (
-            <div className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+            <div className="flex flex-col gap-4 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-4">
               <label className="flex flex-col gap-1.5">
-                <span className="text-[13px] text-white/60">Sahifa nomi</span>
+                <span className="text-[13px] text-[var(--ink-2)]">Sahifa nomi</span>
                 <input className={input} value={title} onChange={(e) => mark(setTitle)(e.target.value)} />
               </label>
 
               <label className="flex flex-col gap-1.5">
-                <span className="text-[13px] text-white/60">Tavsif</span>
+                <span className="text-[13px] text-[var(--ink-2)]">Tavsif</span>
                 <textarea rows={2} className={`${input} resize-none`} value={bio}
                   onChange={(e) => mark(setBio)(e.target.value)} />
               </label>
 
               <label className="flex flex-col gap-1.5">
-                <span className="text-[13px] text-white/60">Avatar rasmi (URL)</span>
+                <span className="text-[13px] text-[var(--ink-2)]">Avatar rasmi (URL)</span>
                 <input className={input} value={avatarUrl ?? ''}
                   onChange={(e) => mark(setAvatarUrl)(e.target.value || null)} />
               </label>
 
               <label className="flex flex-col gap-1.5">
-                <span className="text-[13px] text-white/60">Sahifa manzili</span>
+                <span className="text-[13px] text-[var(--ink-2)]">Sahifa manzili</span>
                 <div className="flex items-center gap-2">
-                  <span className="text-[13px] text-white/35">taplink.uz/</span>
+                  <span className="text-[13px] text-[var(--ink-3)]">taplink.uz/</span>
                   <input className={input} value={slug} onChange={(e) => mark(setSlug)(e.target.value)} />
                 </div>
               </label>
 
               <label className="flex flex-col gap-1.5">
-                <span className="text-[13px] text-white/60">Telegram chat ID (xabarnoma uchun)</span>
+                <span className="text-[13px] text-[var(--ink-2)]">Telegram chat ID (xabarnoma uchun)</span>
                 <input className={input} inputMode="numeric" placeholder="123456789"
                   value={notifyChatId}
                   onChange={(e) => mark(setNotifyChatId)(e.target.value.replace(/\D/g, ''))} />
-                <span className="text-[11px] text-white/35">
+                <span className="text-[11px] text-[var(--ink-3)]">
                   Botga /start yozing — ID ni o‘zi yuboradi. Ariza va buyurtmalar shu yerga tushadi.
                 </span>
               </label>
 
               <label className="flex flex-col gap-1.5">
-                <span className="text-[13px] text-white/60">Mijozlar ko‘radigan til</span>
+                <span className="text-[13px] text-[var(--ink-2)]">Mijozlar ko‘radigan til</span>
                 <select
                   value={locale}
                   onChange={(e) => mark(setLocale)(e.target.value as Locale)}
@@ -266,11 +266,11 @@ export function Editor({ page, initialProducts }: { page: Page; initialProducts:
                 </select>
               </label>
 
-              <label className="flex items-center justify-between border-t border-white/10 pt-4">
-                <span className="text-[13px] text-white/60">Sahifa ochiq</span>
+              <label className="flex items-center justify-between border-t border-[var(--line)] pt-4">
+                <span className="text-[13px] text-[var(--ink-2)]">Sahifa ochiq</span>
                 <input type="checkbox" checked={published}
                   onChange={(e) => mark(setPublished)(e.target.checked)}
-                  className="h-4 w-4 accent-[#6c8cff]" />
+                  className="h-4 w-4 accent-[var(--brand)]" />
               </label>
             </div>
           )}

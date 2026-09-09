@@ -21,7 +21,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       lang="uz"
       className={`${inter.variable} ${manrope.variable} ${playfair.variable} ${mono.variable} h-full antialiased`}
     >
-      <body className="min-h-full">{children}</body>
+      <body className="tl-app min-h-full">{children}</body>
     </html>
   );
 }

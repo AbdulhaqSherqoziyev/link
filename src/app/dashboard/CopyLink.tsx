@@ -24,14 +24,14 @@ export function CopyLink({ url }: { url: string }) {
       type="button"
       onClick={copy}
       title="Havolani nusxalash"
-      className="flex items-center gap-1.5 rounded-lg px-2 py-1 text-[12px] text-white/40 transition hover:bg-white/5 hover:text-white/80"
+      className="flex items-center gap-1.5 rounded-lg px-2 py-1 text-[12px] text-[var(--ink-3)] transition hover:bg-[var(--surface-2)] hover:text-[var(--ink-2)]"
     >
       {done ? (
         <>
-          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 stroke-[#10b981]" fill="none" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 stroke-[var(--ok-ink)]" fill="none" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
             <path d="m5 13 4 4L19 7" />
           </svg>
-          <span className="text-[#10b981]">Nusxalandi</span>
+          <span className="text-[var(--ok-ink)]">Nusxalandi</span>
         </>
       ) : (
         <>

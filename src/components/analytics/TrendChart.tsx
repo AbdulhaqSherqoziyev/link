@@ -31,9 +31,9 @@ export function TrendChart({ daily }: { daily: DailyRow[] }) {
 
   if (daily.length < 2)
     return (
-      <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-        <h3 className="text-[14px] font-semibold text-white">Kunlik dinamika</h3>
-        <p className="mt-4 text-[13px] text-white/35">
+      <section className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5">
+        <h3 className="text-[14px] font-semibold text-[var(--ink)]">Kunlik dinamika</h3>
+        <p className="mt-4 text-[13px] text-[var(--ink-3)]">
           Grafik uchun kamida 2 kunlik ma‘lumot kerak
         </p>
       </section>
@@ -54,18 +54,18 @@ export function TrendChart({ daily }: { daily: DailyRow[] }) {
   }
 
   return (
-    <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+    <section className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5">
       <div className="flex items-start justify-between">
         <div>
-          <h3 className="text-[14px] font-semibold text-white">Kunlik dinamika</h3>
-          <p className="mt-0.5 text-[12px] text-white/40">
+          <h3 className="text-[14px] font-semibold text-[var(--ink)]">Kunlik dinamika</h3>
+          <p className="mt-0.5 text-[12px] text-[var(--ink-3)]">
             {shortDate(daily[0].day)} — {shortDate(daily[daily.length - 1].day)}
           </p>
         </div>
         <button
           type="button"
           onClick={() => setTable(!table)}
-          className="rounded-lg border border-white/15 px-2.5 py-1 text-[12px] text-white/60 transition hover:bg-white/5"
+          className="rounded-lg border border-[var(--line)] px-2.5 py-1 text-[12px] text-[var(--ink-2)] transition hover:bg-[var(--surface-2)]"
         >
           {table ? 'Grafik' : 'Jadval'}
         </button>
@@ -74,7 +74,7 @@ export function TrendChart({ daily }: { daily: DailyRow[] }) {
       {table ? (
         <div className="mt-4 max-h-72 overflow-y-auto">
           <table className="w-full text-[13px]">
-            <thead className="sticky top-0 bg-[#0b1020] text-left text-white/45">
+            <thead className="sticky top-0 bg-[var(--surface)] text-left text-[var(--ink-3)]">
               <tr>
                 <th className="py-1.5 font-normal">Sana</th>
                 <th className="py-1.5 text-right font-normal">Ko‘rish</th>
@@ -84,11 +84,11 @@ export function TrendChart({ daily }: { daily: DailyRow[] }) {
             </thead>
             <tbody>
               {daily.map((d) => (
-                <tr key={d.day} className="border-t border-white/5">
-                  <td className="py-1.5 text-white/70">{shortDate(d.day)}</td>
-                  <td className="py-1.5 text-right tabular-nums text-white/80">{d.views}</td>
-                  <td className="py-1.5 text-right tabular-nums text-white/80">{d.clicks}</td>
-                  <td className="py-1.5 text-right tabular-nums text-white/80">{d.conversions}</td>
+                <tr key={d.day} className="border-t border-[var(--line)]">
+                  <td className="py-1.5 text-[var(--ink-2)]">{shortDate(d.day)}</td>
+                  <td className="py-1.5 text-right tabular-nums text-[var(--ink-2)]">{d.views}</td>
+                  <td className="py-1.5 text-right tabular-nums text-[var(--ink-2)]">{d.clicks}</td>
+                  <td className="py-1.5 text-right tabular-nums text-[var(--ink-2)]">{d.conversions}</td>
                 </tr>
               ))}
             </tbody>
@@ -107,8 +107,8 @@ export function TrendChart({ daily }: { daily: DailyRow[] }) {
               <div key={p.key} className="mb-3 last:mb-0">
                 <div className="mb-1 flex items-center gap-2">
                   <span className="h-2 w-2 rounded-full" style={{ background: p.color }} />
-                  <span className="text-[12px] text-white/55">{p.title}</span>
-                  <span className="ml-auto text-[12px] tabular-nums text-white/40">
+                  <span className="text-[12px] text-[var(--ink-2)]">{p.title}</span>
+                  <span className="ml-auto text-[12px] tabular-nums text-[var(--ink-3)]">
                     eng ko‘pi {max}
                   </span>
                 </div>
@@ -152,25 +152,25 @@ export function TrendChart({ daily }: { daily: DailyRow[] }) {
             );
           })}
 
-          <div className="mt-1 flex justify-between text-[11px] text-white/30">
+          <div className="mt-1 flex justify-between text-[11px] text-[var(--ink-3)]">
             <span>{shortDate(daily[0].day)}</span>
             <span>{shortDate(daily[daily.length - 1].day)}</span>
           </div>
 
           {hover !== null && (
             <div
-              className="pointer-events-none absolute top-0 z-10 rounded-lg border border-white/15 bg-[#141a2e] px-3 py-2 text-[12px] shadow-xl"
+              className="pointer-events-none absolute top-0 z-10 rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-[12px] shadow-xl"
               style={{
                 left: `${(hover / (daily.length - 1)) * 100}%`,
                 transform: `translateX(${hover > daily.length / 2 ? '-105%' : '5%'})`,
               }}
             >
-              <p className="font-medium text-white">{shortDate(daily[hover].day)}</p>
-              <p className="mt-0.5 flex items-center gap-1.5 text-white/70">
+              <p className="font-medium text-[var(--ink)]">{shortDate(daily[hover].day)}</p>
+              <p className="mt-0.5 flex items-center gap-1.5 text-[var(--ink-2)]">
                 <span className="h-2 w-2 rounded-full" style={{ background: viz.series.views }} />
                 {daily[hover].views} ko‘rish
               </p>
-              <p className="flex items-center gap-1.5 text-white/70">
+              <p className="flex items-center gap-1.5 text-[var(--ink-2)]">
                 <span className="h-2 w-2 rounded-full" style={{ background: viz.series.conversions }} />
                 {daily[hover].conversions} konversiya
               </p>

@@ -67,7 +67,7 @@ export function AddBlock({ onAdd }: { onAdd: (b: Block) => void }) {
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-dashed border-white/20 text-[14px] text-white/60 transition hover:border-[#6c8cff] hover:text-white"
+        className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-dashed border-[var(--line-2)] text-[14px] text-[var(--ink-2)] transition hover:border-[var(--brand)] hover:text-[var(--ink)]"
       >
         <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
           <path d="M12 5v14M5 12h14" />
@@ -76,7 +76,7 @@ export function AddBlock({ onAdd }: { onAdd: (b: Block) => void }) {
       </button>
 
       {open && (
-        <div className="absolute bottom-full left-0 right-0 z-20 mb-2 grid grid-cols-2 gap-1 rounded-xl border border-white/15 bg-[#141a2e] p-2 shadow-2xl">
+        <div className="absolute bottom-full left-0 right-0 z-20 mb-2 grid grid-cols-2 gap-1 rounded-xl border border-[var(--line)] bg-[var(--surface)] p-2 shadow-2xl">
           {ORDER.map((type) => (
             <button
               key={type}
@@ -85,7 +85,7 @@ export function AddBlock({ onAdd }: { onAdd: (b: Block) => void }) {
                 onAdd(makeBlock(type));
                 setOpen(false);
               }}
-              className="rounded-lg px-3 py-2 text-left text-[13px] text-white/80 transition hover:bg-white/10"
+              className="rounded-lg px-3 py-2 text-left text-[13px] text-[var(--ink-2)] transition hover:bg-[var(--surface-2)]"
             >
               {BLOCK_LABELS[type]}
             </button>

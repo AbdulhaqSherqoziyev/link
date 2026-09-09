@@ -15,10 +15,10 @@ export default async function LoginPage({
   const { error } = await searchParams;
 
   return (
-    <div className="flex min-h-dvh items-center justify-center bg-[#0b1020] px-4 py-10">
+    <div className="flex min-h-dvh items-center justify-center bg-[var(--app-bg)] px-4 py-10">
       <div className="w-full max-w-sm">
-        <h1 className="mb-1 text-center text-2xl font-bold text-white">Taplink UZ</h1>
-        <p className="mb-8 text-center text-sm text-white/50">
+        <h1 className="mb-1 text-center text-2xl font-bold text-[var(--ink)]">Taplink UZ</h1>
+        <p className="mb-8 text-center text-sm text-[var(--ink-2)]">
           Bitta havola — butun biznesingiz
         </p>
 

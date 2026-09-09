@@ -98,7 +98,7 @@ export function LoginForm({
   }
 
   const input =
-    'w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 text-[16px] text-white outline-none transition placeholder:text-white/30 focus:border-[#6c8cff] focus:ring-2 focus:ring-[#6c8cff]/25';
+    'w-full rounded-xl border border-[var(--line)] bg-[var(--surface-2)] px-4 py-3.5 text-[16px] text-[var(--ink)] outline-none transition placeholder:text-[var(--ink-3)] focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand)]/25';
   const bigButton =
     'flex min-h-13 w-full items-center justify-center gap-2.5 rounded-xl py-3.5 font-semibold transition active:scale-[0.98] disabled:opacity-50';
 
@@ -106,16 +106,16 @@ export function LoginForm({
   if (mode === 'tg-waiting')
     return (
       <div className="flex flex-col items-center gap-4 text-center">
-        <span className="h-8 w-8 animate-spin rounded-full border-2 border-white/20 border-t-[#229ED9]" />
+        <span className="h-8 w-8 animate-spin rounded-full border-2 border-[var(--line-2)] border-t-[#229ED9]" />
         <div>
-          <p className="font-medium text-white">Telegram’da tasdiqlang</p>
-          <p className="mt-1 text-[13px] leading-relaxed text-white/45">
-            Ochilgan botda <b className="text-white/70">Start</b> tugmasini bosing —
+          <p className="font-medium text-[var(--ink)]">Telegram’da tasdiqlang</p>
+          <p className="mt-1 text-[13px] leading-relaxed text-[var(--ink-3)]">
+            Ochilgan botda <b className="text-[var(--ink-2)]">Start</b> tugmasini bosing —
             shu yerda avtomatik kirasiz.
           </p>
         </div>
 
-        <a href={tgUrl} target="_blank" rel="noopener noreferrer" className="text-[13px] text-[#6c8cff] underline">
+        <a href={tgUrl} target="_blank" rel="noopener noreferrer" className="text-[13px] text-[var(--brand)] underline">
           Telegram ochilmadimi? Shu yerni bosing
         </a>
 
@@ -127,7 +127,7 @@ export function LoginForm({
             secretRef.current = null;
             setMode('choose');
           }}
-          className="text-[13px] text-white/40 underline"
+          className="text-[13px] text-[var(--ink-3)] underline"
         >
           Bekor qilish
         </button>
@@ -145,7 +145,7 @@ export function LoginForm({
           />
         ) : (
           <>
-            <p className="text-center text-[13px] text-white/50">{phone} raqamiga kod yuborildi</p>
+            <p className="text-center text-[13px] text-[var(--ink-2)]">{phone} raqamiga kod yuborildi</p>
             <input
               autoFocus inputMode="numeric" maxLength={6} placeholder="123456"
               value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
@@ -156,7 +156,7 @@ export function LoginForm({
 
         {error && <p className="text-center text-[13px] text-red-400">{error}</p>}
 
-        <button type="submit" disabled={busy} className={`${bigButton} bg-[#6c8cff] text-white`}>
+        <button type="submit" disabled={busy} className={`${bigButton} bg-[var(--brand)] text-white`}>
           {busy ? 'Kuting…' : mode === 'phone' ? 'Kod olish' : 'Kirish'}
         </button>
 
@@ -167,7 +167,7 @@ export function LoginForm({
             setCode('');
             setError('');
           }}
-          className="text-[13px] text-white/40 underline"
+          className="text-[13px] text-[var(--ink-3)] underline"
         >
           {mode === 'code' ? 'Raqamni o‘zgartirish' : 'Orqaga'}
         </button>
@@ -212,15 +212,15 @@ export function LoginForm({
 
       {(telegramOn || googleOn) && (
         <div className="my-1 flex items-center gap-3">
-          <span className="h-px flex-1 bg-white/10" />
-          <span className="text-[12px] text-white/30">yoki</span>
-          <span className="h-px flex-1 bg-white/10" />
+          <span className="h-px flex-1 bg-[var(--surface-2)]" />
+          <span className="text-[12px] text-[var(--ink-3)]">yoki</span>
+          <span className="h-px flex-1 bg-[var(--surface-2)]" />
         </div>
       )}
 
       <button
         type="button" onClick={() => setMode('phone')}
-        className={`${bigButton} border border-white/15 text-white/85 hover:bg-white/5`}
+        className={`${bigButton} border border-[var(--line)] text-[var(--ink-2)] hover:bg-[var(--surface-2)]`}
       >
         Telefon raqam bilan
       </button>

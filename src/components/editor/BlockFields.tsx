@@ -5,7 +5,7 @@ import { IconPicker } from './IconPicker';
 import { ColorPicker } from './ColorPicker';
 
 const input =
-  'w-full rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-[13px] text-white outline-none transition placeholder:text-white/25 focus:border-[#6c8cff]';
+  'w-full rounded-lg border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2 text-[13px] text-[var(--ink)] outline-none transition placeholder:text-[var(--ink-3)] focus:border-[var(--brand)]';
 
 /** Blok turiga qarab kerakli maydonlarni ko'rsatadi */
 export function BlockFields({
@@ -31,13 +31,13 @@ export function BlockFields({
             onChange={(e) => set({ badge: e.target.value || undefined })} />
 
           <div>
-            <p className="mb-1.5 text-[12px] text-white/45">Ikonka</p>
+            <p className="mb-1.5 text-[12px] text-[var(--ink-3)]">Ikonka</p>
             <IconPicker value={block.icon} onChange={(icon) => set({ icon })} />
           </div>
 
           {block.icon && (
             <div>
-              <p className="mb-1.5 text-[12px] text-white/45">Ikonka rangi</p>
+              <p className="mb-1.5 text-[12px] text-[var(--ink-3)]">Ikonka rangi</p>
               <ColorPicker
                 value={block.iconColor}
                 onChange={(iconColor) => set({ iconColor })}
@@ -57,7 +57,7 @@ export function BlockFields({
       return (
         <div className="flex flex-col gap-3">
           <div>
-            <p className="mb-1.5 text-[12px] text-white/45">Ko‘rinishi</p>
+            <p className="mb-1.5 text-[12px] text-[var(--ink-3)]">Ko‘rinishi</p>
             <div className="grid grid-cols-3 gap-1.5">
               {STYLES.map((st) => (
                 <button
@@ -66,8 +66,8 @@ export function BlockFields({
                   onClick={() => set({ style: st.id })}
                   className={`rounded-lg border py-2 text-[12px] transition ${
                     (block.style ?? 'soft') === st.id
-                      ? 'border-[#6c8cff] bg-[#6c8cff]/15 text-white'
-                      : 'border-white/10 text-white/50 hover:text-white'
+                      ? 'border-[var(--brand)] bg-[var(--brand)]/15 text-[var(--ink)]'
+                      : 'border-[var(--line)] text-[var(--ink-2)] hover:text-[var(--ink)]'
                   }`}
                 >
                   {st.label}
@@ -98,7 +98,7 @@ export function BlockFields({
                 set({ items });
               };
               return (
-                <div key={i} className="rounded-lg border border-white/10 p-2">
+                <div key={i} className="rounded-lg border border-[var(--line)] p-2">
                   <div className="flex gap-2">
                     <div className="w-36 shrink-0">
                       <IconPicker
@@ -112,7 +112,7 @@ export function BlockFields({
                       onChange={(e) => patchItem({ url: e.target.value })} />
                     <button type="button" aria-label="O'chirish"
                       onClick={() => set({ items: block.items.filter((_, j) => j !== i) })}
-                      className="shrink-0 px-1 text-white/40 transition hover:text-red-400">×</button>
+                      className="shrink-0 px-1 text-[var(--ink-3)] transition hover:text-red-400">×</button>
                   </div>
 
                   {(block.style ?? 'soft') !== 'soft' && (
@@ -131,7 +131,7 @@ export function BlockFields({
 
           <button type="button"
             onClick={() => set({ items: [...block.items, { network: 'telegram', url: '' }] })}
-            className="self-start text-[12px] text-[#6c8cff]">+ tarmoq qo‘shish</button>
+            className="self-start text-[12px] text-[var(--brand)]">+ tarmoq qo‘shish</button>
         </div>
       );
     }
@@ -182,7 +182,7 @@ export function BlockFields({
             <option value="list">Ro‘yxat</option>
             <option value="carousel">Karusel</option>
           </select>
-          <p className="text-[11px] text-white/35">
+          <p className="text-[11px] text-[var(--ink-3)]">
             Mahsulotlar «Mahsulotlar» bo‘limida boshqariladi
           </p>
         </div>
@@ -194,7 +194,7 @@ export function BlockFields({
           <input className={input} placeholder="Sarlavha" value={block.title ?? ''}
             onChange={(e) => set({ title: e.target.value || undefined })} />
           {block.items.map((item, i) => (
-            <div key={i} className="rounded-lg border border-white/10 p-2">
+            <div key={i} className="rounded-lg border border-[var(--line)] p-2">
               <div className="flex gap-2">
                 <input className={input} placeholder="Savol" value={item.q}
                   onChange={(e) => {
@@ -204,7 +204,7 @@ export function BlockFields({
                   }} />
                 <button type="button" aria-label="O'chirish"
                   onClick={() => set({ items: block.items.filter((_, j) => j !== i) })}
-                  className="px-2 text-white/40 transition hover:text-red-400">×</button>
+                  className="px-2 text-[var(--ink-3)] transition hover:text-red-400">×</button>
               </div>
               <textarea rows={2} className={`${input} mt-1.5 resize-none`} placeholder="Javob"
                 value={item.a} onChange={(e) => {
@@ -215,7 +215,7 @@ export function BlockFields({
             </div>
           ))}
           <button type="button" onClick={() => set({ items: [...block.items, { q: '', a: '' }] })}
-            className="self-start text-[12px] text-[#6c8cff]">+ savol qo‘shish</button>
+            className="self-start text-[12px] text-[var(--brand)]">+ savol qo‘shish</button>
         </div>
       );
 
@@ -247,14 +247,14 @@ export function BlockFields({
               </select>
               <button type="button" aria-label="O'chirish"
                 onClick={() => set({ fields: block.fields.filter((_, j) => j !== i) })}
-                className="px-2 text-white/40 transition hover:text-red-400">×</button>
+                className="px-2 text-[var(--ink-3)] transition hover:text-red-400">×</button>
             </div>
           ))}
           <button type="button"
             onClick={() => set({
               fields: [...block.fields, { key: `f${block.fields.length + 1}`, label: '', type: 'text', required: false }],
             })}
-            className="self-start text-[12px] text-[#6c8cff]">+ maydon qo‘shish</button>
+            className="self-start text-[12px] text-[var(--brand)]">+ maydon qo‘shish</button>
           <input className={input} placeholder="Tugma matni" value={block.submitText}
             onChange={(e) => set({ submitText: e.target.value })} />
         </div>
@@ -293,7 +293,7 @@ export function BlockFields({
             value={block.url} onChange={(e) => set({ url: e.target.value })} />
           <input className={input} placeholder="Tugma matni" value={block.buttonText ?? ''}
             onChange={(e) => set({ buttonText: e.target.value || undefined })} />
-          <p className="text-[11px] text-white/35">
+          <p className="text-[11px] text-[var(--ink-3)]">
             BuyMeACoffee, Patreon yoki istalgan qo‘llab-quvvatlash havolasi
           </p>
         </div>

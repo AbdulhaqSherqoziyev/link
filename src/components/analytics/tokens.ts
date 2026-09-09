@@ -1,25 +1,32 @@
 /**
- * Grafik ranglari. Barchasi dataviz validatoridan o'tgan
- * (fon #0b1020, dark rejim):
- *  - kategorik juftlik #3987e5 / #d95926 — hamma tekshiruv PASS
- *  - voronka ordinal rampi — hamma tekshiruv PASS
+ * Grafik ranglari — kunduzgi rejim uchun.
+ * Barchasi dataviz validatoridan o'tgan (fon #ffffff, light rejim):
+ *  - kategorik juftlik #2a78d6 / #eb6834 — hamma tekshiruv PASS
+ *  - voronka ordinal rampi (yorug'dan to'qqa) — hamma tekshiruv PASS
+ *
+ * Qorong'i rejim uchun ranglar shunchaki teskari qilinmaydi: ular
+ * o'z foniga qarab qaytadan tanlanadi va qayta tekshiriladi.
  */
 export const viz = {
-  surface: '#0b1020',
-  textPrimary: '#ffffff',
-  textSecondary: 'rgba(255,255,255,0.72)',
-  muted: 'rgba(255,255,255,0.45)',
-  grid: 'rgba(255,255,255,0.07)',
-  axis: 'rgba(255,255,255,0.16)',
+  surface: '#ffffff',
+  textPrimary: '#111726',
+  textSecondary: '#4d5668',
+  muted: '#858da0',
+  grid: 'rgba(17,23,38,0.07)',
+  axis: 'rgba(17,23,38,0.16)',
 
-  /** Voronka bosqichlari: eng keng -> eng tor */
-  funnel: ['#184f95', '#256abf', '#3987e5', '#6da7ec', '#9ec5f4'],
+  /**
+   * Voronka bosqichlari: birinchisi eng och, oxirgisi eng to'q.
+   * Oq fonda to'q rang ko'proq e'tibor tortadi — shuning uchun
+   * eng qimmatli bosqich (buyurtma) eng to'q bo'ladi.
+   */
+  funnel: ['#86b6ef', '#5598e7', '#2a78d6', '#1c5cab', '#104281'],
 
   /** Vaqt grafigi seriyalari */
-  series: { views: '#3987e5', conversions: '#d95926' },
+  series: { views: '#2a78d6', conversions: '#eb6834' },
 
   /** Manbalar — bitta rang, nomlar yorliqda */
-  bar: '#3987e5',
+  bar: '#2a78d6',
 } as const;
 
 const MONTHS = ['yan', 'fev', 'mar', 'apr', 'may', 'iyn', 'iyl', 'avg', 'sen', 'okt', 'noy', 'dek'];

@@ -17,9 +17,9 @@ export function FunnelChart({ funnel }: { funnel: Funnel }) {
   const max = Math.max(...stages.map((s) => s.value), 1);
 
   return (
-    <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-      <h3 className="text-[14px] font-semibold text-white">Savdo voronkasi</h3>
-      <p className="mt-0.5 text-[12px] text-white/40">
+    <section className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5">
+      <h3 className="text-[14px] font-semibold text-[var(--ink)]">Savdo voronkasi</h3>
+      <p className="mt-0.5 text-[12px] text-[var(--ink-3)]">
         Har bosqichda qancha odam qolayotgani
       </p>
 
@@ -32,7 +32,7 @@ export function FunnelChart({ funnel }: { funnel: Funnel }) {
               {prev !== null && (
                 <div className="flex items-center gap-2 py-1.5 pl-1">
                   <span className="h-3 w-px" style={{ background: viz.axis }} />
-                  <span className="text-[11px] text-white/35">
+                  <span className="text-[11px] text-[var(--ink-3)]">
                     {pct(s.value, prev)} o‘tdi
                     {prev > s.value && ` · ${(prev - s.value).toLocaleString('en-US').replace(/,/g, ' ')} ta chiqib ketdi`}
                   </span>
@@ -41,13 +41,13 @@ export function FunnelChart({ funnel }: { funnel: Funnel }) {
 
               <div className="group relative">
                 <div className="mb-1 flex items-baseline justify-between gap-3">
-                  <span className="text-[13px] text-white/70">{s.label}</span>
-                  <span className="text-[13px] font-semibold tabular-nums text-white">
+                  <span className="text-[13px] text-[var(--ink-2)]">{s.label}</span>
+                  <span className="text-[13px] font-semibold tabular-nums text-[var(--ink)]">
                     {s.value.toLocaleString('en-US').replace(/,/g, ' ')}
                   </span>
                 </div>
 
-                <div className="h-2.5 w-full overflow-hidden rounded-[2px]" style={{ background: 'rgba(255,255,255,0.05)' }}>
+                <div className="h-2.5 w-full overflow-hidden rounded-[2px]" style={{ background: 'rgba(17,23,38,0.06)' }}>
                   <div
                     className="h-full transition-[width] duration-500"
                     style={{
@@ -59,9 +59,9 @@ export function FunnelChart({ funnel }: { funnel: Funnel }) {
                 </div>
 
                 {/* Hover ma'lumoti */}
-                <div className="pointer-events-none absolute -top-1 right-0 z-10 hidden -translate-y-full rounded-lg border border-white/15 bg-[#141a2e] px-3 py-2 text-[12px] shadow-xl group-hover:block">
-                  <p className="font-medium text-white">{s.label}</p>
-                  <p className="text-white/60">
+                <div className="pointer-events-none absolute -top-1 right-0 z-10 hidden -translate-y-full rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-[12px] shadow-xl group-hover:block">
+                  <p className="font-medium text-[var(--ink)]">{s.label}</p>
+                  <p className="text-[var(--ink-2)]">
                     {s.value.toLocaleString('en-US').replace(/,/g, ' ')} ta ·{' '}
                     {pct(s.value, funnel.visitors)} boshlang‘ichdan
                   </p>

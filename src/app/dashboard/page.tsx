@@ -59,36 +59,35 @@ export default async function Dashboard() {
   ];
 
   return (
-    <div className="relative min-h-dvh overflow-x-hidden bg-[#0b1020] text-white">
+    <div className="relative min-h-dvh overflow-x-hidden bg-[var(--app-bg)] text-[var(--ink)]">
       {/* Bosh sahifadagi kabi yumshoq fon */}
       <div className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[560px] overflow-hidden">
-        <div className="absolute left-1/2 top-[-24%] h-[420px] w-[840px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(108,140,255,0.20),transparent_65%)] blur-3xl" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.04)_1px,transparent_0)] [background-size:24px_24px] [mask-image:linear-gradient(to_bottom,black,transparent_80%)]" />
+        <div className="absolute left-1/2 top-[-30%] h-[420px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(79,110,247,0.10),transparent_68%)] blur-3xl" />
       </div>
 
-      <header className="relative z-10 border-b border-white/[0.07]">
+      <header className="relative z-10 border-b border-[var(--line)]">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-4">
           <Link href="/" className="flex items-center gap-2 font-bold">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[#6c8cff] to-[#c2456b] text-[13px]">T</span>
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[var(--brand)] to-[#c2456b] text-[13px]">T</span>
             Taplink UZ
           </Link>
 
           <div className="flex items-center gap-3">
             {who && (
-              <span className="hidden items-center gap-2 rounded-full border border-white/10 bg-white/5 py-1 pl-1 pr-3 sm:flex">
+              <span className="hidden items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface-2)] py-1 pl-1 pr-3 sm:flex">
                 {user.avatarUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element -- tashqi avatar
                   <img src={user.avatarUrl} alt="" className="h-6 w-6 rounded-full object-cover" />
                 ) : (
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/10 text-[11px] font-bold">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--surface-2)] text-[11px] font-bold">
                     {who[0]?.toUpperCase()}
                   </span>
                 )}
-                <span className="text-[13px] text-white/70">{who}</span>
+                <span className="text-[13px] text-[var(--ink-2)]">{who}</span>
               </span>
             )}
             <form action="/api/auth/logout" method="post">
-              <button className="rounded-lg px-2.5 py-1.5 text-[13px] text-white/40 transition hover:bg-white/5 hover:text-white">
+              <button className="rounded-lg px-2.5 py-1.5 text-[13px] text-[var(--ink-3)] transition hover:bg-[var(--surface-2)] hover:text-[var(--ink)]">
                 Chiqish
               </button>
             </form>
@@ -100,8 +99,8 @@ export default async function Dashboard() {
         {list.length > 0 && (
           <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             {summary.map((s) => (
-              <div key={s.label} className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4">
-                <p className="text-[12px] text-white/40">{s.label}</p>
+              <div key={s.label} className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-4">
+                <p className="text-[12px] text-[var(--ink-3)]">{s.label}</p>
                 <p className="mt-1 text-[22px] font-bold tabular-nums">{s.value}</p>
               </div>
             ))}
@@ -111,21 +110,21 @@ export default async function Dashboard() {
         <div className="mb-4 mt-8 flex items-center justify-between gap-4">
           <h1 className="text-[17px] font-semibold">
             Sahifalaringiz
-            {list.length > 0 && <span className="ml-1.5 text-white/30">{list.length}</span>}
+            {list.length > 0 && <span className="ml-1.5 text-[var(--ink-3)]">{list.length}</span>}
           </h1>
           <NewPage aiEnabled={aiGeneratorEnabled()} />
         </div>
 
         {list.length === 0 ? (
-          <div className="rounded-3xl border border-dashed border-white/12 px-6 py-16 text-center">
-            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white/[0.06]">
+          <div className="rounded-3xl border border-dashed border-[var(--line)] px-6 py-16 text-center">
+            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--surface)]">
               <svg viewBox="0 0 24 24" className="h-7 w-7 stroke-white/40" fill="none" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" />
                 <path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" />
               </svg>
             </span>
             <p className="mt-4 font-semibold">Hali sahifangiz yo‘q</p>
-            <p className="mx-auto mt-1.5 max-w-xs text-[14px] leading-relaxed text-white/45">
+            <p className="mx-auto mt-1.5 max-w-xs text-[14px] leading-relaxed text-[var(--ink-3)]">
               «Yangi sahifa» tugmasini bosing — bir necha daqiqada bio uchun havolangiz tayyor bo‘ladi.
             </p>
           </div>
@@ -144,7 +143,7 @@ export default async function Dashboard() {
               return (
                 <div
                   key={p.id}
-                  className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 transition duration-300 hover:border-white/15 hover:bg-white/[0.045] sm:p-5"
+                  className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-4 transition duration-300 hover:border-[var(--line)] hover:bg-[var(--surface-2)] sm:p-5"
                 >
                   {/* Keng ekranda bitta qator, torda ustma-ust */}
                   <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-6">
@@ -154,7 +153,7 @@ export default async function Dashboard() {
                         // eslint-disable-next-line @next/next/no-img-element -- foydalanuvchi avatari
                         <img src={p.avatarUrl} alt="" className="h-12 w-12 shrink-0 rounded-xl object-cover" />
                       ) : (
-                        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#6c8cff]/30 to-[#c2456b]/30 text-lg font-bold">
+                        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[var(--brand)]/30 to-[#c2456b]/30 text-lg font-bold">
                           {(p.title || p.slug)[0]?.toUpperCase()}
                         </span>
                       )}
@@ -164,25 +163,25 @@ export default async function Dashboard() {
                           <p className="truncate font-semibold">{p.title || p.slug}</p>
                           <span
                             className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium ${
-                              p.published ? 'bg-[#10b981]/15 text-[#34d399]' : 'bg-white/10 text-white/45'
+                              p.published ? 'bg-[var(--ok-bg)] text-[var(--ok-ink)]' : 'bg-[var(--surface-2)] text-[var(--ink-3)]'
                             }`}
                           >
                             {p.published ? 'ochiq' : 'qoralama'}
                           </span>
                         </div>
                         <div className="-ml-2 mt-0.5 flex items-center gap-1">
-                          <span className="truncate pl-2 text-[13px] text-white/35">{host}/{p.slug}</span>
+                          <span className="truncate pl-2 text-[13px] text-[var(--ink-3)]">{host}/{p.slug}</span>
                           <CopyLink url={url} />
                         </div>
                       </div>
                     </div>
 
                     {/* Raqamlar */}
-                    <div className="grid grid-cols-4 gap-x-4 gap-y-2 rounded-xl bg-black/20 px-3 py-2.5 lg:shrink-0 lg:bg-transparent lg:px-0 lg:py-0">
+                    <div className="grid grid-cols-4 gap-x-4 gap-y-2 rounded-xl bg-[var(--surface-2)] px-3 py-2.5 lg:shrink-0 lg:bg-transparent lg:px-0 lg:py-0">
                       {cells.map((c) => (
                         <div key={c.l} className="min-w-[74px] text-center">
                           <p className="text-[15px] font-bold tabular-nums">{c.v}</p>
-                          <p className="text-[11px] text-white/35">{c.l}</p>
+                          <p className="text-[11px] text-[var(--ink-3)]">{c.l}</p>
                         </div>
                       ))}
                     </div>
@@ -192,19 +191,19 @@ export default async function Dashboard() {
                       <Link
                         href={`/${p.slug}`}
                         target="_blank"
-                        className="flex min-h-9 items-center justify-center rounded-lg border border-white/12 px-3 text-[13px] text-white/75 transition hover:bg-white/5"
+                        className="flex min-h-9 items-center justify-center rounded-lg border border-[var(--line)] px-3 text-[13px] text-[var(--ink-2)] transition hover:bg-[var(--surface-2)]"
                       >
                         Ko‘rish
                       </Link>
                       <Link
                         href={`/dashboard/p/${p.id}/analytics`}
-                        className="flex min-h-9 items-center justify-center rounded-lg border border-white/12 px-3 text-[13px] text-white/75 transition hover:bg-white/5"
+                        className="flex min-h-9 items-center justify-center rounded-lg border border-[var(--line)] px-3 text-[13px] text-[var(--ink-2)] transition hover:bg-[var(--surface-2)]"
                       >
                         Statistika
                       </Link>
                       <Link
                         href={`/dashboard/p/${p.id}`}
-                        className="flex min-h-9 items-center justify-center rounded-lg bg-white/[0.09] px-3 text-[13px] font-medium transition hover:bg-white/[0.14]"
+                        className="flex min-h-9 items-center justify-center rounded-lg bg-[var(--ink)] px-3 text-[13px] font-medium text-white transition hover:opacity-90"
                       >
                         Tahrirlash
                       </Link>
@@ -218,7 +217,7 @@ export default async function Dashboard() {
 
         {/* Profilaktika eslatmasi — kichik, chunki bu asosiy narsa emas */}
         {!aiGeneratorEnabled() && (
-          <p className="mt-8 flex items-center justify-center gap-2 text-[12px] text-white/25">
+          <p className="mt-8 flex items-center justify-center gap-2 text-[12px] text-[var(--ink-3)]">
             <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8">
               <circle cx="12" cy="12" r="9" />
               <path d="M12 8v5M12 16.5v.5" strokeLinecap="round" />

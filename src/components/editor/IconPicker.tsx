@@ -40,8 +40,8 @@ export function IconPicker({
         onClick={() => pick(name)}
         className={`flex h-9 w-9 items-center justify-center rounded-lg border transition ${
           active
-            ? 'border-[#6c8cff] bg-[#6c8cff]/20'
-            : 'border-transparent bg-white/5 hover:bg-white/10'
+            ? 'border-[var(--brand)] bg-[var(--brand)]/20'
+            : 'border-transparent bg-[var(--surface-2)] hover:bg-[var(--surface-2)]'
         }`}
       >
         <Icon className="h-4.5 w-4.5" style={brand ? { color: brand } : undefined} />
@@ -54,7 +54,7 @@ export function IconPicker({
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="flex w-full items-center gap-2 rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-[13px] text-white transition hover:border-white/25"
+        className="flex w-full items-center gap-2 rounded-lg border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2 text-[13px] text-[var(--ink)] transition hover:border-[var(--line-2)]"
       >
         {Current ? (
           <>
@@ -69,7 +69,7 @@ export function IconPicker({
             <span className="flex-1 text-left">{ICON_LABELS[value as IconName]}</span>
           </>
         ) : (
-          <span className="flex-1 text-left text-white/35">Ikonka tanlang</span>
+          <span className="flex-1 text-left text-[var(--ink-3)]">Ikonka tanlang</span>
         )}
         <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 opacity-40" fill="none" stroke="currentColor" strokeWidth="2.5">
           <path d="m6 9 6 6 6-6" />
@@ -81,11 +81,11 @@ export function IconPicker({
           {/* Tashqariga bosilganda yopilsin */}
           <button type="button" aria-label="Yopish" className="fixed inset-0 z-10 cursor-default" onClick={() => setOpen(false)} />
           {/* Tirgak tor bo'lishi mumkin — oyna o'z kengligini oladi */}
-          <div className="absolute left-0 z-20 mt-1 w-[268px] rounded-xl border border-white/15 bg-[#141a2e] p-3 shadow-2xl">
-            <p className="mb-1.5 text-[11px] uppercase tracking-wide text-white/35">Ijtimoiy tarmoqlar</p>
+          <div className="absolute left-0 z-20 mt-1 w-[268px] rounded-xl border border-[var(--line)] bg-[var(--surface)] p-3 shadow-2xl">
+            <p className="mb-1.5 text-[11px] uppercase tracking-wide text-[var(--ink-3)]">Ijtimoiy tarmoqlar</p>
             <div className="grid grid-cols-6 gap-1.5">{SOCIAL.map(cell)}</div>
 
-            <p className="mb-1.5 mt-3 text-[11px] uppercase tracking-wide text-white/35">Boshqalar</p>
+            <p className="mb-1.5 mt-3 text-[11px] uppercase tracking-wide text-[var(--ink-3)]">Boshqalar</p>
             <div className="grid grid-cols-6 gap-1.5">{OTHER.map(cell)}</div>
 
             {value && (
@@ -95,7 +95,7 @@ export function IconPicker({
                   onChange(undefined);
                   setOpen(false);
                 }}
-                className="mt-3 w-full rounded-lg border border-white/10 py-1.5 text-[12px] text-white/50 transition hover:text-white"
+                className="mt-3 w-full rounded-lg border border-[var(--line)] py-1.5 text-[12px] text-[var(--ink-2)] transition hover:text-[var(--ink)]"
               >
                 Ikonkani olib tashlash
               </button>
