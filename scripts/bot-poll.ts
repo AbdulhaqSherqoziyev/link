@@ -27,18 +27,39 @@ async function main() {
   const api = `https://api.telegram.org/bot${token}`;
   const target = `${base.replace(/\/$/, '')}/api/telegram/webhook`;
 
-  // Webhook o'rnatilgan bo'lsa getUpdates ishlamaydi — avval uni olib tashlaymiz
-  const del = await fetch(`${api}/deleteWebhook`).then((r) => r.json());
-  if (!del.ok) {
-    console.error('deleteWebhook xatosi:', del);
+  /**
+   * Telegram'ga ulanish uziladigan holat odatiy (ayniqsa O'zbekistonda),
+   * shuning uchun ishga tushishda ham qayta urinamiz. Faqat token
+   * noto'g'ri bo'lsa to'xtaymiz — uni qayta urinish bilan tuzatib bo'lmaydi.
+   */
+  async function call(method: string, tries = 5): Promise<Record<string, unknown>> {
+    for (let i = 1; i <= tries; i++) {
+      try {
+        const res = await fetch(`${api}/${method}`);
+        const body = await res.json();
+        if (body.ok) return body;
+        // 401 — token yaroqsiz, qayta urinishdan foyda yo'q
+        if (res.status === 401) {
+          console.error('Token noto‘g‘ri. .env.local dagi TELEGRAM_BOT_TOKEN ni tekshiring.');
+          process.exit(1);
+        }
+        console.error(`${method}: ${JSON.stringify(body)}`);
+      } catch (e) {
+        console.error(`${method} (${i}/${tries}): ${e instanceof Error ? e.message : e}`);
+      }
+      if (i < tries) {
+        const wait = Math.min(2 ** i, 15);
+        console.log(`  ${wait} soniyadan keyin qayta urinaman…`);
+        await new Promise((r) => setTimeout(r, wait * 1000));
+      }
+    }
+    console.error(`${method}: ulanib bo‘lmadi. Internetni tekshirib, qayta ishga tushiring.`);
     process.exit(1);
   }
 
-  const me = await fetch(`${api}/getMe`).then((r) => r.json());
-  if (!me.ok) {
-    console.error('Token noto‘g‘ri:', me);
-    process.exit(1);
-  }
+  // Webhook o'rnatilgan bo'lsa getUpdates ishlamaydi — avval uni olib tashlaymiz
+  await call('deleteWebhook');
+  const me = (await call('getMe')) as { result: { username: string } };
 
   console.log(`Bot: @${me.result.username}`);
   console.log(`Xabarlar shu yerga uzatiladi: ${target}`);
