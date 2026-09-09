@@ -71,6 +71,21 @@ Barcha ikonkalar `components/blocks/icons.tsx` da. Yangi ikonka qo'shish:
    aks holda ijtimoiy blokda tanlansa saqlashda zod xato beradi
 5. Brend rangi bo'lsa `socialColors` ga qo'shing
 
+## Xarita
+
+Yandex'ning interaktiv JS xaritasi API kalitini talab qiladi, shuning uchun
+joy tanlash kalitsiz yo'l bilan ishlaydi: foydalanuvchi Yandex xaritani
+ochadi, joyni topadi va havolani nusxalab tashlaydi.
+`MapPicker.parseLocation` uni ajratib oladi — `ll=`, `whatshere[point]=`
+yoki oddiy `41.31, 69.24` juftligi.
+
+Koordinata tartibi: juftlikda ikkalasi ham 90 dan kichik bo'lsa, tartibni
+faqat joylashuv aytadi. Shuning uchun `inUzbekistan()` tekshiruvi bor —
+nuqta mamlakatdan tashqarida, teskarisi esa ichida bo'lsa, almashtiriladi.
+
+Ko'rsatish uchun `yandex.uz/map-widget/v1/` iframe'i ishlatiladi — u ham
+kalit talab qilmaydi.
+
 ## Yangi blok qo'shish
 
 1. `lib/blocks/types.ts` — zod sxemasiga variant qo'shing

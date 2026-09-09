@@ -3,6 +3,7 @@
 import type { Block } from '@/lib/blocks/types';
 import { IconPicker } from './IconPicker';
 import { ColorPicker } from './ColorPicker';
+import { MapPicker } from './MapPicker';
 
 const input =
   'w-full rounded-lg border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2 text-[13px] text-[var(--ink)] outline-none transition placeholder:text-[var(--ink-3)] focus:border-[var(--brand)]';
@@ -45,6 +46,89 @@ export function BlockFields({
               />
             </div>
           )}
+
+          <div className="border-t border-[var(--line)] pt-3">
+            <p className="mb-1.5 text-[12px] text-[var(--ink-3)]">O‘lchami</p>
+            <div className="grid grid-cols-3 gap-1.5">
+              {([
+                { id: 'sm' as const, label: 'Kichik' },
+                { id: 'md' as const, label: 'O‘rta' },
+                { id: 'lg' as const, label: 'Katta' },
+              ]).map((sz) => (
+                <button
+                  key={sz.id}
+                  type="button"
+                  onClick={() => set({ size: sz.id })}
+                  className={`rounded-lg border py-2 text-[12px] transition ${
+                    (block.size ?? 'md') === sz.id
+                      ? 'border-[var(--brand)] bg-[var(--brand)]/10 font-medium text-[var(--ink)]'
+                      : 'border-[var(--line)] text-[var(--ink-3)] hover:text-[var(--ink)]'
+                  }`}
+                >
+                  {sz.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <p className="mb-1.5 text-[12px] text-[var(--ink-3)]">Ko‘rinishi</p>
+            <div className="grid grid-cols-4 gap-1.5">
+              {([
+                { id: 'solid' as const, label: 'To‘liq' },
+                { id: 'soft' as const, label: 'Yumshoq' },
+                { id: 'outline' as const, label: 'Chiziq' },
+                { id: 'ghost' as const, label: 'Shaffof' },
+              ]).map((st) => (
+                <button
+                  key={st.id}
+                  type="button"
+                  onClick={() => set({ style: st.id })}
+                  className={`rounded-lg border py-2 text-[12px] transition ${
+                    block.style === st.id
+                      ? 'border-[var(--brand)] bg-[var(--brand)]/10 font-medium text-[var(--ink)]'
+                      : 'border-[var(--line)] text-[var(--ink-3)] hover:text-[var(--ink)]'
+                  }`}
+                >
+                  {st.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <p className="mb-1.5 text-[12px] text-[var(--ink-3)]">Tugma rangi</p>
+            <ColorPicker value={block.bgColor} onChange={(bgColor) => set({ bgColor })} autoLabel="Mavzu rangi" />
+          </div>
+
+          <div>
+            <p className="mb-1.5 text-[12px] text-[var(--ink-3)]">Matn rangi</p>
+            <ColorPicker value={block.textColor} onChange={(textColor) => set({ textColor })} autoLabel="Avtomatik" />
+          </div>
+        </div>
+      );
+
+    case 'phone':
+      return (
+        <div className="flex flex-col gap-2">
+          <input className={input} placeholder="Sarlavha (masalan «Qo‘ng‘iroq qiling»)"
+            value={block.title ?? ''}
+            onChange={(e) => set({ title: e.target.value || undefined })} />
+          <input className={input} inputMode="tel" placeholder="+998 90 123 45 67"
+            value={block.number}
+            onChange={(e) => set({ number: e.target.value })} />
+          <label className="flex items-center justify-between rounded-lg border border-[var(--line)] px-3 py-2 text-[13px] text-[var(--ink-2)]">
+            Telegram tugmasi
+            <input type="checkbox" checked={block.showTelegram ?? false}
+              onChange={(e) => set({ showTelegram: e.target.checked })}
+              className="h-4 w-4 accent-[var(--brand)]" />
+          </label>
+          <label className="flex items-center justify-between rounded-lg border border-[var(--line)] px-3 py-2 text-[13px] text-[var(--ink-2)]">
+            WhatsApp tugmasi
+            <input type="checkbox" checked={block.showWhatsapp ?? false}
+              onChange={(e) => set({ showWhatsapp: e.target.checked })}
+              className="h-4 w-4 accent-[var(--brand)]" />
+          </label>
         </div>
       );
 
@@ -276,8 +360,14 @@ export function BlockFields({
         <div className="flex flex-col gap-2">
           <input className={input} placeholder="Sarlavha" value={block.title ?? ''}
             onChange={(e) => set({ title: e.target.value || undefined })} />
-          <input className={input} placeholder="Manzil" value={block.address}
-            onChange={(e) => set({ address: e.target.value })} />
+          <MapPicker
+            address={block.address}
+            lat={block.lat}
+            lng={block.lng}
+            zoom={block.zoom}
+            showMap={block.showMap}
+            onChange={(v) => set(v)}
+          />
         </div>
       );
 

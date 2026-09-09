@@ -19,6 +19,7 @@ import { HoursBlock } from './HoursBlock';
 import { GalleryBlock } from './GalleryBlock';
 import { ReviewsBlock } from './ReviewsBlock';
 import { DividerBlock } from './DividerBlock';
+import { PhoneBlock } from './PhoneBlock';
 import { SpacerBlock } from './SpacerBlock';
 
 type Ctx = { pageId: string; products: Product[]; theme: Theme; dict: Dict };
@@ -48,6 +49,8 @@ export function RenderBlock({ block, ctx }: { block: Block; ctx: Ctx }) {
       return <TimerBlock block={block} dict={ctx.dict} />;
     case 'map':
       return <MapBlock block={block} />;
+    case 'phone':
+      return <PhoneBlock block={block} />;
     case 'donate':
       return <DonateBlock block={block} />;
     case 'pricelist':

@@ -23,6 +23,7 @@ export const BLOCK_LABELS: Record<Block['type'], string> = {
   gallery: 'Galereya',
   reviews: 'Sharhlar',
   divider: 'Ajratuvchi',
+  phone: 'Telefon raqami',
   spacer: 'Bo‘sh joy',
 };
 
@@ -55,6 +56,7 @@ export function BlockCard({
     : block.type === 'gallery' ? `${block.images.length} ta rasm`
     : block.type === 'reviews' ? `${block.items.length} ta sharh`
     : block.type === 'divider' ? (block.label ?? 'Chiziq')
+    : block.type === 'phone' ? block.number
     : '';
 
   return (

@@ -11,6 +11,21 @@ type Props = { block: z.infer<typeof linkBlock>; fill: string };
  */
 export function LinkBlock({ block, fill }: Props) {
   const style = block.style ?? fill;
+  const size = block.size ?? 'md';
+
+  // Balandlik va matn kattaligi
+  const sizes = {
+    sm: { box: 'min-h-11 px-3 py-2.5', text: 'text-[14px]', icon: 'h-4 w-4' },
+    md: { box: 'min-h-14 px-4 py-3.5', text: 'text-[15px]', icon: 'h-5 w-5' },
+    lg: { box: 'min-h-16 px-5 py-4', text: 'text-[17px]', icon: 'h-6 w-6' },
+  }[size];
+
+  // Foydalanuvchi tanlagan rang mavzu rangidan ustun
+  const custom: React.CSSProperties = {};
+  if (block.bgColor && (style === 'solid' || style === 'soft' || style === 'glass'))
+    custom.background = block.bgColor;
+  if (block.textColor) custom.color = block.textColor;
+  if (block.bgColor && style === 'outline') custom.borderColor = block.bgColor;
   const Icon = block.icon && block.icon in allIcons
     ? allIcons[block.icon as keyof typeof allIcons]
     : null;
@@ -31,18 +46,19 @@ export function LinkBlock({ block, fill }: Props) {
       rel="noopener noreferrer"
       data-block-id={block.id}
       data-track-click="link"
-      className={`tl-block group relative flex min-h-14 w-full items-center gap-3 px-4 py-3.5
+      style={Object.keys(custom).length ? custom : undefined}
+      className={`tl-block group relative flex w-full items-center gap-3 ${sizes.box}
         rounded-[var(--radius)] font-medium transition-all duration-200
         active:scale-[0.98] hover:brightness-110 ${variants[style] ?? variants.solid}`}
     >
       {Icon && (
         <Icon
-          className="h-5 w-5 shrink-0 opacity-90"
+          className={`${sizes.icon} shrink-0 opacity-90`}
           style={block.iconColor ? { color: block.iconColor } : undefined}
         />
       )}
       <span className="flex min-w-0 flex-1 flex-col items-center text-center">
-        <span className="truncate text-[15px] leading-tight">{block.text}</span>
+        <span className={`truncate ${sizes.text} leading-tight`}>{block.text}</span>
         {block.subtitle && (
           <span className="mt-0.5 truncate text-[12px] font-normal opacity-70">
             {block.subtitle}
@@ -54,7 +70,7 @@ export function LinkBlock({ block, fill }: Props) {
           {block.badge}
         </span>
       )}
-      {Icon && <span className="h-5 w-5 shrink-0" aria-hidden />}
+      {Icon && <span className={`${sizes.icon} shrink-0`} aria-hidden />}
     </a>
   );
 }

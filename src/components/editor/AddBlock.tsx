@@ -6,6 +6,7 @@ import type { Block, BlockType } from '@/lib/blocks/types';
 import {
   CartIcon, ChatIcon, StarIcon, ClockIcon, CalendarIcon, PinIcon,
   CameraIcon, PlayIcon, UserIcon, TelegramIcon, LinesIcon, SpaceIcon, TagIcon,
+  PhoneIcon,
 } from '@/components/blocks/icons';
 
 type Meta = {
@@ -19,6 +20,7 @@ type Meta = {
 export const CATALOG: Meta[] = [
   { type: 'link', label: 'Tugma', hint: 'Havolaga olib boruvchi tugma', Icon: TelegramIcon },
   { type: 'socials', label: 'Ijtimoiy tarmoqlar', hint: 'Ikonkalar qatori', Icon: ChatIcon },
+  { type: 'phone', label: 'Telefon raqami', hint: 'Bosilsa qo‘ng‘iroq qiladi', Icon: PhoneIcon },
   { type: 'products', label: 'Mahsulotlar', hint: 'Katalog, savatcha bilan', Icon: CartIcon },
   { type: 'pricelist', label: 'Narxlar ro‘yxati', hint: 'Xizmatlar va narxlari', Icon: TagIcon },
   { type: 'form', label: 'Ariza formasi', hint: 'Mijoz ma’lumotini oladi', Icon: UserIcon },
@@ -68,7 +70,9 @@ export function makeBlock(type: BlockType): Block {
     case 'timer':
       return { id, type, title: 'Aksiya tugashiga', endsAt: new Date(Date.now() + 3 * 86400000).toISOString() };
     case 'map':
-      return { id, type, title: 'Bizning manzil', address: '' };
+      return { id, type, title: 'Bizning manzil', address: '', showMap: true, zoom: 16 };
+    case 'phone':
+      return { id, type, number: '+998', showTelegram: false, showWhatsapp: false };
     case 'donate':
       return {
         id, type,

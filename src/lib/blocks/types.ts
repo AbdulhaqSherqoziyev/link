@@ -20,6 +20,11 @@ export const linkBlock = z.object({
   /** tugma ustidagi kichik yorliq: "YANGI", "-20%" */
   badge: z.string().max(16).optional(),
   style: z.enum(['solid', 'outline', 'soft', 'ghost']).optional(),
+  /** Tugma balandligi va matn kattaligi */
+  size: z.enum(['sm', 'md', 'lg']).optional(),
+  /** Tugmaning o'z rangi. Bo'sh bo'lsa mavzu rangini oladi. */
+  bgColor: z.string().max(32).optional(),
+  textColor: z.string().max(32).optional(),
 });
 
 export const socialsBlock = z.object({
@@ -129,8 +134,22 @@ export const mapBlock = z.object({
   type: z.literal('map'),
   title: z.string().max(120).optional(),
   address: z.string().max(300),
-  lat: z.number().optional(),
-  lng: z.number().optional(),
+  lat: z.number().min(-90).max(90).optional(),
+  lng: z.number().min(-180).max(180).optional(),
+  /** Xaritani sahifada ko'rsatish yoki faqat havola qoldirish */
+  showMap: z.boolean().optional(),
+  zoom: z.number().int().min(3).max(19).optional(),
+});
+
+export const phoneBlock = z.object({
+  ...base,
+  type: z.literal('phone'),
+  title: z.string().max(120).optional(),
+  /** +998901234567 ko'rinishida saqlanadi */
+  number: z.string().max(20),
+  /** Telegram/WhatsApp tugmalari ham chiqsinmi */
+  showTelegram: z.boolean().optional(),
+  showWhatsapp: z.boolean().optional(),
 });
 
 export const donateBlock = z.object({
@@ -214,6 +233,7 @@ export const blockSchema = z.discriminatedUnion('type', [
   faqBlock,
   timerBlock,
   mapBlock,
+  phoneBlock,
   donateBlock,
   pricelistBlock,
   hoursBlock,
