@@ -14,6 +14,11 @@ import { FaqBlock } from './FaqBlock';
 import { TimerBlock } from './TimerBlock';
 import { MapBlock } from './MapBlock';
 import { DonateBlock } from './DonateBlock';
+import { PricelistBlock } from './PricelistBlock';
+import { HoursBlock } from './HoursBlock';
+import { GalleryBlock } from './GalleryBlock';
+import { ReviewsBlock } from './ReviewsBlock';
+import { DividerBlock } from './DividerBlock';
 import { SpacerBlock } from './SpacerBlock';
 
 type Ctx = { pageId: string; products: Product[]; theme: Theme; dict: Dict };
@@ -45,6 +50,16 @@ export function RenderBlock({ block, ctx }: { block: Block; ctx: Ctx }) {
       return <MapBlock block={block} />;
     case 'donate':
       return <DonateBlock block={block} />;
+    case 'pricelist':
+      return <PricelistBlock block={block} />;
+    case 'hours':
+      return <HoursBlock block={block} />;
+    case 'gallery':
+      return <GalleryBlock block={block} />;
+    case 'reviews':
+      return <ReviewsBlock block={block} />;
+    case 'divider':
+      return <DividerBlock block={block} />;
     case 'spacer':
       return <SpacerBlock block={block} />;
     default: {

@@ -81,11 +81,11 @@ body {
    mavzuda qoladi (lib/theme.ts). Bu yerdagilar faqat panel, redaktor,
    statistika va bosh sahifa uchun. */
 .tl-app {
-  --app-bg: #f6f7fb;      /* sahifa foni */
+  --app-bg: #eff2f8;      /* sahifa foni — kartalar ajralib tursin */
   --surface: #ffffff;     /* kartalar */
   --surface-2: #f1f3f8;   /* ichki maydonlar, hover */
-  --line: #e6e9f0;        /* chegara */
-  --line-2: #d5dbe6;      /* kuchliroq chegara */
+  --line: #dde3ee;        /* chegara */
+  --line-2: #c3ccdd;      /* kuchliroq chegara */
   --ink: #111726;         /* asosiy matn */
   --ink-2: #4d5668;       /* ikkilamchi matn */
   --ink-3: #858da0;       /* xira matn, yorliqlar */

@@ -10,8 +10,9 @@ AI sahifa yasovchi va to‘liq savdo voronkasi analitikasi.
 
 | Qism | Holati |
 |---|---|
-| Ommaviy sahifa (12 xil blok, 6 tema) | ✅ |
-| 26 ta ikonka: brend ranglari, rang va uslub tanlash | ✅ |
+| Ommaviy sahifa (17 xil blok, 6 tema) | ✅ |
+| 29 ta ikonka: brend ranglari, rang va uslub tanlash | ✅ |
+| Narxlar ro‘yxati, ish vaqti, galereya, sharhlar, ajratuvchi | ✅ |
 | AI sahifa yasovchi (Claude Opus 5) | ⏸ **profilaktikada** — kod joyida, `AI_GENERATOR_ENABLED=true` bilan yoqiladi |
 | Bo‘sh sahifa yasash | ✅ AI o‘chiq bo‘lganda asosiy yo‘l |
 | Drag-drop redaktor + jonli ko‘rinish | ✅ |

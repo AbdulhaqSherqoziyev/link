@@ -35,6 +35,7 @@ export const socialsBlock = z.object({
           'facebook', 'x', 'linkedin', 'phone', 'email', 'website',
           'cart', 'calendar', 'star', 'heart', 'gift', 'chat', 'play',
           'camera', 'music', 'clock', 'fire', 'percent', 'truck', 'user', 'pin',
+          'lines', 'space', 'tag',
         ]),
         url: z.string().max(2000),
         /** Shu ikonka uchun alohida rang. Bo'sh bo'lsa uslubdan olinadi. */
@@ -142,6 +143,60 @@ export const donateBlock = z.object({
   buttonText: z.string().max(40).optional(),
 });
 
+
+export const pricelistBlock = z.object({
+  ...base,
+  type: z.literal('pricelist'),
+  title: z.string().max(120).optional(),
+  items: z
+    .array(
+      z.object({
+        name: z.string().max(120),
+        /** Matn sifatida: «dan 100 000 so'm», «kelishuv asosida» ham bo'lishi mumkin */
+        price: z.string().max(60),
+        note: z.string().max(200).optional(),
+      }),
+    )
+    .max(40),
+});
+
+export const hoursBlock = z.object({
+  ...base,
+  type: z.literal('hours'),
+  title: z.string().max(120).optional(),
+  days: z.array(z.object({ day: z.string().max(40), time: z.string().max(40) })).max(10),
+});
+
+export const galleryBlock = z.object({
+  ...base,
+  type: z.literal('gallery'),
+  title: z.string().max(120).optional(),
+  images: z.array(z.object({ url: z.string().max(2000), caption: z.string().max(120).optional() })).max(30),
+  layout: z.enum(['grid', 'carousel']).default('grid'),
+});
+
+export const reviewsBlock = z.object({
+  ...base,
+  type: z.literal('reviews'),
+  title: z.string().max(120).optional(),
+  items: z
+    .array(
+      z.object({
+        author: z.string().max(80),
+        text: z.string().max(600),
+        rating: z.number().int().min(1).max(5).optional(),
+      }),
+    )
+    .max(30),
+});
+
+export const dividerBlock = z.object({
+  ...base,
+  type: z.literal('divider'),
+  style: z.enum(['line', 'dots', 'label']).default('line'),
+  label: z.string().max(60).optional(),
+});
+
 export const spacerBlock = z.object({
   ...base,
   type: z.literal('spacer'),
@@ -160,6 +215,11 @@ export const blockSchema = z.discriminatedUnion('type', [
   timerBlock,
   mapBlock,
   donateBlock,
+  pricelistBlock,
+  hoursBlock,
+  galleryBlock,
+  reviewsBlock,
+  dividerBlock,
   spacerBlock,
 ]);
 

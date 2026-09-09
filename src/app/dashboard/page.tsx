@@ -99,7 +99,7 @@ export default async function Dashboard() {
         {list.length > 0 && (
           <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             {summary.map((s) => (
-              <div key={s.label} className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-4">
+              <div key={s.label} className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-4 shadow-sm">
                 <p className="text-[12px] text-[var(--ink-3)]">{s.label}</p>
                 <p className="mt-1 text-[22px] font-bold tabular-nums">{s.value}</p>
               </div>
@@ -143,7 +143,7 @@ export default async function Dashboard() {
               return (
                 <div
                   key={p.id}
-                  className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-4 transition duration-300 hover:border-[var(--line)] hover:bg-[var(--surface-2)] sm:p-5"
+                  className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-4 shadow-sm transition duration-300 hover:border-[var(--line)] hover:bg-[var(--surface-2)] sm:p-5"
                 >
                   {/* Keng ekranda bitta qator, torda ustma-ust */}
                   <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-6">
@@ -191,13 +191,13 @@ export default async function Dashboard() {
                       <Link
                         href={`/${p.slug}`}
                         target="_blank"
-                        className="flex min-h-9 items-center justify-center rounded-lg border border-[var(--line)] px-3 text-[13px] text-[var(--ink-2)] transition hover:bg-[var(--surface-2)]"
+                        className="flex min-h-9 items-center justify-center rounded-lg border border-[var(--line-2)] bg-[var(--surface)] px-3 text-[13px] font-medium text-[var(--ink-2)] shadow-sm transition hover:border-[var(--brand)] hover:text-[var(--brand)]"
                       >
                         Ko‘rish
                       </Link>
                       <Link
                         href={`/dashboard/p/${p.id}/analytics`}
-                        className="flex min-h-9 items-center justify-center rounded-lg border border-[var(--line)] px-3 text-[13px] text-[var(--ink-2)] transition hover:bg-[var(--surface-2)]"
+                        className="flex min-h-9 items-center justify-center rounded-lg border border-[var(--line-2)] bg-[var(--surface)] px-3 text-[13px] font-medium text-[var(--ink-2)] shadow-sm transition hover:border-[var(--brand)] hover:text-[var(--brand)]"
                       >
                         Statistika
                       </Link>

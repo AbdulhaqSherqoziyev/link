@@ -131,14 +131,14 @@ export function Editor({ page, initialProducts }: { page: Page; initialProducts:
 
           <Link
             href={`/dashboard/p/${page.id}/analytics`}
-            className="rounded-lg border border-[var(--line)] px-3 py-2 text-[13px] transition hover:bg-[var(--surface-2)]"
+            className="rounded-lg border border-[var(--line-2)] bg-[var(--surface)] px-3 py-2 text-[13px] font-medium text-[var(--ink-2)] shadow-sm transition hover:border-[var(--brand)] hover:text-[var(--brand)]"
           >
             Statistika
           </Link>
           <Link
             href={`/${savedSlug}`}
             target="_blank"
-            className="rounded-lg border border-[var(--line)] px-3 py-2 text-[13px] transition hover:bg-[var(--surface-2)]"
+            className="rounded-lg border border-[var(--line-2)] bg-[var(--surface)] px-3 py-2 text-[13px] font-medium text-[var(--ink-2)] shadow-sm transition hover:border-[var(--brand)] hover:text-[var(--brand)]"
           >
             Ko‘rish
           </Link>
@@ -155,7 +155,7 @@ export function Editor({ page, initialProducts }: { page: Page; initialProducts:
 
       <main className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-6 lg:flex-row">
         <div className="min-w-0 flex-1">
-          <div className="mb-4 flex gap-1 rounded-xl border border-[var(--line)] bg-[var(--surface)] p-1">
+          <div className="mb-4 flex gap-1 rounded-xl border border-[var(--line)] bg-[var(--surface)] p-1 shadow-sm">
             {TABS.map((t) => (
               <button
                 key={t.id}

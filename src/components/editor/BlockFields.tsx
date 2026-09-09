@@ -299,6 +299,147 @@ export function BlockFields({
         </div>
       );
 
+    case 'pricelist':
+      return (
+        <div className="flex flex-col gap-2">
+          <input className={input} placeholder="Sarlavha" value={block.title ?? ''}
+            onChange={(e) => set({ title: e.target.value || undefined })} />
+          {block.items.map((it, i) => {
+            const patchIt = (p: Partial<typeof it>) => {
+              const items = [...block.items];
+              items[i] = { ...it, ...p };
+              set({ items });
+            };
+            return (
+              <div key={i} className="flex gap-2">
+                <input className={input} placeholder="Xizmat nomi" value={it.name}
+                  onChange={(e) => patchIt({ name: e.target.value })} />
+                <input className={`${input} w-40`} placeholder="150 000 so‘m" value={it.price}
+                  onChange={(e) => patchIt({ price: e.target.value })} />
+                <button type="button" aria-label="O'chirish"
+                  onClick={() => set({ items: block.items.filter((_, j) => j !== i) })}
+                  className="shrink-0 px-1 text-[var(--ink-3)] transition hover:text-red-500">×</button>
+              </div>
+            );
+          })}
+          <button type="button"
+            onClick={() => set({ items: [...block.items, { name: '', price: '' }] })}
+            className="self-start text-[12px] font-medium text-[var(--brand)]">+ xizmat qo‘shish</button>
+          <p className="text-[11px] text-[var(--ink-3)]">
+            Narxni matn sifatida yozing: «dan 100 000 so‘m» yoki «kelishuv asosida»
+          </p>
+        </div>
+      );
+
+    case 'hours':
+      return (
+        <div className="flex flex-col gap-2">
+          <input className={input} placeholder="Sarlavha" value={block.title ?? ''}
+            onChange={(e) => set({ title: e.target.value || undefined })} />
+          {block.days.map((d, i) => {
+            const patchDay = (p: Partial<typeof d>) => {
+              const days = [...block.days];
+              days[i] = { ...d, ...p };
+              set({ days });
+            };
+            return (
+              <div key={i} className="flex gap-2">
+                <input className={input} placeholder="Dush–Juma" value={d.day}
+                  onChange={(e) => patchDay({ day: e.target.value })} />
+                <input className={input} placeholder="09:00 – 19:00" value={d.time}
+                  onChange={(e) => patchDay({ time: e.target.value })} />
+                <button type="button" aria-label="O'chirish"
+                  onClick={() => set({ days: block.days.filter((_, j) => j !== i) })}
+                  className="shrink-0 px-1 text-[var(--ink-3)] transition hover:text-red-500">×</button>
+              </div>
+            );
+          })}
+          <button type="button"
+            onClick={() => set({ days: [...block.days, { day: '', time: '' }] })}
+            className="self-start text-[12px] font-medium text-[var(--brand)]">+ qator qo‘shish</button>
+        </div>
+      );
+
+    case 'gallery':
+      return (
+        <div className="flex flex-col gap-2">
+          <input className={input} placeholder="Sarlavha" value={block.title ?? ''}
+            onChange={(e) => set({ title: e.target.value || undefined })} />
+          <select className={input} value={block.layout}
+            onChange={(e) => set({ layout: e.target.value as typeof block.layout })}>
+            <option value="grid">To‘r (3 ustun)</option>
+            <option value="carousel">Karusel</option>
+          </select>
+          {block.images.map((img, i) => (
+            <div key={i} className="flex gap-2">
+              <input className={input} placeholder="Rasm URL" value={img.url}
+                onChange={(e) => {
+                  const images = [...block.images];
+                  images[i] = { ...img, url: e.target.value };
+                  set({ images });
+                }} />
+              <button type="button" aria-label="O'chirish"
+                onClick={() => set({ images: block.images.filter((_, j) => j !== i) })}
+                className="shrink-0 px-1 text-[var(--ink-3)] transition hover:text-red-500">×</button>
+            </div>
+          ))}
+          <button type="button"
+            onClick={() => set({ images: [...block.images, { url: '' }] })}
+            className="self-start text-[12px] font-medium text-[var(--brand)]">+ rasm qo‘shish</button>
+        </div>
+      );
+
+    case 'reviews':
+      return (
+        <div className="flex flex-col gap-2">
+          <input className={input} placeholder="Sarlavha" value={block.title ?? ''}
+            onChange={(e) => set({ title: e.target.value || undefined })} />
+          {block.items.map((r, i) => {
+            const patchR = (p: Partial<typeof r>) => {
+              const items = [...block.items];
+              items[i] = { ...r, ...p };
+              set({ items });
+            };
+            return (
+              <div key={i} className="rounded-lg border border-[var(--line)] p-2">
+                <div className="flex gap-2">
+                  <input className={input} placeholder="Mijoz ismi" value={r.author}
+                    onChange={(e) => patchR({ author: e.target.value })} />
+                  <select className={`${input} w-24`} value={r.rating ?? 5}
+                    onChange={(e) => patchR({ rating: Number(e.target.value) })}>
+                    {[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{n} ★</option>)}
+                  </select>
+                  <button type="button" aria-label="O'chirish"
+                    onClick={() => set({ items: block.items.filter((_, j) => j !== i) })}
+                    className="shrink-0 px-1 text-[var(--ink-3)] transition hover:text-red-500">×</button>
+                </div>
+                <textarea rows={2} className={`${input} mt-1.5 resize-none`} placeholder="Sharh matni"
+                  value={r.text} onChange={(e) => patchR({ text: e.target.value })} />
+              </div>
+            );
+          })}
+          <button type="button"
+            onClick={() => set({ items: [...block.items, { author: '', text: '', rating: 5 }] })}
+            className="self-start text-[12px] font-medium text-[var(--brand)]">+ sharh qo‘shish</button>
+        </div>
+      );
+
+    case 'divider':
+      return (
+        <div className="flex flex-col gap-2">
+          <select className={input} value={block.style}
+            onChange={(e) => set({ style: e.target.value as typeof block.style })}>
+            <option value="line">Chiziq</option>
+            <option value="dots">Nuqtalar</option>
+            <option value="label">Sarlavhali chiziq</option>
+          </select>
+          {block.style === 'label' && (
+            <input className={input} placeholder="Sarlavha (masalan «Xizmatlar»)" value={block.label ?? ''}
+              onChange={(e) => set({ label: e.target.value || undefined })} />
+          )}
+        </div>
+      );
+
     case 'spacer':
       return (
         <select className={input} value={block.size}

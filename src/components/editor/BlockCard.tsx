@@ -18,6 +18,11 @@ export const BLOCK_LABELS: Record<Block['type'], string> = {
   timer: 'Taymer',
   map: 'Manzil',
   donate: 'Qo‘llab-quvvatlash',
+  pricelist: 'Narxlar ro‘yxati',
+  hours: 'Ish vaqti',
+  gallery: 'Galereya',
+  reviews: 'Sharhlar',
+  divider: 'Ajratuvchi',
   spacer: 'Bo‘sh joy',
 };
 
@@ -45,13 +50,18 @@ export function BlockCard({
     : block.type === 'map' ? block.address
     : block.type === 'products' ? (block.title ?? 'Katalog')
     : block.type === 'donate' ? (block.title ?? 'Qo‘llab-quvvatlash')
+    : block.type === 'pricelist' ? `${block.items.length} ta xizmat`
+    : block.type === 'hours' ? `${block.days.length} ta qator`
+    : block.type === 'gallery' ? `${block.images.length} ta rasm`
+    : block.type === 'reviews' ? `${block.items.length} ta sharh`
+    : block.type === 'divider' ? (block.label ?? 'Chiziq')
     : '';
 
   return (
     <div
       ref={setNodeRef}
       style={{ transform: CSS.Transform.toString(transform), transition }}
-      className={`rounded-xl border bg-[var(--surface)] transition ${
+      className={`rounded-xl border bg-[var(--surface)] shadow-sm transition ${
         isDragging ? 'z-10 border-[var(--brand)] shadow-xl' : 'border-[var(--line)]'
       } ${block.hidden ? 'opacity-50' : ''}`}
     >

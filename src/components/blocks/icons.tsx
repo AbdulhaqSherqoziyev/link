@@ -197,6 +197,23 @@ export const socialColors: Record<keyof typeof socialIcons, string> = {
  * Blokda tanlash mumkin bo'lgan barcha ikonkalar.
  * Ijtimoiy tarmoqlarning brend rangi bor, oddiylariniki yo'q (mavzu rangini oladi).
  */
+export const LinesIcon = stroke('LinesIcon', (
+  <path d="M4 8h16M4 16h16" />
+));
+export const SpaceIcon = stroke('SpaceIcon', (
+  <>
+    <path d="M12 4v5M12 15v5" />
+    <path d="M9 7l3-3 3 3M9 17l3 3 3-3" />
+    <path d="M4 12h16" strokeDasharray="3 3" />
+  </>
+));
+export const TagIcon = stroke('TagIcon', (
+  <>
+    <path d="M3 12V4h8l9 9-8 8-9-9Z" />
+    <circle cx="7.5" cy="7.5" r="1.3" />
+  </>
+));
+
 export const allIcons = {
   ...socialIcons,
   cart: CartIcon,
@@ -214,6 +231,9 @@ export const allIcons = {
   truck: TruckIcon,
   user: UserIcon,
   pin: PinIcon,
+  lines: LinesIcon,
+  space: SpaceIcon,
+  tag: TagIcon,
 } as const;
 
 export type IconName = keyof typeof allIcons;
@@ -226,6 +246,7 @@ export const ICON_LABELS: Record<IconName, string> = {
   heart: 'Yurak', gift: 'Sovg‘a', chat: 'Xabar', play: 'Video',
   camera: 'Kamera', music: 'Musiqa', clock: 'Soat', fire: 'Ommabop',
   percent: 'Chegirma', truck: 'Yetkazish', user: 'Profil', pin: 'Manzil',
+  lines: 'Chiziqlar', space: 'Bo‘sh joy', tag: 'Narx',
 };
 
 /** Brend rangi bor ikonkalar. Qolganlari mavzu rangini oladi. */
