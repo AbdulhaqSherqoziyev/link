@@ -147,6 +147,8 @@ export const leads = pgTable(
     message: text('message'),
     fields: jsonb('fields').$type<Record<string, string>>(),
     status: varchar('status', { length: 20 }).notNull().default('new'),
+    /** Sotuvchining o'zi uchun eslatma. Mijoz buni ko'rmaydi. */
+    note: text('note'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index('leads_page_idx').on(t.pageId, t.createdAt)],
@@ -179,6 +181,8 @@ export const orders = pgTable(
     paymentMethod: varchar('payment_method', { length: 20 }).notNull(),
     /** new | paid | shipped | done | cancelled */
     status: varchar('status', { length: 20 }).notNull().default('new'),
+    /** Sotuvchining o'zi uchun eslatma. Mijoz buni ko'rmaydi. */
+    note: text('note'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [

@@ -44,3 +44,6 @@ next-env.d.ts
 
 # yuklangan rasmlar (lokal zaxira)
 /public/uploads
+
+# Claude Code worktree nusxalari — repozitoriyga kirmasin
+.claude/worktrees/
