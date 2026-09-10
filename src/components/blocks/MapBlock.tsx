@@ -30,13 +30,23 @@ export function MapBlock({ block }: { block: z.infer<typeof mapBlock> }) {
           </p>
         )}
 
-        <iframe
-          src={embed}
-          title={block.title ?? 'Xarita'}
-          loading="lazy"
-          className="mt-2 h-52 w-full border-0"
-          allowFullScreen
-        />
+        {/* Yandex vidjeti 3-6 soniyada yuklanadi. Iframe yuklanmaguncha
+            shaffof, shuning uchun ortidagi joy-egallovchi ko'rinib turadi. */}
+        <div className="relative mt-2 h-52 w-full">
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[var(--card)]">
+            <svg viewBox="0 0 24 24" className="h-6 w-6 animate-pulse fill-[var(--muted)] opacity-50">
+              <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" />
+            </svg>
+            <span className="text-[12px] text-[var(--muted)]">Xarita yuklanmoqda…</span>
+          </div>
+          <iframe
+            src={embed}
+            title={block.title ?? 'Xarita'}
+            loading="lazy"
+            className="absolute inset-0 h-full w-full border-0"
+            allowFullScreen
+          />
+        </div>
 
         <a
           href={href}

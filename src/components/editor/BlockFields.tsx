@@ -4,6 +4,7 @@ import type { Block } from '@/lib/blocks/types';
 import { IconPicker } from './IconPicker';
 import { ColorPicker } from './ColorPicker';
 import { MapPicker } from './MapPicker';
+import { ImageUpload } from './ImageUpload';
 
 const input =
   'w-full rounded-lg border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2 text-[13px] text-[var(--ink)] outline-none transition placeholder:text-[var(--ink-3)] focus:border-[var(--brand)]';
@@ -22,7 +23,7 @@ export function BlockFields({
     case 'link':
       return (
         <div className="flex flex-col gap-2">
-          <input className={input} placeholder="Tugma matni" value={block.text}
+          <input className={input} placeholder="Tugma matni, masalan «Buyurtma berish»" value={block.text}
             onChange={(e) => set({ text: e.target.value })} />
           <input className={input} placeholder="https://t.me/username" value={block.url}
             onChange={(e) => set({ url: e.target.value })} />
@@ -238,8 +239,7 @@ export function BlockFields({
     case 'image':
       return (
         <div className="flex flex-col gap-2">
-          <input className={input} placeholder="Rasm URL" value={block.url}
-            onChange={(e) => set({ url: e.target.value })} />
+          <ImageUpload value={block.url} onChange={(url) => set({ url: url ?? '' })} aspect="wide" />
           <input className={input} placeholder="Izoh (ixtiyoriy)" value={block.caption ?? ''}
             onChange={(e) => set({ caption: e.target.value || undefined })} />
         </div>
@@ -402,7 +402,7 @@ export function BlockFields({
             };
             return (
               <div key={i} className="flex gap-2">
-                <input className={input} placeholder="Xizmat nomi" value={it.name}
+                <input className={input} placeholder="Xizmat nomi, masalan «Manikyur»" value={it.name}
                   onChange={(e) => patchIt({ name: e.target.value })} />
                 <input className={`${input} w-40`} placeholder="150 000 so‘m" value={it.price}
                   onChange={(e) => patchIt({ price: e.target.value })} />
@@ -461,16 +461,18 @@ export function BlockFields({
             <option value="carousel">Karusel</option>
           </select>
           {block.images.map((img, i) => (
-            <div key={i} className="flex gap-2">
-              <input className={input} placeholder="Rasm URL" value={img.url}
-                onChange={(e) => {
-                  const images = [...block.images];
-                  images[i] = { ...img, url: e.target.value };
-                  set({ images });
-                }} />
-              <button type="button" aria-label="O'chirish"
-                onClick={() => set({ images: block.images.filter((_, j) => j !== i) })}
-                className="shrink-0 px-1 text-[var(--ink-3)] transition hover:text-red-500">×</button>
+            <div key={i} className="flex items-start gap-2 rounded-lg border border-[var(--line)] p-2">
+              <div className="min-w-0 flex-1">
+                <ImageUpload
+                  value={img.url}
+                  onChange={(url) => {
+                    const images = [...block.images];
+                    if (url) images[i] = { ...img, url };
+                    else images.splice(i, 1);
+                    set({ images });
+                  }}
+                />
+              </div>
             </div>
           ))}
           <button type="button"

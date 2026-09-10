@@ -2,6 +2,7 @@
 
 import type { Product } from '@/db/schema';
 import { tiyinToSom, somToTiyin } from '@/lib/money';
+import { ImageUpload } from './ImageUpload';
 
 export type DraftProduct = {
   id?: string;
@@ -45,12 +46,6 @@ export function ProductsEditor({
       {items.map((p, i) => (
         <div key={p.id ?? i} className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-3">
           <div className="flex items-start gap-3">
-            {p.imageUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element -- foydalanuvchi rasmi
-              <img src={p.imageUrl} alt="" className="h-14 w-14 shrink-0 rounded-lg object-cover" />
-            ) : (
-              <div className="h-14 w-14 shrink-0 rounded-lg bg-[var(--surface-2)]" />
-            )}
             <div className="flex min-w-0 flex-1 flex-col gap-2">
               <input className={input} placeholder="Mahsulot nomi" value={p.title}
                 onChange={(e) => patch(i, { title: e.target.value })} />
@@ -68,8 +63,11 @@ export function ProductsEditor({
                     patch(i, { oldPrice: n ? somToTiyin(n) : null });
                   }} />
               </div>
-              <input className={input} placeholder="Rasm URL" value={p.imageUrl ?? ''}
-                onChange={(e) => patch(i, { imageUrl: e.target.value || null })} />
+              <ImageUpload
+                value={p.imageUrl}
+                onChange={(url) => patch(i, { imageUrl: url })}
+                label="Mahsulot rasmi"
+              />
             </div>
             <button type="button" aria-label="O'chirish"
               onClick={() => onChange(items.filter((_, j) => j !== i))}

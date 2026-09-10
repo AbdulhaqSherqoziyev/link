@@ -2,6 +2,7 @@ import type { Block } from '@/lib/blocks/types';
 import type { Product } from '@/db/schema';
 import type { Theme } from '@/lib/blocks/types';
 import type { Dict } from '@/lib/i18n';
+import { isBlockReady } from '@/lib/blocks/ready';
 
 import { LinkBlock } from './LinkBlock';
 import { SocialsBlock } from './SocialsBlock';
@@ -27,6 +28,8 @@ type Ctx = { pageId: string; products: Product[]; theme: Theme; dict: Dict };
 /** Blokni turiga qarab kerakli komponentga uzatadi */
 export function RenderBlock({ block, ctx }: { block: Block; ctx: Ctx }) {
   if (block.hidden) return null;
+  // To'ldirilmagan blok e'lon qilinmaydi — namunaviy matn sahifaga chiqmasin
+  if (!isBlockReady(block)) return null;
 
   switch (block.type) {
     case 'link':

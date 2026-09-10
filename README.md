@@ -11,6 +11,9 @@ AI sahifa yasovchi va to‘liq savdo voronkasi analitikasi.
 | Qism | Holati |
 |---|---|
 | Ommaviy sahifa (18 xil blok, 6 tema) | ✅ |
+| **Rasm yuklash** — avatar, mahsulot, galereya (R2 yoki lokal) | ✅ |
+| **Buyurtma va arizalarni boshqarish** — holat o‘zgartirish | ✅ |
+| SEO (sarlavha, tavsif, ulashish rasmi) va o‘z domeni | ✅ |
 | 29 ta ikonka: brend ranglari, rang va uslub tanlash | ✅ |
 | Narxlar ro‘yxati, ish vaqti, galereya, sharhlar, ajratuvchi | ✅ |
 | Telefon bloki — bosilsa qo‘ng‘iroq, Telegram/WhatsApp tugmalari | ✅ |
@@ -56,6 +59,7 @@ Bularsiz ham ishlaydi, lekin tegishli qism o‘chiq bo‘ladi:
 | `AI_GENERATOR_ENABLED` | AI sahifa yasovchini yoqadi | Panel «profilaktikada» deb ko‘rsatadi, bo‘sh sahifa yasaladi |
 | `ANTHROPIC_API_KEY` | AI ishlashi uchun (yuqoridagi yoqilgan bo‘lsa) | AI tugmasi xato qaytaradi |
 | `PAYMENTS_ENABLED` | Payme/Click ni yoqadi | Buyurtma faqat naqd olinadi |
+| `R2_*` (5 ta) | Rasmlar Cloudflare R2 da saqlanadi | Rasmlar `public/uploads/` ga yoziladi — **faqat lokal uchun** |
 | `TELEGRAM_BOT_TOKEN` | Buyurtma xabarnomalari | Xabar yuborilmaydi, buyurtma saqlanadi |
 | `ESKIZ_EMAIL` / `ESKIZ_PASSWORD` | SMS kodlari | Kod konsolga chiqadi |
 | `PAYME_MERCHANT_ID` / `PAYME_KEY` | Payme to‘lovi | To‘lov havolasi `null` |
@@ -71,6 +75,24 @@ Payme/Click kodi o‘chirilgan holda repozitoriyda qoladi: merchant shartnoma
 paydo bo‘lsa `PAYMENTS_ENABLED=true` qilinadi va checkout'da to‘lov usullari
 qayta paydo bo‘ladi. O‘chiq holatda buyurtma yo‘nalishi ham, webhook'lar ham
 server tomonda rad etadi — faqat interfeysda yashirilgani yetarli emas.
+
+## Rasm saqlash
+
+Rasm yuklashdan oldin brauzerda kichraytiriladi (eng katta tomoni 1400px,
+webp). Telefondagi 5 MB lik surat odatda 100-250 KB ga tushadi — sekin
+mobil internet uchun bu muhim.
+
+Cloudflare R2 sozlanmagan bo'lsa rasmlar `public/uploads/` ga yoziladi.
+Bu **faqat lokal ishlab chiqish uchun**: serverless muhitda diskka yozib
+bo'lmaydi va deploy'da fayllar yo'qoladi. Ishlab turgan saytda R2 kerak:
+
+```
+R2_ACCOUNT_ID=...          # Cloudflare panelidan
+R2_ACCESS_KEY_ID=...       # R2 -> Manage API Tokens
+R2_SECRET_ACCESS_KEY=...
+R2_BUCKET=taplink
+R2_PUBLIC_URL=https://pub-xxxx.r2.dev   # bucket -> Public access
+```
 
 ## Kirish usullari
 

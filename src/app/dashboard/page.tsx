@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { desc, eq, count, sum, and } from 'drizzle-orm';
+import { desc, eq, count, sum, and, sql } from 'drizzle-orm';
 import { db } from '@/db';
 import { pages, leads, orders, events } from '@/db/schema';
 import { getUser } from '@/lib/auth';
 import { aiGeneratorEnabled } from '@/lib/features';
 import { formatSom } from '@/lib/money';
 import { NewPage } from './NewPage';
+import { inArray } from 'drizzle-orm';
 import { CopyLink } from './CopyLink';
 
 export const metadata = { title: 'Boshqaruv — Taplink UZ' };
@@ -47,6 +48,26 @@ export default async function Dashboard() {
     { views: 0, leads: 0, orders: 0, revenue: 0 },
   );
 
+  // Ishlov berilmagan buyurtma va arizalar — panelda darhol ko'rinsin
+  const ids = list.map((p) => p.id);
+  const [fresh] = ids.length
+    ? await db
+        .select({
+          orders: sql<number>`count(*) filter (where ${orders.status} = 'new')`.mapWith(Number),
+        })
+        .from(orders)
+        .where(inArray(orders.pageId, ids))
+    : [{ orders: 0 }];
+  const [freshLeads] = ids.length
+    ? await db
+        .select({
+          leads: sql<number>`count(*) filter (where ${leads.status} = 'new')`.mapWith(Number),
+        })
+        .from(leads)
+        .where(inArray(leads.pageId, ids))
+    : [{ leads: 0 }];
+  const todo = (fresh?.orders ?? 0) + (freshLeads?.leads ?? 0);
+
   const who = user.name ?? user.telegramUsername ?? user.phone ?? '';
   const base = process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000';
   const host = base.replace(/^https?:\/\//, '').replace(/\/$/, '');
@@ -73,6 +94,19 @@ export default async function Dashboard() {
           </Link>
 
           <div className="flex items-center gap-3">
+            {list.length > 0 && (
+              <Link
+                href="/dashboard/orders"
+                className="flex items-center gap-2 rounded-lg border border-[var(--line-2)] bg-[var(--surface)] px-3 py-1.5 text-[13px] font-medium text-[var(--ink-2)] shadow-sm transition hover:border-[var(--brand)] hover:text-[var(--brand)]"
+              >
+                Buyurtmalar
+                {todo > 0 && (
+                  <span className="rounded-full bg-[var(--brand)] px-1.5 py-0.5 text-[10px] font-bold text-white">
+                    {todo}
+                  </span>
+                )}
+              </Link>
+            )}
             {who && (
               <span className="hidden items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface-2)] py-1 pl-1 pr-3 sm:flex">
                 {user.avatarUrl ? (

@@ -19,6 +19,12 @@ const patchSchema = z.object({
   theme: themeSchema.optional(),
   blocks: blocksSchema.optional(),
   seo: seoSchema.nullable().optional(),
+  customDomain: z
+    .string()
+    .max(120)
+    .nullable()
+    .optional()
+    .transform((v) => (v ? v.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/$/, '') : v)),
   published: z.boolean().optional(),
   locale: z.enum(LOCALES).optional(),
   notifyChatId: z.number().int().nullable().optional(),

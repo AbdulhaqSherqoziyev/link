@@ -43,11 +43,11 @@ export function makeBlock(type: BlockType): Block {
   const id = nanoid(10);
   switch (type) {
     case 'link':
-      return { id, type, text: 'Yangi tugma', url: 'https://' };
+      return { id, type, text: '', url: '' };
     case 'socials':
-      return { id, type, items: [{ network: 'telegram', url: 'https://t.me/' }], size: 'md', style: 'filled' };
+      return { id, type, items: [{ network: 'telegram', url: '' }], size: 'md', style: 'filled' };
     case 'text':
-      return { id, type, variant: 'p', content: 'Matn kiriting', align: 'center' };
+      return { id, type, variant: 'p', content: '', align: 'center' };
     case 'image':
       return { id, type, url: '', ratio: 'auto' };
     case 'video':
@@ -72,7 +72,7 @@ export function makeBlock(type: BlockType): Block {
     case 'map':
       return { id, type, title: 'Bizning manzil', address: '', showMap: true, zoom: 16 };
     case 'phone':
-      return { id, type, number: '+998', showTelegram: false, showWhatsapp: false };
+      return { id, type, number: '', showTelegram: false, showWhatsapp: false };
     case 'donate':
       return {
         id, type,
@@ -85,7 +85,7 @@ export function makeBlock(type: BlockType): Block {
       return {
         id, type,
         title: 'Narxlar',
-        items: [{ name: 'Xizmat nomi', price: 'dan 100 000 so‘m' }],
+        items: [{ name: '', price: '' }],
       };
     case 'hours':
       return {
@@ -103,7 +103,7 @@ export function makeBlock(type: BlockType): Block {
       return {
         id, type,
         title: 'Mijozlar fikri',
-        items: [{ author: 'Mijoz ismi', text: 'Sharh matni', rating: 5 }],
+        items: [{ author: '', text: '', rating: 5 }],
       };
     case 'divider':
       return { id, type, style: 'line' };

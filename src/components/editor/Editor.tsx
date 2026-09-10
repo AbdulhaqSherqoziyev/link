@@ -13,6 +13,7 @@ import { ThemePicker } from './ThemePicker';
 import { Preview } from './Preview';
 import { ProductsEditor, toDraft, type DraftProduct } from './ProductsEditor';
 import { LOCALES, LOCALE_NAMES, type Locale } from '@/lib/i18n';
+import { ImageUpload } from './ImageUpload';
 
 type Tab = 'blocks' | 'products' | 'design' | 'settings';
 
@@ -33,6 +34,10 @@ export function Editor({ page, initialProducts }: { page: Page; initialProducts:
   const [blocks, setBlocks] = useState<Blocks>(page.blocks);
   const [published, setPublished] = useState(page.published);
   const [locale, setLocale] = useState(page.locale);
+  const [seoTitle, setSeoTitle] = useState(page.seo?.title ?? '');
+  const [seoDesc, setSeoDesc] = useState(page.seo?.description ?? '');
+  const [ogImage, setOgImage] = useState(page.seo?.ogImage ?? '');
+  const [customDomain, setCustomDomain] = useState(page.customDomain ?? '');
   const [notifyChatId, setNotifyChatId] = useState(page.notifyChatId?.toString() ?? '');
   const [items, setItems] = useState<DraftProduct[]>(initialProducts.map(toDraft));
 
@@ -72,6 +77,11 @@ export function Editor({ page, initialProducts }: { page: Page; initialProducts:
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             title, bio, avatarUrl, slug, theme, blocks, published, locale,
+            customDomain: customDomain.trim() || null,
+            seo:
+              seoTitle || seoDesc || ogImage
+                ? { title: seoTitle || undefined, description: seoDesc || undefined, ogImage: ogImage || undefined }
+                : null,
             notifyChatId: notifyChatId ? Number(notifyChatId) : null,
           }),
         });
@@ -227,11 +237,15 @@ export function Editor({ page, initialProducts }: { page: Page; initialProducts:
                   onChange={(e) => mark(setBio)(e.target.value)} />
               </label>
 
-              <label className="flex flex-col gap-1.5">
-                <span className="text-[13px] text-[var(--ink-2)]">Avatar rasmi (URL)</span>
-                <input className={input} value={avatarUrl ?? ''}
-                  onChange={(e) => mark(setAvatarUrl)(e.target.value || null)} />
-              </label>
+              <div className="flex flex-col gap-1.5">
+                <span className="text-[13px] text-[var(--ink-2)]">Profil rasmi</span>
+                <ImageUpload
+                  value={avatarUrl}
+                  onChange={(url) => mark(setAvatarUrl)(url)}
+                  label="Rasm"
+                  aspect="avatar"
+                />
+              </div>
 
               <label className="flex flex-col gap-1.5">
                 <span className="text-[13px] text-[var(--ink-2)]">Sahifa manzili</span>
@@ -264,6 +278,40 @@ export function Editor({ page, initialProducts }: { page: Page; initialProducts:
                     </option>
                   ))}
                 </select>
+              </label>
+
+              {/* Qidiruv va ulashish */}
+              <div className="border-t border-[var(--line)] pt-4">
+                <p className="text-[13px] font-medium text-[var(--ink-2)]">
+                  Qidiruv va ulashish
+                </p>
+                <p className="mt-0.5 text-[11px] leading-relaxed text-[var(--ink-3)]">
+                  Havola Telegram yoki Instagram’da ulashilganda shu ma’lumot ko‘rinadi.
+                  Bo‘sh qoldirsangiz sahifa nomi va tavsifi ishlatiladi.
+                </p>
+
+                <div className="mt-3 flex flex-col gap-2">
+                  <input className={input} maxLength={70} placeholder="Sarlavha (70 belgigacha)"
+                    value={seoTitle} onChange={(e) => mark(setSeoTitle)(e.target.value)} />
+                  <textarea rows={2} className={`${input} resize-none`} maxLength={200}
+                    placeholder="Qisqa tavsif (200 belgigacha)"
+                    value={seoDesc} onChange={(e) => mark(setSeoDesc)(e.target.value)} />
+                  <div>
+                    <p className="mb-1.5 text-[12px] text-[var(--ink-3)]">Ulashish rasmi</p>
+                    <ImageUpload value={ogImage || null} onChange={(url) => mark(setOgImage)(url ?? '')} aspect="wide" />
+                  </div>
+                </div>
+              </div>
+
+              {/* O'z domeni */}
+              <label className="flex flex-col gap-1.5 border-t border-[var(--line)] pt-4">
+                <span className="text-[13px] text-[var(--ink-2)]">O‘z domeningiz</span>
+                <input className={input} placeholder="masalan: shirinuy.uz"
+                  value={customDomain} onChange={(e) => mark(setCustomDomain)(e.target.value)} />
+                <span className="text-[11px] leading-relaxed text-[var(--ink-3)]">
+                  Domenni ulash uchun uni sotib olib, DNS sozlamalarida saytimizga
+                  yo‘naltirish kerak. Faqat shu maydonni to‘ldirish yetarli emas.
+                </span>
               </label>
 
               <label className="flex items-center justify-between border-t border-[var(--line)] pt-4">

@@ -71,6 +71,17 @@ Barcha ikonkalar `components/blocks/icons.tsx` da. Yangi ikonka qo'shish:
    aks holda ijtimoiy blokda tanlansa saqlashda zod xato beradi
 5. Brend rangi bo'lsa `socialColors` ga qo'shing
 
+## Bloklar to'ldirilganligi
+
+`lib/blocks/ready.ts` dagi `isBlockReady()` bitta manba: ommaviy sahifa
+tayyor bo'lmagan blokni **umuman ko'rsatmaydi**, redaktor esa uni
+«to'ldirilmagan» deb belgilaydi. Yangi blok qo'shsangiz shu funksiyaga ham
+qoida yozing — aks holda foydalanuvchi bo'sh blokni bilmagan holda e'lon
+qiladi.
+
+Shu sababli `makeBlock()` da namunaviy matn bo'lmasligi kerak: «Xizmat
+nomi» kabi qiymatlar jonli sahifaga chiqib ketadi.
+
 ## Xarita
 
 Yandex'ning interaktiv JS xaritasi API kalitini talab qiladi, shuning uchun

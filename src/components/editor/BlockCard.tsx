@@ -5,6 +5,7 @@ import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import type { Block } from '@/lib/blocks/types';
 import { BlockFields } from './BlockFields';
+import { isBlockReady } from '@/lib/blocks/ready';
 
 export const BLOCK_LABELS: Record<Block['type'], string> = {
   link: 'Tugma',
@@ -38,6 +39,7 @@ export function BlockCard({
   onRemove: () => void;
 }) {
   const [open, setOpen] = useState(false);
+  const ready = isBlockReady(block);
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
     id: block.id,
   });
@@ -65,7 +67,7 @@ export function BlockCard({
       style={{ transform: CSS.Transform.toString(transform), transition }}
       className={`rounded-xl border bg-[var(--surface)] shadow-sm transition ${
         isDragging ? 'z-10 border-[var(--brand)] shadow-xl' : 'border-[var(--line)]'
-      } ${block.hidden ? 'opacity-50' : ''}`}
+      } ${!ready ? 'border-amber-300' : ''} ${block.hidden ? 'opacity-50' : ''}`}
     >
       <div className="flex items-center gap-2 p-3">
         <button
@@ -83,7 +85,14 @@ export function BlockCard({
         </button>
 
         <button type="button" onClick={() => setOpen(!open)} className="min-w-0 flex-1 text-left">
-          <p className="text-[13px] font-medium text-[var(--ink)]">{BLOCK_LABELS[block.type]}</p>
+          <p className="flex items-center gap-2 text-[13px] font-medium text-[var(--ink)]">
+            {BLOCK_LABELS[block.type]}
+            {!ready && (
+              <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-medium text-amber-700">
+                to‘ldirilmagan
+              </span>
+            )}
+          </p>
           {summary && <p className="truncate text-[12px] text-[var(--ink-3)]">{summary}</p>}
         </button>
 
