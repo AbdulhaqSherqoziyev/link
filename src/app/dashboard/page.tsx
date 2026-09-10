@@ -7,6 +7,7 @@ import { getUser } from '@/lib/auth';
 import { aiGeneratorEnabled } from '@/lib/features';
 import { formatSom } from '@/lib/money';
 import { LogoWordmark } from '@/components/Logo';
+import { SupportLink } from '@/components/SupportLink';
 import { NewPage } from './NewPage';
 import { inArray } from 'drizzle-orm';
 import { CopyLink } from './CopyLink';
@@ -95,6 +96,7 @@ export default async function Dashboard() {
           </Link>
 
           <div className="flex items-center gap-3">
+            <SupportLink />
             {list.length > 0 && (
               <Link
                 href="/dashboard/orders"
@@ -260,6 +262,8 @@ export default async function Dashboard() {
             AI sahifa yasovchi vaqtincha profilaktikada
           </p>
         )}
+
+        <SupportLink variant="banner" />
       </main>
     </div>
   );

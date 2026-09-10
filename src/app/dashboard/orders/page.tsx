@@ -5,6 +5,7 @@ import { db } from '@/db';
 import { pages, orders, leads } from '@/db/schema';
 import { getUser } from '@/lib/auth';
 import { formatSom } from '@/lib/money';
+import { SupportLink } from '@/components/SupportLink';
 import { StatusSelect } from './StatusSelect';
 
 export const metadata = { title: 'Buyurtmalar', robots: { index: false, follow: false } };
@@ -60,6 +61,7 @@ export default async function OrdersPage({
             </svg>
           </Link>
           <span className="flex-1 text-[15px] font-semibold">Buyurtmalar va arizalar</span>
+          <SupportLink />
         </div>
       </header>
 
