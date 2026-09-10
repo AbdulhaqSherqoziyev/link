@@ -10,6 +10,8 @@ import { Analytics } from '@/components/Analytics';
 import { TelegramApp } from '@/components/TelegramApp';
 import { getDict, htmlLang } from '@/lib/i18n';
 import { paymentsEnabled } from '@/lib/features';
+import { SITE } from '@/lib/site';
+import { ProfileLd } from '@/components/JsonLd';
 
 export const revalidate = 300;
 
@@ -28,9 +30,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
-    robots: page.seo?.noindex ? { index: false, follow: false } : undefined,
-    openGraph: { title, description, images: image ? [image] : undefined, type: 'profile' },
-    twitter: { card: 'summary_large_image', title, description },
+    // Kanonik manzil: www va www'siz variant bitta sahifa deb hisoblansin,
+    // aks holda Google ularni ikki nusxa deb bilib, ikkalasini ham pastga tushiradi.
+    alternates: { canonical: `/${slug}` },
+    robots: page.seo?.noindex
+      ? { index: false, follow: false }
+      : { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large' } },
+    openGraph: {
+      title,
+      description,
+      url: `${SITE.url}/${slug}`,
+      siteName: SITE.name,
+      images: image ? [image] : undefined,
+      type: 'profile',
+    },
+    twitter: { card: 'summary_large_image', title, description, images: image ? [image] : undefined },
   };
 }
 
@@ -101,6 +115,14 @@ export default async function PublicPage({ params }: Props) {
 
       <Analytics pageId={page.id} />
       <TelegramApp headerColor={theme.bgStyle === 'solid' ? theme.bg : undefined} />
+      {!page.seo?.noindex && (
+        <ProfileLd
+          name={page.title || page.slug}
+          description={page.bio || undefined}
+          url={`${SITE.url}/${page.slug}`}
+          image={page.avatarUrl}
+        />
+      )}
     </div>
   );
 

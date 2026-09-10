@@ -6,11 +6,13 @@ import { pages, leads, orders, events } from '@/db/schema';
 import { getUser } from '@/lib/auth';
 import { aiGeneratorEnabled } from '@/lib/features';
 import { formatSom } from '@/lib/money';
+import { LogoWordmark } from '@/components/Logo';
 import { NewPage } from './NewPage';
 import { inArray } from 'drizzle-orm';
 import { CopyLink } from './CopyLink';
 
-export const metadata = { title: 'Boshqaruv — Taplink UZ' };
+// Panel qidiruvda kerak emas
+export const metadata = { title: 'Boshqaruv', robots: { index: false, follow: false } };
 export const dynamic = 'force-dynamic';
 
 function nf(n: number): string {
@@ -88,9 +90,8 @@ export default async function Dashboard() {
 
       <header className="relative z-10 border-b border-[var(--line)]">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-4">
-          <Link href="/" className="flex items-center gap-2 font-bold">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[var(--brand)] to-[#c2456b] text-[13px]">T</span>
-            Taplink UZ
+          <Link href="/">
+            <LogoWordmark size={28} className="text-[16px]" />
           </Link>
 
           <div className="flex items-center gap-3">

@@ -7,7 +7,7 @@ import { getUser } from '@/lib/auth';
 import { formatSom } from '@/lib/money';
 import { StatusSelect } from './StatusSelect';
 
-export const metadata = { title: 'Buyurtmalar — Taplink UZ' };
+export const metadata = { title: 'Buyurtmalar', robots: { index: false, follow: false } };
 export const dynamic = 'force-dynamic';
 
 function when(d: Date): string {

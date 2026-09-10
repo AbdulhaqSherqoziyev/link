@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { ICON_NAMES } from './icon-names';
 
 /**
  * Sahifa bloklari. Har blok JSONB ichida saqlanadi.
@@ -35,13 +36,9 @@ export const socialsBlock = z.object({
       z.object({
         // Ijtimoiy tarmoqlar + umumiy ikonkalar. Ro'yxat icons.tsx dagi
         // allIcons bilan bir xil bo'lishi kerak.
-        network: z.enum([
-          'instagram', 'telegram', 'whatsapp', 'youtube', 'tiktok',
-          'facebook', 'x', 'linkedin', 'phone', 'email', 'website',
-          'cart', 'calendar', 'star', 'heart', 'gift', 'chat', 'play',
-          'camera', 'music', 'clock', 'fire', 'percent', 'truck', 'user', 'pin',
-          'lines', 'space', 'tag',
-        ]),
+        // Ro'yxat `icon-names.ts` dan olinadi — ikonka qo'shilganda bu yerni
+        // yangilash esdan chiqib, saqlashda zod xato bermasin.
+        network: z.enum(ICON_NAMES),
         url: z.string().max(2000),
         /** Shu ikonka uchun alohida rang. Bo'sh bo'lsa uslubdan olinadi. */
         color: z.string().max(32).optional(),

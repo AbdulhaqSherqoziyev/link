@@ -62,14 +62,51 @@ oq rejimda o'qib bo'lmaydi.
 
 ## Ikonkalar
 
-Barcha ikonkalar `components/blocks/icons.tsx` da. Yangi ikonka qo'shish:
+Hozir **72 ta** ikonka bor. Nomlar `lib/blocks/icon-names.ts` da — bitta manba.
+Zod enum, `allIcons` va `ICON_LABELS` shu ro'yxatdan quriladi, shuning uchun
+ular bir-biridan uzilib qololmaydi (ilgari enum'ni yangilash esdan chiqib,
+tanlangan ikonka saqlashda zod xato berardi).
 
-1. `stroke('Nom', <jsx/>)` yoki `wrap('Nom', 'svg-path')` bilan yarating
-2. `allIcons` ga qo'shing
-3. `ICON_LABELS` ga o'zbekcha nom yozing
-4. **`lib/blocks/types.ts` dagi `socialsBlock.network` enum'iga ham qo'shing** —
-   aks holda ijtimoiy blokda tanlansa saqlashda zod xato beradi
+Yangi ikonka qo'shish:
+
+1. `lib/blocks/icon-names.ts` dagi `ICON_NAMES` ga nom qo'shing
+2. Kerakli guruhga (`ICON_GROUPS`) ham yozing — tanlash oynasida chiqishi uchun
+3. `components/blocks/icons.tsx` da komponent yarating:
+   - brend belgisi — `wrap('Nom', 'svg-path')`, kerak bo'lsa uchinchi argument
+     `transform` (rasmiy logotip yo'llari ko'pincha markazda turmaydi)
+   - umumiy ikonka — `stroke('Nom', <jsx/>)`
+4. `allIcons` va `ICON_LABELS` ga qo'shing — **TypeScript ikkalasini ham
+   majburlaydi**, chunki ular `Record<IconName, …>`
 5. Brend rangi bo'lsa `socialColors` ga qo'shing
+
+`stroke` ning `strokeWidth` i **2.1** — 1.8 da kichik o'lchamda xiralashardi.
+
+**Yangi SVG yo'lini ko'z bilan tekshiring.** Bitta `fill` ichida ichki shakl
+teshik bo'lmaydi: doira ichiga nota chizsangiz to'liq doira chiqadi (Apple
+Music shu sababli qayta yozilgan).
+
+## Logotip va SEO
+
+Logotip bitta manbadan: `public/logo.png` (192px). Undan yasalganlar —
+`app/icon.png`, `app/apple-icon.png`, `app/favicon.ico`, `public/logo-512.png`.
+Interfeysda `components/Logo.tsx` (`Logo`, `LogoWordmark`) ishlatiladi.
+
+Brend nomi va domen — `lib/site.ts` da (`SITE`). Sarlavha, OpenGraph, sitemap,
+manifest va JSON-LD hammasi shundan oladi, shuning uchun nomni bitta joyda
+o'zgartirish kifoya.
+
+> Domen: `taplink.uz` boshqa egaga tegishli, shuning uchun kanonik domen
+> `taplink.com.uz`. Qo'lga kiritilsa `SITE.domain` ni almashtirish yetarli.
+
+SEO fayllari: `app/robots.ts`, `app/sitemap.ts` (e'lon qilingan sahifalarni
+bazadan oladi), `app/manifest.ts`, `app/opengraph-image.tsx` (rasm ishga
+tushganda chiziladi, matn `SITE` dan keladi), `components/JsonLd.tsx`.
+
+**JSON-LD ga soxta baho yoki sharh yozilmasin** — Google qo'lda tekshiradi va
+topsa saytni butunlay tushiradi.
+
+Google Search Console kodi `.env` dagi `GOOGLE_SITE_VERIFICATION` ga yozilsa
+avtomatik qo'shiladi (Yandex uchun `YANDEX_SITE_VERIFICATION`).
 
 ## Bloklar to'ldirilganligi
 

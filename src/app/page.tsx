@@ -1,17 +1,71 @@
 import Link from 'next/link';
+import type { Metadata } from 'next';
 import { getUser } from '@/lib/auth';
+import { SITE } from '@/lib/site';
+import { LogoWordmark } from '@/components/Logo';
+import { FaqLd, SoftwareApplicationLd } from '@/components/JsonLd';
 import {
   InstagramIcon, TelegramIcon, WhatsappIcon, PhoneIcon,
   CartIcon, ChatIcon, StarIcon, PercentIcon, FireIcon,
 } from '@/components/blocks/icons';
 
-export const metadata = {
-  title: 'Taplink UZ — bitta havola, butun biznesingiz',
+/**
+ * Bosh sahifa — saytning SEO jihatidan eng muhim sahifasi.
+ *
+ * Sarlavhada "link in bio" va "Instagram" bor: odamlar aynan shu so'zlar
+ * bilan qidiradi. Brend nomi oxirida — Google sarlavhani qisqartirsa,
+ * eng muhim so'zlar kesilib qolmasin.
+ */
+export const metadata: Metadata = {
+  title: {
+    absolute: `${SITE.name} — Instagram bio uchun link in bio sahifa | O‘zbekiston`,
+  },
   description:
-    'Instagram bio uchun bepul sahifa: tugmalar, mahsulot katalogi va buyurtma. Buyurtma to‘g‘ridan-to‘g‘ri Telegram’ga tushadi.',
+    'Instagram bio uchun bepul sahifa: tugmalar, mahsulot katalogi, buyurtma va ariza. Buyurtma to‘g‘ridan-to‘g‘ri Telegram’ga tushadi. O‘zbek tilida, 1 daqiqada tayyor.',
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    url: SITE.url,
+    siteName: SITE.name,
+    title: `${SITE.name} — Instagram bio uchun link in bio sahifa`,
+    description:
+      'Bepul link-in-bio konstruktor: tugmalar, katalog, buyurtma va Telegramga xabar. O‘zbek tilida.',
+  },
 };
 
-const SUPPORT_URL = 'https://buymeacoffee.com/abdulhaqSherqoziyev';
+const SUPPORT_URL = SITE.donate;
+
+/**
+ * Savol-javob. Ikki vazifasi bor: odam savoliga javob beradi va Google
+ * natijasida ochiladigan ro'yxat bo'lib chiqishi mumkin (FAQPage).
+ * Shuning uchun savollar odamlar aynan yozadigan shaklda yozilgan.
+ */
+const FAQ = [
+  {
+    q: 'Taplink nima va u nima uchun kerak?',
+    a: 'Taplink — Instagram, TikTok yoki Telegram profilidagi bitta havola ostiga barcha kerakli narsani yig‘adigan sahifa: aloqa tugmalari, mahsulot katalogi, buyurtma formasi va manzil. Ijtimoiy tarmoqlar bio qismiga faqat bitta havola qo‘yishga ruxsat beradi — shu havola ortida to‘liq sahifa turadi.',
+  },
+  {
+    q: 'Taplink.uz bepulmi?',
+    a: 'Ha, butunlay bepul. Sahifa yaratish, bloklar qo‘shish, buyurtma qabul qilish va statistika — hammasi to‘lovsiz. Yashirin tarif yo‘q.',
+  },
+  {
+    q: 'Buyurtmalar qayerga tushadi?',
+    a: 'Mijoz buyurtma yoki ariza qoldirsa, u darhol sizning Telegram hisobingizga xabar bo‘lib keladi va boshqaruv panelida saqlanadi. Saytni doim ochib turish shart emas.',
+  },
+  {
+    q: 'Domen yoki hosting kerakmi?',
+    a: 'Yo‘q. Sahifangiz darhol taplink.com.uz/nomingiz ko‘rinishidagi havolada ochiladi. O‘z domeningiz bo‘lsa, uni ham ulash mumkin.',
+  },
+  {
+    q: 'Sahifa qancha vaqtda tayyor bo‘ladi?',
+    a: 'Telegram yoki Google orqali kirasiz, bloklarni tanlaysiz va havolani nusxalab olasiz — odatda 1-5 daqiqa oladi. Dasturlash bilimi kerak emas.',
+  },
+  {
+    q: 'To‘lovni onlayn qabul qilsa bo‘ladimi?',
+    a: 'Hozircha buyurtmalar naqd yoki o‘zaro kelishuv asosida rasmiylashtiriladi — mijoz buyurtma qoldiradi, siz bog‘lanasiz. Payme va Click orqali onlayn to‘lov tayyorlanmoqda.',
+  },
+];
 
 const STEPS = [
   {
@@ -156,10 +210,7 @@ export default async function Landing() {
       </div>
 
       <header className="relative z-10 mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
-        <span className="flex items-center gap-2 font-bold">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[var(--brand)] to-[#c2456b] text-[13px]">T</span>
-          Taplink UZ
-        </span>
+        <LogoWordmark size={30} className="text-[17px]" />
         <Link
           href={cta}
           className="rounded-xl bg-[var(--surface-2)] px-4 py-2 text-[13px] font-semibold backdrop-blur-sm transition hover:bg-[var(--surface-2)]"
@@ -294,6 +345,34 @@ export default async function Landing() {
           </div>
         </section>
 
+        {/* Savol-javob — ham odam uchun, ham qidiruv uchun */}
+        <section className="border-t border-[var(--line)] py-16 sm:py-20">
+          <h2 className="text-center text-[1.75rem] font-bold sm:text-4xl">Ko‘p so‘raladigan savollar</h2>
+          <div className="mx-auto mt-9 max-w-2xl space-y-3">
+            {FAQ.map((item) => (
+              <details
+                key={item.q}
+                className="group rounded-2xl border border-[var(--line)] bg-[var(--surface)] px-5 py-4 transition hover:border-[var(--line-2)]"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-semibold text-[var(--ink)]">
+                  {item.q}
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="h-4 w-4 shrink-0 text-[var(--ink-3)] transition group-open:rotate-45"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                  >
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                </summary>
+                <p className="mt-3 text-[14px] leading-relaxed text-[var(--ink-2)]">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
         {/* Yakuniy chaqiruv */}
         <section className="border-t border-[var(--line)] py-16 text-center sm:py-24">
           <h2 className="text-[1.75rem] font-bold sm:text-4xl">Sahifangizni hozir yasang</h2>
@@ -311,7 +390,10 @@ export default async function Landing() {
 
       <footer className="relative z-10 border-t border-[var(--line)]">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 py-8 text-[13px] text-[var(--ink-3)] sm:flex-row">
-          <span>Taplink UZ · O‘zbekistondagi kichik bizneslar uchun</span>
+          <span className="flex items-center gap-2">
+            <LogoWordmark size={22} className="text-[13px] font-semibold" />
+            <span className="text-[var(--ink-3)]">· O‘zbekistondagi kichik bizneslar uchun</span>
+          </span>
           <div className="flex items-center gap-4">
             <Link href="/dilnoza" className="transition hover:text-[var(--ink-2)]">Namuna</Link>
             <a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer" className="transition hover:text-[var(--ink-2)]">
@@ -320,6 +402,9 @@ export default async function Landing() {
           </div>
         </div>
       </footer>
+
+      <SoftwareApplicationLd />
+      <FaqLd items={FAQ} />
     </div>
   );
 }
