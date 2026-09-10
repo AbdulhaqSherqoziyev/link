@@ -3,7 +3,8 @@ import { db } from '@/db';
 import { pages, orders, leads } from '@/db/schema';
 import { getUser } from '@/lib/auth';
 import { tiyinToSom } from '@/lib/money';
-import { STATUS_LABELS, PAYMENT_LABELS, dateOnly, whenShort } from '@/lib/crm';
+import { dateOnly, whenShort } from '@/lib/crm';
+import { getAdminDict } from '@/lib/admin-locale';
 
 export const runtime = 'nodejs';
 
@@ -29,9 +30,33 @@ function toCsv(head: string[], rows: unknown[][]): string {
   return `﻿${body}`; // BOM
 }
 
+/** CSV sarlavhalari — panel tilida */
+const HEAD = {
+  uz: {
+    orders: ['Raqam', 'Sana', 'Sahifa', 'Mijoz', 'Telefon', 'Manzil', 'Mahsulotlar', 'Summa (so‘m)', 'To‘lov', 'Holat', 'Mijoz izohi', 'Ichki izoh'],
+    leads: ['Sana', 'Sahifa', 'Ism', 'Telefon', 'Xabar', 'Qo‘shimcha', 'Holat', 'Ichki izoh'],
+    file: { orders: 'buyurtmalar', leads: 'arizalar' },
+  },
+  ru: {
+    orders: ['Номер', 'Дата', 'Страница', 'Клиент', 'Телефон', 'Адрес', 'Товары', 'Сумма (сум)', 'Оплата', 'Статус', 'Комментарий клиента', 'Заметка'],
+    leads: ['Дата', 'Страница', 'Имя', 'Телефон', 'Сообщение', 'Дополнительно', 'Статус', 'Заметка'],
+    file: { orders: 'zakazy', leads: 'zayavki' },
+  },
+  en: {
+    orders: ['Number', 'Date', 'Page', 'Customer', 'Phone', 'Address', 'Items', 'Total (UZS)', 'Payment', 'Status', 'Customer note', 'Internal note'],
+    leads: ['Date', 'Page', 'Name', 'Phone', 'Message', 'Extra', 'Status', 'Internal note'],
+    file: { orders: 'orders', leads: 'leads' },
+  },
+} as const;
+
 export async function GET(req: Request) {
   const user = await getUser();
   if (!user) return new Response('Avval tizimga kiring', { status: 401 });
+
+  const { locale, t } = await getAdminDict();
+  const head = HEAD[locale];
+  const st = (v: string) => (t as unknown as Record<string, string>)[`st_${v}`] ?? v;
+  const pay = (v: string) => (t as unknown as Record<string, string>)[`pay_${v}`] ?? v;
 
   const url = new URL(req.url);
   const type = url.searchParams.get('type') === 'leads' ? 'leads' : 'orders';
@@ -59,10 +84,10 @@ export async function GET(req: Request) {
     ).filter((o) => (!statusFilter || o.status === statusFilter) && (!pageFilter || o.pageId === pageFilter));
 
     csv = toCsv(
-      ['Raqam', 'Sana', 'Sahifa', 'Mijoz', 'Telefon', 'Manzil', 'Mahsulotlar', 'Summa (so‘m)', 'To‘lov', 'Holat', 'Mijoz izohi', 'Ichki izoh'],
+      [...head.orders],
       rows.map((o) => [
         o.number,
-        whenShort(o.createdAt),
+        whenShort(o.createdAt, locale),
         nameOf(o.pageId),
         o.customerName,
         o.customerPhone,
@@ -70,8 +95,8 @@ export async function GET(req: Request) {
         o.items.map((i) => `${i.title} x${i.qty}`).join(', '),
         // Excel o'zi yig'indi hisoblasin uchun raqam sifatida beriladi
         tiyinToSom(o.total),
-        PAYMENT_LABELS[o.paymentMethod] ?? o.paymentMethod,
-        STATUS_LABELS.orders[o.status] ?? o.status,
+        pay(o.paymentMethod),
+        st(o.status),
         o.comment ?? '',
         o.note ?? '',
       ]),
@@ -82,21 +107,21 @@ export async function GET(req: Request) {
     ).filter((l) => (!statusFilter || l.status === statusFilter) && (!pageFilter || l.pageId === pageFilter));
 
     csv = toCsv(
-      ['Sana', 'Sahifa', 'Ism', 'Telefon', 'Xabar', 'Qo‘shimcha', 'Holat', 'Ichki izoh'],
+      [...head.leads],
       rows.map((l) => [
-        whenShort(l.createdAt),
+        whenShort(l.createdAt, locale),
         nameOf(l.pageId),
         l.name ?? '',
         l.phone ?? '',
         l.message ?? '',
         l.fields ? Object.entries(l.fields).map(([k, v]) => `${k}: ${v}`).join('; ') : '',
-        STATUS_LABELS.leads[l.status] ?? l.status,
+        st(l.status),
         l.note ?? '',
       ]),
     );
   }
 
-  const file = `${type === 'orders' ? 'buyurtmalar' : 'arizalar'}-${stamp}.csv`;
+  const file = `${head.file[type]}-${stamp}.csv`;
   return new Response(csv, {
     headers: {
       'Content-Type': 'text/csv; charset=utf-8',

@@ -8,6 +8,8 @@ import { aiGeneratorEnabled } from '@/lib/features';
 import { formatSom } from '@/lib/money';
 import { LogoWordmark } from '@/components/Logo';
 import { SupportLink } from '@/components/SupportLink';
+import { LangSwitch } from '@/components/LangSwitch';
+import { getAdminDict } from '@/lib/admin-locale';
 import { NewPage } from './NewPage';
 import { inArray } from 'drizzle-orm';
 import { CopyLink } from './CopyLink';
@@ -23,6 +25,8 @@ function nf(n: number): string {
 export default async function Dashboard() {
   const user = await getUser();
   if (!user) redirect('/login');
+
+  const { locale, t } = await getAdminDict();
 
   const list = await db
     .select()
@@ -76,10 +80,10 @@ export default async function Dashboard() {
   const host = base.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
   const summary = [
-    { label: 'Ko‘rishlar', value: nf(total.views) },
-    { label: 'Arizalar', value: nf(total.leads) },
-    { label: 'Buyurtmalar', value: nf(total.orders) },
-    { label: 'Tushum', value: formatSom(total.revenue) },
+    { label: t.views, value: nf(total.views) },
+    { label: t.tabLeads, value: nf(total.leads) },
+    { label: t.tabOrders, value: nf(total.orders) },
+    { label: t.revenue, value: formatSom(total.revenue, { currency: t.somShort }) },
   ];
 
   return (
@@ -96,13 +100,14 @@ export default async function Dashboard() {
           </Link>
 
           <div className="flex items-center gap-3">
-            <SupportLink />
+            <LangSwitch value={locale} />
+            <SupportLink label={t.supportShort} />
             {list.length > 0 && (
               <Link
                 href="/dashboard/orders"
                 className="flex items-center gap-2 rounded-lg border border-[var(--line-2)] bg-[var(--surface)] px-3 py-1.5 text-[13px] font-medium text-[var(--ink-2)] shadow-sm transition hover:border-[var(--brand)] hover:text-[var(--brand)]"
               >
-                Buyurtmalar
+                {t.tabOrders}
                 {todo > 0 && (
                   <span className="rounded-full bg-[var(--brand)] px-1.5 py-0.5 text-[10px] font-bold text-white">
                     {todo}
@@ -125,7 +130,7 @@ export default async function Dashboard() {
             )}
             <form action="/api/auth/logout" method="post">
               <button className="rounded-lg px-2.5 py-1.5 text-[13px] text-[var(--ink-3)] transition hover:bg-[var(--surface-2)] hover:text-[var(--ink)]">
-                Chiqish
+                {t.logout}
               </button>
             </form>
           </div>
@@ -146,7 +151,7 @@ export default async function Dashboard() {
 
         <div className="mb-4 mt-8 flex items-center justify-between gap-4">
           <h1 className="text-[17px] font-semibold">
-            Sahifalaringiz
+            {t.yourPages}
             {list.length > 0 && <span className="ml-1.5 text-[var(--ink-3)]">{list.length}</span>}
           </h1>
           <NewPage aiEnabled={aiGeneratorEnabled()} />
@@ -160,9 +165,9 @@ export default async function Dashboard() {
                 <path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" />
               </svg>
             </span>
-            <p className="mt-4 font-semibold">Hali sahifangiz yo‘q</p>
+            <p className="mt-4 font-semibold">{t.noPages}</p>
             <p className="mx-auto mt-1.5 max-w-xs text-[14px] leading-relaxed text-[var(--ink-3)]">
-              «Yangi sahifa» tugmasini bosing — bir necha daqiqada bio uchun havolangiz tayyor bo‘ladi.
+              {t.noPagesHint}
             </p>
           </div>
         ) : (
@@ -171,10 +176,10 @@ export default async function Dashboard() {
               const st = stats[i];
               const url = `${base.replace(/\/$/, '')}/${p.slug}`;
               const cells = [
-                { v: nf(st.views), l: 'ko‘rish' },
-                { v: nf(st.leads), l: 'ariza' },
-                { v: nf(st.orders), l: 'buyurtma' },
-                { v: formatSom(st.revenue, { withCurrency: false }), l: 'so‘m' },
+                { v: nf(st.views), l: t.viewShort },
+                { v: nf(st.leads), l: t.leadShort },
+                { v: nf(st.orders), l: t.orderShort },
+                { v: formatSom(st.revenue, { withCurrency: false }), l: t.somShort },
               ];
 
               return (
@@ -203,7 +208,7 @@ export default async function Dashboard() {
                               p.published ? 'bg-[var(--ok-bg)] text-[var(--ok-ink)]' : 'bg-[var(--surface-2)] text-[var(--ink-3)]'
                             }`}
                           >
-                            {p.published ? 'ochiq' : 'qoralama'}
+                            {p.published ? t.published : t.draft}
                           </span>
                         </div>
                         <div className="-ml-2 mt-0.5 flex items-center gap-1">
@@ -230,19 +235,19 @@ export default async function Dashboard() {
                         target="_blank"
                         className="flex min-h-9 items-center justify-center rounded-lg border border-[var(--line-2)] bg-[var(--surface)] px-3 text-[13px] font-medium text-[var(--ink-2)] shadow-sm transition hover:border-[var(--brand)] hover:text-[var(--brand)]"
                       >
-                        Ko‘rish
+                        {t.open}
                       </Link>
                       <Link
                         href={`/dashboard/p/${p.id}/analytics`}
                         className="flex min-h-9 items-center justify-center rounded-lg border border-[var(--line-2)] bg-[var(--surface)] px-3 text-[13px] font-medium text-[var(--ink-2)] shadow-sm transition hover:border-[var(--brand)] hover:text-[var(--brand)]"
                       >
-                        Statistika
+                        {t.stats}
                       </Link>
                       <Link
                         href={`/dashboard/p/${p.id}`}
                         className="flex min-h-9 items-center justify-center rounded-lg bg-[var(--ink)] px-3 text-[13px] font-medium text-white transition hover:opacity-90"
                       >
-                        Tahrirlash
+                        {t.edit}
                       </Link>
                     </div>
                   </div>
@@ -259,11 +264,11 @@ export default async function Dashboard() {
               <circle cx="12" cy="12" r="9" />
               <path d="M12 8v5M12 16.5v.5" strokeLinecap="round" />
             </svg>
-            AI sahifa yasovchi vaqtincha profilaktikada
+            {t.aiMaintenance}
           </p>
         )}
 
-        <SupportLink variant="banner" />
+        <SupportLink variant="banner" title={t.supportTitle} text={t.supportText} button={t.supportBtn} />
       </main>
     </div>
   );

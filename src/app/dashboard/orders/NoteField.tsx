@@ -2,27 +2,32 @@
 
 import { useState, useTransition } from 'react';
 import type { Kind } from '@/lib/crm';
+import type { AdminDict } from '@/lib/i18n-admin';
 
 /**
  * Sotuvchining ichki izohi. Mijoz buni ko'rmaydi.
  *
- * Nega kerak: «ertaga 15:00 da qo'ng'iroq qilish», «manzilni aniqlashtirish»
- * kabi narsalar hozir sotuvchining boshida yoki daftarida qolib ketardi.
+ * Nega kerak: «ertaga 15:00 da qo'ng'iroq qilish» kabi narsalar hozir
+ * sotuvchining boshida yoki daftarida qolib ketardi.
  *
- * Yozayotganda saqlamaydi — fokusdan chiqqanda yoki Ctrl+Enter bosilganda
- * saqlaydi, shunda har harfga so'rov ketmaydi.
+ * Yozayotganda saqlamaydi — fokusdan chiqqanda yoki Ctrl/Cmd+Enter
+ * bosilganda saqlaydi, shunda har harfga so'rov ketmaydi.
  */
 export function NoteField({
   kind,
   id,
   value,
+  t,
+  onSaved,
 }: {
   kind: Kind;
   id: string;
   value: string | null;
+  t: AdminDict;
+  onSaved: (note: string | null) => void;
 }) {
   const [text, setText] = useState(value ?? '');
-  const [saved, setSaved] = useState<string>(value ?? '');
+  const [saved, setSaved] = useState(value ?? '');
   const [pending, start] = useTransition();
   const [error, setError] = useState(false);
 
@@ -41,6 +46,7 @@ export function NoteField({
         });
         if (!res.ok) throw new Error();
         setSaved(next);
+        onSaved(next.trim() || null);
       } catch {
         setError(true);
       }
@@ -64,11 +70,11 @@ export function NoteField({
               e.currentTarget.blur();
             }
           }}
-          placeholder="Ichki izoh — masalan «ertaga 15:00 da qo‘ng‘iroq»"
+          placeholder={t.notePlaceholder}
           className="min-h-8 flex-1 resize-y rounded-lg border border-transparent bg-[var(--surface-2)] px-2.5 py-1.5 text-[13px] text-[var(--ink)] outline-none transition placeholder:text-[var(--ink-3)] focus:border-[var(--brand)] focus:bg-[var(--surface)]"
         />
-        <span className="w-14 shrink-0 text-right text-[11px] text-[var(--ink-3)]">
-          {error ? <span className="text-red-500">xato</span> : pending ? 'saqlanyapti' : dirty ? 'saqlanmagan' : ''}
+        <span className="w-16 shrink-0 text-right text-[11px] text-[var(--ink-3)]">
+          {error ? <span className="text-red-500">{t.noteError}</span> : pending ? t.noteSaving : dirty ? t.noteUnsaved : ''}
         </span>
       </div>
     </div>

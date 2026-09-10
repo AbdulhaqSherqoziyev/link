@@ -67,13 +67,22 @@ export function prettyPhone(p: string | null): string {
 
 /**
  * Sana — server ICU siga bog'lanib qolmaslik uchun qo'lda.
- * `toLocaleString` har serverda har xil natija berardi.
+ * `toLocaleString` har serverda har xil natija berardi: `uz-UZ` topilmasa
+ * jimgina boshqa tilga o'tib ketardi.
  */
-const MONTHS = ['yan', 'fev', 'mar', 'apr', 'may', 'iyn', 'iyl', 'avg', 'sen', 'okt', 'noy', 'dek'];
+const MONTHS: Record<string, string[]> = {
+  uz: ['yan', 'fev', 'mar', 'apr', 'may', 'iyn', 'iyl', 'avg', 'sen', 'okt', 'noy', 'dek'],
+  ru: ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'],
+  en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+};
 
-export function whenShort(d: Date): string {
+export function whenShort(d: Date, locale = 'uz'): string {
+  const months = MONTHS[locale] ?? MONTHS.uz;
   const t = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-  return `${d.getDate()}-${MONTHS[d.getMonth()]}, ${t}`;
+  // Inglizchada oy oldinda turadi: "10 Sep, 15:35" emas, "Sep 10, 15:35"
+  return locale === 'en'
+    ? `${months[d.getMonth()]} ${d.getDate()}, ${t}`
+    : `${d.getDate()}-${months[d.getMonth()]}, ${t}`;
 }
 
 export function dateOnly(d: Date): string {

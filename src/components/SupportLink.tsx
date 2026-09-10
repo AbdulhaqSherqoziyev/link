@@ -34,7 +34,21 @@ function CupIcon({ className = '' }: { className?: string }) {
   );
 }
 
-export function SupportLink({ variant = 'compact' }: { variant?: 'compact' | 'banner' }) {
+export function SupportLink({
+  variant = 'compact',
+  label = 'Qahva',
+  title = 'Loyiha bepul va shunday qoladi',
+  text,
+  button = 'Qahva ulashish',
+}: {
+  variant?: 'compact' | 'banner';
+  /** Ixcham tugmadagi matn */
+  label?: string;
+  title?: string;
+  /** Brend nomidan keyin keladigan matn */
+  text?: string;
+  button?: string;
+}) {
   if (variant === 'banner') {
     return (
       <a
@@ -51,10 +65,10 @@ export function SupportLink({ variant = 'compact' }: { variant?: 'compact' | 'ba
         </span>
 
         <span className="flex-1">
-          <span className="block font-semibold text-[var(--ink)]">Loyiha bepul va shunday qoladi</span>
+          <span className="block font-semibold text-[var(--ink)]">{title}</span>
           <span className="mt-1 block text-[13px] leading-relaxed text-[var(--ink-2)]">
-            {SITE.name} bitta odam tomonidan yasalyapti. Foydali bo‘lgan bo‘lsa,
-            bir piyola qahva ulashing.
+            {SITE.name}{' '}
+            {text ?? 'bitta odam tomonidan yasalyapti. Foydali bo‘lgan bo‘lsa, bir piyola qahva ulashing.'}
           </span>
         </span>
 
@@ -62,7 +76,7 @@ export function SupportLink({ variant = 'compact' }: { variant?: 'compact' | 'ba
           className="flex min-h-10 shrink-0 items-center justify-center rounded-xl px-5 text-[14px] font-semibold"
           style={{ background: COFFEE, color: COFFEE_INK }}
         >
-          Qahva ulashish
+          {button}
         </span>
       </a>
     );
@@ -79,7 +93,7 @@ export function SupportLink({ variant = 'compact' }: { variant?: 'compact' | 'ba
     >
       <CupIcon className="h-4 w-4" />
       {/* Telefonda faqat ikonka — sarlavha siqilib qolmasin */}
-      <span className="hidden sm:inline">Qahva</span>
+      <span className="hidden sm:inline">{label}</span>
     </a>
   );
 }

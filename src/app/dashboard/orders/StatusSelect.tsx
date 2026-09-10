@@ -1,12 +1,31 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import { useRouter } from 'next/navigation';
-import { STATUS_LABELS, STATUS_TONE, type Kind } from '@/lib/crm';
+import { STATUS_TONE, type Kind } from '@/lib/crm';
 
-/** Holatni bir bosishda o'zgartirish — sotuvchi shu ekrandan ish yuritadi */
-export function StatusSelect({ kind, id, value }: { kind: Kind; id: string; value: string }) {
-  const router = useRouter();
+/**
+ * Holatni bir bosishda o'zgartirish.
+ *
+ * Ilgari saqlangach `router.refresh()` chaqirilardi — bu butun sahifani
+ * serverdan qayta tortardi va 120ms ping'da sezilarli pauza berardi.
+ * Endi natija `onDone` orqali ota komponentga aytiladi, sahifa esa
+ * joyida qoladi.
+ */
+export function StatusSelect({
+  kind,
+  id,
+  value,
+  options,
+  label,
+  onDone,
+}: {
+  kind: Kind;
+  id: string;
+  value: string;
+  options: { value: string; label: string }[];
+  label: string;
+  onDone: (status: string) => void;
+}) {
   const [status, setStatus] = useState(value);
   const [pending, start] = useTransition();
   const [error, setError] = useState(false);
@@ -23,7 +42,7 @@ export function StatusSelect({ kind, id, value }: { kind: Kind; id: string; valu
           body: JSON.stringify({ status: next }),
         });
         if (!res.ok) throw new Error();
-        router.refresh();
+        onDone(next);
       } catch {
         setStatus(prev); // saqlanmasa orqaga qaytaramiz
         setError(true);
@@ -36,13 +55,13 @@ export function StatusSelect({ kind, id, value }: { kind: Kind; id: string; valu
       value={status}
       disabled={pending}
       onChange={(e) => change(e.target.value)}
-      title={error ? 'Saqlanmadi — qayta urinib ko‘ring' : undefined}
+      title={error ? label : undefined}
       className={`cursor-pointer rounded-lg border px-2.5 py-1.5 text-[12px] font-medium outline-none transition disabled:opacity-60 ${
         error ? 'border-red-300 bg-red-50 text-red-600' : STATUS_TONE[status] ?? STATUS_TONE.done
       }`}
     >
-      {Object.entries(STATUS_LABELS[kind]).map(([v, label]) => (
-        <option key={v} value={v}>{label}</option>
+      {options.map((o) => (
+        <option key={o.value} value={o.value}>{o.label}</option>
       ))}
     </select>
   );
