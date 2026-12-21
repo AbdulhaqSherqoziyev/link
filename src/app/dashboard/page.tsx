@@ -206,6 +206,18 @@ export default async function Dashboard() {
                         <div className="-ml-2 mt-0.5 flex items-center gap-1">
                           <span className="truncate pl-2 text-[13px] text-[var(--ink-3)]">{host}/{p.slug}</span>
                           <CopyLink url={url} />
+                          <Link
+                            href={`/dashboard/p/${p.id}/utm`}
+                            title="Har bir reklama va post uchun alohida havola"
+                            className="flex shrink-0 items-center gap-1.5 rounded-lg px-2 py-1 text-[12px] text-[var(--ink-3)] transition hover:bg-[var(--surface-2)] hover:text-[var(--brand)]"
+                          >
+                            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                              <path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z" />
+                              <circle cx="7.5" cy="7.5" r="1.5" />
+                            </svg>
+                            <span className="sm:hidden">UTM</span>
+                            <span className="hidden sm:inline">UTM havola</span>
+                          </Link>
                         </div>
                       </div>
                     </div>
