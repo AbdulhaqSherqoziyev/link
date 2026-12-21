@@ -26,11 +26,12 @@ export function Analytics({ pageId }: { pageId: string }) {
       }
     };
 
+    const utm = readUtm();
     send({
       type: 'view',
       referrer: document.referrer || null,
-      source: detectSource(document.referrer),
-      utm: readUtm(),
+      source: pickSource(detectSource(document.referrer), utm),
+      utm,
       device: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'mobile' : 'desktop',
     });
 
@@ -63,6 +64,24 @@ function detectSource(referrer: string): string {
   if (r.includes('google')) return 'google';
   if (r.includes('yandex')) return 'yandex';
   return 'other';
+}
+
+const NETWORKS = new Set(['instagram', 'telegram', 'tiktok', 'facebook', 'youtube', 'google', 'yandex']);
+
+/**
+ * Instagram va Telegram ilovalari referrer'ni ko'pincha yashiradi —
+ * bunday tashrif "direct" bo'lib qolardi. UTM havolada tarmoq nomi
+ * bo'lsa, o'shani olamiz: panel yasagan havolada tarmoq — medium
+ * (source = joy nomi, masalan kun-uz), boshqa joyda yasalganida
+ * odatda source. Referrer aniq bo'lsa, u ustun turadi.
+ */
+function pickSource(fromReferrer: string, utm: Record<string, string> | null): string {
+  if (fromReferrer !== 'direct' && fromReferrer !== 'other') return fromReferrer;
+  for (const v of [utm?.source, utm?.medium]) {
+    const s = v?.toLowerCase();
+    if (s && NETWORKS.has(s)) return s;
+  }
+  return fromReferrer;
 }
 
 function readUtm(): Record<string, string> | null {
