@@ -252,6 +252,44 @@ export const events = pgTable(
   ],
 );
 
+/**
+ * UTM havolalar — media-rejaning qatorlari.
+ * Sotuvchi jadval to'ldiradi (Tur · Joy · Til · Format), har qatorga
+ * alohida "belgili" havola yasaladi. Statistikada kim qaysi havoladan
+ * kelgani shu belgilar bo'yicha ajratiladi (events.utm bilan solishtiriladi).
+ *
+ * Bo'sh belgi NULL emas, '' — aks holda unique indeks bir xil havolani
+ * ikki marta saqlashga yo'l qo'yardi (Postgres'da NULL'lar teng emas)
+ * va statistika ikki joyda sanalardi.
+ */
+export const utmLinks = pgTable(
+  'utm_links',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    pageId: uuid('page_id')
+      .notNull()
+      .references(() => pages.id, { onDelete: 'cascade' }),
+    /** telegram | instagram | maqola | ... — lib/utm.ts UTM_KINDS */
+    kind: varchar('kind', { length: 20 }).notNull(),
+    /** Sotuvchi yozganicha: «Kun.uz», «Aziza bloger» */
+    place: text('place').notNull(),
+    /** uz | ru | uz-ru | en | '' */
+    lang: varchar('lang', { length: 8 }).notNull().default(''),
+    format: text('format').notNull().default(''),
+    /** Kampaniya nomi yozilganicha — ekranda shu ko'rinadi */
+    campaignName: text('campaign_name').notNull().default(''),
+    source: varchar('source', { length: 50 }).notNull(),
+    medium: varchar('medium', { length: 50 }).notNull().default(''),
+    campaign: varchar('campaign', { length: 50 }).notNull().default(''),
+    content: varchar('content', { length: 50 }).notNull().default(''),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index('utm_links_page_idx').on(t.pageId, t.createdAt),
+    uniqueIndex('utm_links_tags_idx').on(t.pageId, t.source, t.medium, t.campaign, t.content),
+  ],
+);
+
 export const sessions = pgTable(
   'sessions',
   {
@@ -289,3 +327,4 @@ export type Lead = typeof leads.$inferSelect;
 export type Order = typeof orders.$inferSelect;
 export type Payment = typeof payments.$inferSelect;
 export type EventRow = typeof events.$inferSelect;
+export type UtmLink = typeof utmLinks.$inferSelect;

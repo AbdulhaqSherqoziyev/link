@@ -134,6 +134,21 @@ nuqta mamlakatdan tashqarida, teskarisi esa ichida bo'lsa, almashtiriladi.
 Ko'rsatish uchun `yandex.uz/map-widget/v1/` iframe'i ishlatiladi — u ham
 kalit talab qilmaydi.
 
+## UTM havolalar
+
+`/dashboard/p/[id]/utm` — media-reja: sotuvchi jadval to'ldiradi
+(Tur · Joy · Til · Format), har qatorga havola yasaladi (`utm_links`).
+Belgilar `lib/utm.ts` dagi `rowTags()` da: source = joy, medium = tur,
+campaign = kampaniya, content = til + format. Sotuvchi belgilarni ko'rmaydi.
+
+- Sessiya **birinchi** kelgan UTM'iga biriktiriladi; bosish/ariza/buyurtma
+  sessiya orqali bog'lanadi (`getUtmReport`). Bosqichlar unikal sessiyada.
+- Kun va soat **Toshkent vaqtida**, davr to'liq kunlar («7 kun» = bugun + 6).
+- Bo'sh belgi `''`, NULL emas — unique indeks takror havolaga yo'l qo'ymasin.
+- `medium` dagi tarmoq nomlari (`telegram`, `instagram`...) Analytics
+  skriptidagi `NETWORKS` bilan bir xil bo'lsin — referrer yashirilganda
+  «Trafik qayerdan keladi» shundan aniqlanadi.
+
 ## Yangi blok qo'shish
 
 1. `lib/blocks/types.ts` — zod sxemasiga variant qo'shing

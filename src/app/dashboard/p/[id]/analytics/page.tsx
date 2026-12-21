@@ -85,6 +85,26 @@ export default async function AnalyticsPage({
           <div className="flex flex-col gap-4">
             <TrendChart daily={daily} />
             <SourceBars sources={sources} />
+            <Link
+              href={`/dashboard/p/${page.id}/utm`}
+              className="group flex items-center gap-3 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-4 transition hover:border-[var(--brand)]"
+            >
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--brand)]/10 text-[var(--brand)]">
+                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z" />
+                  <circle cx="7.5" cy="7.5" r="1.5" />
+                </svg>
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[14px] font-semibold">UTM havolalar</span>
+                <span className="block text-[12px] text-[var(--ink-3)]">
+                  Har bir stories, post va bloger uchun alohida havola — qaysi biri mijoz olib kelganini ko‘ring
+                </span>
+              </span>
+              <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-[var(--ink-3)] transition group-hover:text-[var(--brand)]" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="m9 6 6 6-6 6" />
+              </svg>
+            </Link>
           </div>
         </div>
 
