@@ -79,9 +79,12 @@ export async function uploadImage(file: File, userId: string): Promise<UploadRes
     return { url: `${base}/${key}` };
   }
 
-  // Lokal zaxira
-  const dir = join(process.cwd(), 'public', 'uploads', key.split('/')[0]);
-  await mkdir(dir, { recursive: true });
-  await writeFile(join(process.cwd(), 'public', 'uploads', key), body);
+  // Lokal zaxira.
+  // turbopackIgnore — Turbopack bu papkani build'ga qo'shishga urinmasin:
+  // serverda public/uploads loyihadan tashqariga symlink, ichida rasm paydo
+  // bo'lgach build «points out of the filesystem root» deb yiqilardi.
+  const root = join(/* turbopackIgnore: true */ process.cwd(), 'public', 'uploads');
+  await mkdir(join(root, key.split('/')[0]), { recursive: true });
+  await writeFile(join(root, key), body);
   return { url: `/uploads/${key}` };
 }
